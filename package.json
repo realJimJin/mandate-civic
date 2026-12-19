@@ -1,0 +1,41 @@
+{
+  "name": "mandate-civic",
+  "version": "1.0.0",
+  "description": "Explore Massachusetts civic records, federal funding and bilingual civic lessons.",
+  "scripts": {
+    "test": "node --import tsx --test --test-isolation=none lib/*.test.ts",
+    "dev": "next dev",
+    "build": "next build --webpack",
+    "start": "node --use-env-proxy node_modules/next/dist/bin/next start",
+    "lint": "eslint app scripts lib",
+    "check": "tsc --noEmit",
+    "import": "node --import tsx scripts/import.ts",
+    "smoke": "node scripts/smoke.mjs",
+    "model": "sh scripts/model.sh"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@huggingface/transformers": "^3.8.1",
+    "fast-xml-parser": "^5.12.1",
+    "lucide-react": "^1.94.0",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
+  },
+  "private": true
+}

@@ -1,0 +1,46 @@
+# Mandate Civic
+
+Political intelligence for citizens. Politics is not a spectator sport.
+
+## Try the Massachusetts pilot
+
+Can a parent tell if a classroom renovation is complete from a federal grant record? Open 中文 → Education and inspect the Chinatown example. Compare a request, an appropriation, an obligation and an outlay. Trace a claim to the linked record. The pilot uses historical samples and includes separately labeled practice material.
+
+[Project pitch](PITCH.md) · [Contribute](CONTRIBUTING.md) · [Review the evidence](METHODOLOGY.md) · [Run a family pilot](PILOT.md)
+
+## Local development
+
+Use Node 24.5+ and npm. From the repository root run `npm ci`, then `npm run model` for local AI, then `npm run dev -- -H 127.0.0.1`. Open http://127.0.0.1:3000. No database, paid API or hosted inference service is required. The optional model install uses curl and sha256sum on Linux to download about 23 MB of public MiniLM files. The optional [Xenova MiniLM model](https://huggingface.co/Xenova/all-MiniLM-L6-v2) is distributed separately under Apache 2.0. Model files stay outside Git. Without them the assistant falls back to keyword search. The build uses the checked-in archive. Images and Inter are served locally.
+
+For a production check run these commands in order. The build regenerates Next types so avoid concurrent type checks.
+
+```sh
+npm test
+npm run lint
+npm run check
+npm run build
+npm start -- -H 127.0.0.1
+```
+
+For the full smoke test install the local model first. In another shell run `npm run smoke` with Chromium installed. Set CHROMIUM to its executable if different from /usr/bin/chromium. This test uses a disposable browser without its sandbox for trusted localhost only.
+
+## Explore
+
+Start with Ayanna Pressley. Choose a chart series or vote category, then inspect the precise Clerk question. Search with Ctrl/Cmd K. The state sample has sponsored dockets only. Compare includes both synthetic housing plans and real recorded votes. Blind mode masks and shuffles columns in the interface. It cannot prevent recognition or inspection of the underlying data. The ledger follows a real housing commitment alongside a separate fictional exercise.
+
+- Choose Find my government for local district search or opt-in Census address matching. Try 700 Boylston St, Boston, MA 02116. Review the matched address and boundary year before interpreting results.
+- Open a federal profile for terms, committees, sampled measures and financial history. Try Follow the money to switch candidates and fiscal years.
+- Ask Research assistant about education votes, campaign receipts in 2024, HUD budget 2024 or Pressley’s housing commitment. It returns related records, without generating uncited prose.
+- Rebuild the supplemental archive with `python3 scripts/archive.py`. It writes data/review.json. Review changes against originals, check the snapshot tests and promote to data/records.json manually. The script uses public endpoints, including rate-limited DEMO_KEY calls. Run once at a time. Update the dated campaign research separately in lib/pledge.ts.
+
+See [methods](METHODOLOGY.md), [architecture](ARCHITECTURE.md) and [roadmap](ROADMAP.md) before interpreting or extending coverage.
+
+## Rights
+
+Original software and documentation are licensed under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for attribution. Third-party materials retain their own terms. The cropped grayscale Capitol image adapts [US Capitol east side.JPG by Martin Falbisoner](https://commons.wikimedia.org/wiki/File:US_Capitol_east_side.JPG). That image and adaptation are [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Member portraits are excluded from this edition. No endorsement implied. Roster data comes from [Congress Legislators](https://github.com/unitedstates/congress-legislators). Records remain subject to their providers' terms. Verify reuse rights before redistribution. Inter uses the SIL Open Font License. Dependency licenses remain in their npm packages.
+
+## Family civic lab · 家庭公民课堂
+
+Choose 中文 in the header or open Civic academy. Compare the English and Chinese summaries, switch between 简体 and 繁體, inspect the linked evidence and open the discussion question. Early education follows a project request. Housing and climate examine campaign language. These three lessons have AI-generated Chinese translations awaiting community review. The broader terminal remains in English. Research assistant recognizes selected topic aliases such as 华埠 and 氣候 for Pressley and returns English records.
+
+Run `python3 scripts/verify-awards.py` from the repo with curl, Python 3 and internet access to compare the two archived grants against GAO and USAspending. Updates require manual review. The app works without this check.

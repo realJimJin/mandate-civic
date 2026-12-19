@@ -1,0 +1,2475 @@
+{
+  "people": [
+    {
+      "id": "K000375",
+      "name": "William R. Keating",
+      "party": "Democrat",
+      "since": "2011-01-05",
+      "district": "MA-09",
+      "url": "https://unitedstates.github.io/congress-legislators/legislators-current.json",
+      "bills": []
+    },
+    {
+      "id": "L000562",
+      "name": "Stephen F. Lynch",
+      "party": "Democrat",
+      "since": "2001-10-23",
+      "district": "MA-08",
+      "url": "https://unitedstates.github.io/congress-legislators/legislators-current.json",
+      "bills": []
+    },
+    {
+      "id": "M000312",
+      "name": "James P. McGovern",
+      "party": "Democrat",
+      "since": "1997-01-07",
+      "district": "MA-02",
+      "url": "https://unitedstates.github.io/congress-legislators/legislators-current.json",
+      "bills": []
+    },
+    {
+      "id": "N000015",
+      "name": "Richard E. Neal",
+      "party": "Democrat",
+      "since": "1989-01-03",
+      "district": "MA-01",
+      "url": "https://unitedstates.github.io/congress-legislators/legislators-current.json",
+      "bills": []
+    },
+    {
+      "id": "C001101",
+      "name": "Katherine M. Clark",
+      "party": "Democrat",
+      "since": "2013-12-12",
+      "district": "MA-05",
+      "url": "https://unitedstates.github.io/congress-legislators/legislators-current.json",
+      "bills": []
+    },
+    {
+      "id": "M001196",
+      "name": "Seth Moulton",
+      "party": "Democrat",
+      "since": "2015-01-06",
+      "district": "MA-06",
+      "url": "https://unitedstates.github.io/congress-legislators/legislators-current.json",
+      "bills": []
+    },
+    {
+      "id": "T000482",
+      "name": "Lori Trahan",
+      "party": "Democrat",
+      "since": "2019-01-03",
+      "district": "MA-03",
+      "url": "https://unitedstates.github.io/congress-legislators/legislators-current.json",
+      "bills": []
+    },
+    {
+      "id": "P000617",
+      "name": "Ayanna Pressley",
+      "party": "Democrat",
+      "since": "2019-01-03",
+      "district": "MA-07",
+      "url": "https://unitedstates.github.io/congress-legislators/legislators-current.json",
+      "bills": []
+    },
+    {
+      "id": "A000148",
+      "name": "Jake Auchincloss",
+      "party": "Democrat",
+      "since": "2021-01-03",
+      "district": "MA-04",
+      "url": "https://unitedstates.github.io/congress-legislators/legislators-current.json",
+      "bills": []
+    },
+    {
+      "id": "CRF1",
+      "name": "Christopher Richard Flanagan",
+      "district": "1st Barnstable",
+      "party": "Democrat",
+      "bills": [
+        [
+          "HD4138",
+          "An Act authorizing Jeremiah Z. Valli to purchase creditable service from the Barnstable County Retirement Board"
+        ],
+        [
+          "HD3486",
+          "An Act providing for pre-service training for members of local boards and commissions"
+        ],
+        [
+          "HD3442",
+          "An Act relative to harbormasters"
+        ],
+        [
+          "HD3446",
+          "An Act relative to the maintenance of private ways, bridges, and common amenities in municipalities "
+        ],
+        [
+          "HD2337",
+          "An Act relative to expanding the hiring radius for police departments"
+        ],
+        [
+          "HD2321",
+          "An Act relative to formalizing the category of endangered species "
+        ],
+        [
+          "HD2327",
+          "An Act relative to higher education incentives for municipal employees"
+        ],
+        [
+          "HD2284",
+          "An Act relative to Yarmouth tourism funding change"
+        ],
+        [
+          "HD2292",
+          "An Act relative to changing Mass Health estate recoup for people with disabilities beyond age 55"
+        ],
+        [
+          "HD2302",
+          "An Act relative to broadening the scope for Municipal Vulnerability Preparedness Program"
+        ],
+        [
+          "HD2315",
+          "An Act relative formalizing Title V and Watershed regulations"
+        ],
+        [
+          "HD3533",
+          "An Act relative to home remodeling programs for seniors and people with disabilities"
+        ],
+        [
+          "HD2272",
+          "An Act relative to incentivizing multi-family housing through redevelopment"
+        ],
+        [
+          "HD2305",
+          "An Act relative to tax incentives for building to NetZero Standards"
+        ],
+        [
+          "HD2319",
+          "An Act amending Chapter 236 of the Special Acts of 2014"
+        ],
+        [
+          "HD4327",
+          "An Act relative to care, custody, and control and uses of Wing Island"
+        ],
+        [
+          "HD3458",
+          "An Act relative to allowing redivision of merger lots in municipalities adopting NetZero code"
+        ]
+      ],
+      "since": "193rd General Court",
+      "url": "https://malegislature.gov/api/GeneralCourts/193/LegislativeMembers/CRF1"
+    },
+    {
+      "id": "D_S1",
+      "name": "Dawne Shand",
+      "district": "1st Essex",
+      "party": "Democrat",
+      "bills": [
+        [
+          "HD3743",
+          "An Act modernizing birth certificates"
+        ],
+        [
+          "HD4537",
+          "An Act increasing the membership of the select board of the town of Merrimac from 3 members to 5 members "
+        ],
+        [
+          "HD3935",
+          "An Act to create a Merrimack River collaborative"
+        ],
+        [
+          "HD1988",
+          "An Act to accelerate and streamline wetlands restoration"
+        ]
+      ],
+      "since": "193rd General Court",
+      "url": "https://malegislature.gov/api/GeneralCourts/193/LegislativeMembers/D_S1"
+    },
+    {
+      "id": "EAR1",
+      "name": "Estela A. Reyes",
+      "district": "4th Essex",
+      "party": "Democrat",
+      "bills": [
+        [
+          "HD945",
+          "An Act relative to Supplemental Nutrition Assistance Program countable income"
+        ]
+      ],
+      "since": "193rd General Court",
+      "url": "https://malegislature.gov/api/GeneralCourts/193/LegislativeMembers/EAR1"
+    },
+    {
+      "id": "M_C3",
+      "name": "Manny Cruz",
+      "district": "7th Essex",
+      "party": "Democrat",
+      "bills": [
+        [
+          "HD3864",
+          "An Act creating the Massachusetts healthy homes program"
+        ],
+        [
+          "HD3851",
+          "An Act relative to the use of credit reporting in housing"
+        ],
+        [
+          "HD3738",
+          "An Act to improve long-term care staffing and dignity for caregivers"
+        ],
+        [
+          "HD3893",
+          "An Act relative to tourism and visitation marketing and promotion grants"
+        ],
+        [
+          "HD4014",
+          "An Act to establish the Massachusetts National Guard Museum in Salem"
+        ],
+        [
+          "HD3966",
+          "An Act updating the regulations governing licensed birth centers in Massachusetts"
+        ],
+        [
+          "HD4174",
+          "An Act relative to a condominium conversion ordinance in the city of Salem"
+        ],
+        [
+          "HD4160",
+          "An Act providing for payments in lieu of taxes by the South Essex sewerage district in the city of Salem"
+        ],
+        [
+          "HD3799",
+          "An Act relative to the use of public lands by community based organizations"
+        ],
+        [
+          "HD3793",
+          "An Act relative to school bus safety"
+        ],
+        [
+          "HD3784",
+          "An Act preventing rampant online technological exploitation and criminal trafficking"
+        ],
+        [
+          "HD4294",
+          "An Act authorizing the City of Salem to adopt and enforce local regulations restricting new fossil fuel infrastructure in certain construction"
+        ],
+        [
+          "HD3789",
+          "An Act relative to junior operators"
+        ],
+        [
+          "HD3819",
+          "An Act relative to minimum gratuity while dining"
+        ],
+        [
+          "HD3768",
+          "An Act relative to state aid for public schools"
+        ],
+        [
+          "HD3809",
+          "An Act relative to school site councils and the district parent advisory council"
+        ],
+        [
+          "HD3813",
+          "An Act relative to bilingual educators and dual language certification incentives"
+        ],
+        [
+          "HD4600",
+          "An Act authorizing the city of Salem to employ automated enforcement of speed limit violations in designated school zones within the city of Salem"
+        ],
+        [
+          "HD4852",
+          "An Act amending Chapter 250 of the Acts of 2016 to include the city of Salem designated port area as part of the Salem Harbor port area "
+        ],
+        [
+          "HD4042",
+          "An Act to expand the use of career and academic plans"
+        ],
+        [
+          "HD3571",
+          "An Act to expand access to computer science coursework"
+        ],
+        [
+          "HD3537",
+          "An Act relative to student voice"
+        ],
+        [
+          "HD5379",
+          "An Act authorizing the city of Salem to convert 1 annual license for the sale of wine and malt beverages to be drunk on the premises to an annual license for the sale of all alcoholic beverages to be drunk on the premises"
+        ],
+        [
+          "HD3885",
+          "An Act relative to concurrent jurisdiction on National Park Service properties"
+        ]
+      ],
+      "since": "193rd General Court",
+      "url": "https://malegislature.gov/api/GeneralCourts/193/LegislativeMembers/M_C3"
+    }
+  ],
+  "rolls": [
+    {
+      "n": 515,
+      "date": "2024-12-18",
+      "bill": "S 759",
+      "question": "On Motion to Suspend the Rules and Pass",
+      "result": "Passed",
+      "title": "Beagle Brigade Act",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "Yea",
+        "C001101": "Yea",
+        "K000375": "Yea",
+        "L000562": "Yea",
+        "M000312": "Yea",
+        "M001196": "Yea",
+        "N000015": "Yea",
+        "P000617": "Yea",
+        "T000482": "Yea"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll515.xml"
+    },
+    {
+      "n": 510,
+      "date": "2024-12-17",
+      "bill": "S 3448",
+      "question": "On Motion to Suspend the Rules and Pass",
+      "result": "Passed",
+      "title": "Never Again Education Reauthorization Act",
+      "issue": "Education",
+      "votes": {
+        "A000148": "Yea",
+        "C001101": "Yea",
+        "K000375": "Yea",
+        "L000562": "Yea",
+        "M000312": "Yea",
+        "M001196": "Yea",
+        "N000015": "Yea",
+        "P000617": "Yea",
+        "T000482": "Yea"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll510.xml"
+    },
+    {
+      "n": 505,
+      "date": "2024-12-16",
+      "bill": "S 4077",
+      "question": "On Motion to Suspend the Rules and Pass",
+      "result": "Passed",
+      "title": "To designate the facility of the United States Postal Service located at 180 Steuart Street in San Francisco, California, as the “Dianne Feinstein Post Office”",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "Yea",
+        "C001101": "Yea",
+        "K000375": "Yea",
+        "L000562": "Yea",
+        "M000312": "Yea",
+        "M001196": "Not Voting",
+        "N000015": "Yea",
+        "P000617": "Not Voting",
+        "T000482": "Yea"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll505.xml"
+    },
+    {
+      "n": 500,
+      "date": "2024-12-11",
+      "bill": "H R 5009",
+      "question": "On Motion to Concur in the Senate Amendment with an Amendment",
+      "result": "Passed",
+      "title": "WILD Act",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "Nay",
+        "C001101": "Nay",
+        "K000375": "Nay",
+        "L000562": "Nay",
+        "M000312": "Not Voting",
+        "M001196": "Nay",
+        "N000015": "Nay",
+        "P000617": "Nay",
+        "T000482": "Nay"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll500.xml"
+    },
+    {
+      "n": 495,
+      "date": "2024-12-10",
+      "bill": "H RES 1612",
+      "question": "On Agreeing to the Resolution",
+      "result": "Passed",
+      "title": "Providing for consideration of the bill (H.R. 7673) the Liberty in Laundry Act; providing for consideration of the bill (S. 4199) the Judicial Understaffing Delays Getting Emergencies Solved Act; and providing for consideration of the Senate amendment to the bill (H.R. 5009) the WILD Act",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "No",
+        "C001101": "No",
+        "K000375": "No",
+        "L000562": "No",
+        "M000312": "No",
+        "M001196": "No",
+        "N000015": "No",
+        "P000617": "No",
+        "T000482": "No"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll495.xml"
+    },
+    {
+      "n": 490,
+      "date": "2024-12-05",
+      "bill": "H RES 1608",
+      "question": "On Motion to Refer",
+      "result": "Passed",
+      "title": "Raising a Question of the Privileges of the House",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "Nay",
+        "C001101": "Nay",
+        "K000375": "Nay",
+        "L000562": "Nay",
+        "M000312": "Nay",
+        "M001196": "Nay",
+        "N000015": "Nay",
+        "P000617": "Nay",
+        "T000482": "Nay"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll490.xml"
+    },
+    {
+      "n": 485,
+      "date": "2024-12-05",
+      "bill": "H R 9598",
+      "question": "On Motion to Suspend the Rules and Pass, as Amended",
+      "result": "Passed",
+      "title": "Office of National Drug Control Policy Reauthorization Act",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "Yea",
+        "C001101": "Yea",
+        "K000375": "Yea",
+        "L000562": "Yea",
+        "M000312": "Yea",
+        "M001196": "Yea",
+        "N000015": "Yea",
+        "P000617": "Yea",
+        "T000482": "Yea"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll485.xml"
+    },
+    {
+      "n": 480,
+      "date": "2024-12-04",
+      "bill": "H R 390",
+      "question": "On Motion to Suspend the Rules and Pass, as Amended",
+      "result": "Passed",
+      "title": "Maurice D. Hinchey Hudson River Valley National Heritage Area Enhancement Act",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "Yea",
+        "C001101": "Yea",
+        "K000375": "Yea",
+        "L000562": "Yea",
+        "M000312": "Yea",
+        "M001196": "Not Voting",
+        "N000015": "Yea",
+        "P000617": "Yea",
+        "T000482": "Yea"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll480.xml"
+    },
+    {
+      "n": 475,
+      "date": "2024-11-20",
+      "bill": "H R 8368",
+      "question": "On Motion to Suspend the Rules and Pass, as Amended",
+      "result": "Passed",
+      "title": "Coordinator for Afghan Relocation Efforts Authorization Act",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "Yea",
+        "C001101": "Yea",
+        "K000375": "Yea",
+        "L000562": "Not Voting",
+        "M000312": "Yea",
+        "M001196": "Yea",
+        "N000015": "Not Voting",
+        "P000617": "Yea",
+        "T000482": "Yea"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll475.xml"
+    },
+    {
+      "n": 470,
+      "date": "2024-11-19",
+      "bill": "H R 1449",
+      "question": "On Agreeing to the Amendment",
+      "result": "Failed",
+      "title": "On Agreeing to the Amendment",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "Aye",
+        "C001101": "Aye",
+        "K000375": "Aye",
+        "L000562": "Aye",
+        "M000312": "Aye",
+        "M001196": "Aye",
+        "N000015": "Aye",
+        "P000617": "Aye",
+        "T000482": "Aye"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll470.xml"
+    },
+    {
+      "n": 465,
+      "date": "2024-11-15",
+      "bill": "H R 8932",
+      "question": "On Passage",
+      "result": "Passed",
+      "title": "FAFSA Deadline Act",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "Yea",
+        "C001101": "Yea",
+        "K000375": "Yea",
+        "L000562": "Not Voting",
+        "M000312": "Yea",
+        "M001196": "Yea",
+        "N000015": "Yea",
+        "P000617": "Yea",
+        "T000482": "Yea"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll465.xml"
+    },
+    {
+      "n": 460,
+      "date": "2024-11-13",
+      "bill": "H RES 1568",
+      "question": "On Agreeing to the Resolution",
+      "result": "Passed",
+      "title": "Providing for consideration of the bills (H.R. 8932) FAFSA Deadline Act; (H.R. 7409) HEATS Act; and (H.R. 8446) to amend the Energy Act of 2020 to include critical materials in the definition of critical mineral, and for other purposes",
+      "issue": "Environment",
+      "votes": {
+        "A000148": "No",
+        "C001101": "No",
+        "K000375": "No",
+        "L000562": "No",
+        "M000312": "No",
+        "M001196": "No",
+        "N000015": "No",
+        "P000617": "No",
+        "T000482": "No"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll460.xml"
+    },
+    {
+      "n": 455,
+      "date": "2024-09-25",
+      "bill": "H RES 1469",
+      "question": "On Agreeing to the Resolution",
+      "result": "Passed",
+      "title": "Ensuring accountability for key officials in the Biden-Harris administration responsible for decisionmaking and execution failures throughout the withdrawal from Afghanistan",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "Nay",
+        "C001101": "Nay",
+        "K000375": "Nay",
+        "L000562": "Nay",
+        "M000312": "Nay",
+        "M001196": "Nay",
+        "N000015": "Nay",
+        "P000617": "Nay",
+        "T000482": "Nay"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll455.xml"
+    },
+    {
+      "n": 450,
+      "date": "2024-09-25",
+      "bill": "H R 9747",
+      "question": "On Motion to Suspend the Rules and Pass",
+      "result": "Passed",
+      "title": "Continuing Appropriations and Extensions Act, 2025",
+      "issue": "Budget",
+      "votes": {
+        "A000148": "Yea",
+        "C001101": "Yea",
+        "K000375": "Yea",
+        "L000562": "Yea",
+        "M000312": "Yea",
+        "M001196": "Yea",
+        "N000015": "Yea",
+        "P000617": "Yea",
+        "T000482": "Yea"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll450.xml"
+    },
+    {
+      "n": 445,
+      "date": "2024-09-24",
+      "bill": "H R 3208",
+      "question": "On Motion to Suspend the Rules and Pass",
+      "result": "Passed",
+      "title": "DHS Cybersecurity On-the-Job Training Program Act",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "Yea",
+        "C001101": "Yea",
+        "K000375": "Yea",
+        "L000562": "Yea",
+        "M000312": "Yea",
+        "M001196": "Yea",
+        "N000015": "Yea",
+        "P000617": "Yea",
+        "T000482": "Yea"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll445.xml"
+    },
+    {
+      "n": 440,
+      "date": "2024-09-23",
+      "bill": "S 2228",
+      "question": "On Motion to Suspend the Rules and Pass",
+      "result": "Passed",
+      "title": "Building Chips in America Act",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "Nay",
+        "C001101": "Nay",
+        "K000375": "Yea",
+        "L000562": "Yea",
+        "M000312": "Nay",
+        "M001196": "Yea",
+        "N000015": "Nay",
+        "P000617": "Nay",
+        "T000482": "Not Voting"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll440.xml"
+    },
+    {
+      "n": 435,
+      "date": "2024-09-19",
+      "bill": "H R 4790",
+      "question": "On Passage",
+      "result": "Passed",
+      "title": "GUARDRAIL Act",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "Nay",
+        "C001101": "Nay",
+        "K000375": "Nay",
+        "L000562": "Nay",
+        "M000312": "Nay",
+        "M001196": "Nay",
+        "N000015": "Nay",
+        "P000617": "Nay",
+        "T000482": "Nay"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll435.xml"
+    },
+    {
+      "n": 430,
+      "date": "2024-09-18",
+      "bill": "H R 9494",
+      "question": "On Motion to Recommit",
+      "result": "Failed",
+      "title": "Continuing Appropriations and Other Matters Act, 2025",
+      "issue": "Budget",
+      "votes": {
+        "A000148": "Yea",
+        "C001101": "Yea",
+        "K000375": "Yea",
+        "L000562": "Yea",
+        "M000312": "Yea",
+        "M001196": "Yea",
+        "N000015": "Yea",
+        "P000617": "Yea",
+        "T000482": "Yea"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll430.xml"
+    },
+    {
+      "n": 425,
+      "date": "2024-09-18",
+      "bill": "H R 1513",
+      "question": "On Motion to Suspend the Rules and Pass",
+      "result": "Passed",
+      "title": "FUTURE Networks Act",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "Yea",
+        "C001101": "Yea",
+        "K000375": "Yea",
+        "L000562": "Yea",
+        "M000312": "Yea",
+        "M001196": "Yea",
+        "N000015": "Yea",
+        "P000617": "Yea",
+        "T000482": "Yea"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll425.xml"
+    },
+    {
+      "n": 420,
+      "date": "2024-09-18",
+      "bill": "H RES 1455",
+      "question": "On Ordering the Previous Question",
+      "result": "Passed",
+      "title": "Providing for consideration of the bills H.R. 3724, H.R. 4790, H.R. 5179, H.R. 5339, H.R. 5717, and H.R. 7909, and the joint resolution H.J. Res. 136.",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "Nay",
+        "C001101": "Nay",
+        "K000375": "Nay",
+        "L000562": "Nay",
+        "M000312": "Nay",
+        "M001196": "Nay",
+        "N000015": "Nay",
+        "P000617": "Nay",
+        "T000482": "Nay"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll420.xml"
+    },
+    {
+      "n": 415,
+      "date": "2024-09-11",
+      "bill": "H R 9456",
+      "question": "On Passage",
+      "result": "Passed",
+      "title": "Protecting American Agriculture from Foreign Adversaries Act",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "Nay",
+        "C001101": "Nay",
+        "K000375": "Nay",
+        "L000562": "Nay",
+        "M000312": "Nay",
+        "M001196": "Nay",
+        "N000015": "Nay",
+        "P000617": "Nay",
+        "T000482": "Nay"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll415.xml"
+    },
+    {
+      "n": 410,
+      "date": "2024-09-11",
+      "bill": "H R 1425",
+      "question": "On Motion to Recommit",
+      "result": "Failed",
+      "title": "No WHO Pandemic Preparedness Treaty Without Senate Approval Act",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "Yea",
+        "C001101": "Yea",
+        "K000375": "Yea",
+        "L000562": "Yea",
+        "M000312": "Yea",
+        "M001196": "Yea",
+        "N000015": "Yea",
+        "P000617": "Yea",
+        "T000482": "Yea"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll410.xml"
+    },
+    {
+      "n": 405,
+      "date": "2024-09-10",
+      "bill": "H R 1103",
+      "question": "On Motion to Suspend the Rules and Pass, as Amended",
+      "result": "Passed",
+      "title": "Hong Kong Economic and Trade Office (HKETO) Certification Act",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "Yea",
+        "C001101": "Yea",
+        "K000375": "Yea",
+        "L000562": "Yea",
+        "M000312": "Yea",
+        "M001196": "Yea",
+        "N000015": "Yea",
+        "P000617": "Yea",
+        "T000482": "Yea"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll405.xml"
+    },
+    {
+      "n": 400,
+      "date": "2024-07-25",
+      "bill": "H RES 1371",
+      "question": "On Agreeing to the Resolution, as Amended",
+      "result": "Passed",
+      "title": "Strongly condemning the Biden Administration and its Border Czar, Kamala Harris’s, failure to secure the United States border.",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "Nay",
+        "C001101": "Nay",
+        "K000375": "Nay",
+        "L000562": "Nay",
+        "M000312": "Nay",
+        "M001196": "Nay",
+        "N000015": "Nay",
+        "P000617": "Nay",
+        "T000482": "Nay"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll400.xml"
+    },
+    {
+      "n": 395,
+      "date": "2024-07-24",
+      "bill": "H R 8998",
+      "question": "On Agreeing to the Amendment",
+      "result": "Failed",
+      "title": "On Agreeing to the Amendment",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "No",
+        "C001101": "No",
+        "K000375": "No",
+        "L000562": "No",
+        "M000312": "No",
+        "M001196": "No",
+        "N000015": "No",
+        "P000617": "No",
+        "T000482": "No"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll395.xml"
+    },
+    {
+      "n": 390,
+      "date": "2024-07-24",
+      "bill": "H R 8998",
+      "question": "On Agreeing to the Amendment",
+      "result": "Failed",
+      "title": "On Agreeing to the Amendment",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "No",
+        "C001101": "No",
+        "K000375": "No",
+        "L000562": "No",
+        "M000312": "No",
+        "M001196": "No",
+        "N000015": "No",
+        "P000617": "No",
+        "T000482": "No"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll390.xml"
+    },
+    {
+      "n": 385,
+      "date": "2024-07-23",
+      "bill": "H R 8998",
+      "question": "On Agreeing to the Amendment",
+      "result": "Failed",
+      "title": "On Agreeing to the Amendment",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "No",
+        "C001101": "No",
+        "K000375": "No",
+        "L000562": "Not Voting",
+        "M000312": "No",
+        "M001196": "No",
+        "N000015": "No",
+        "P000617": "No",
+        "T000482": "No"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll385.xml"
+    },
+    {
+      "n": 380,
+      "date": "2024-07-23",
+      "bill": "H R 7887",
+      "question": "On Motion to Suspend the Rules and Pass, as Amended",
+      "result": "Failed",
+      "title": "ACCESS Act",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "Nay",
+        "C001101": "Nay",
+        "K000375": "Nay",
+        "L000562": "Nay",
+        "M000312": "Nay",
+        "M001196": "Nay",
+        "N000015": "Nay",
+        "P000617": "Nay",
+        "T000482": "Nay"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll380.xml"
+    },
+    {
+      "n": 375,
+      "date": "2024-07-23",
+      "bill": "H R 8997",
+      "question": "On Agreeing to the Amendment",
+      "result": "Failed",
+      "title": "On Agreeing to the Amendment",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "No",
+        "C001101": "No",
+        "K000375": "No",
+        "L000562": "No",
+        "M000312": "No",
+        "M001196": "No",
+        "N000015": "No",
+        "P000617": "No",
+        "T000482": "No"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll375.xml"
+    },
+    {
+      "n": 370,
+      "date": "2024-07-23",
+      "bill": "H R 8997",
+      "question": "On Agreeing to the Amendment",
+      "result": "Failed",
+      "title": "On Agreeing to the Amendment",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "No",
+        "C001101": "No",
+        "K000375": "No",
+        "L000562": "No",
+        "M000312": "No",
+        "M001196": "No",
+        "N000015": "No",
+        "P000617": "No",
+        "T000482": "No"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll370.xml"
+    },
+    {
+      "n": 365,
+      "date": "2024-07-23",
+      "bill": "H R 8997",
+      "question": "On Agreeing to the Amendment",
+      "result": "Failed",
+      "title": "On Agreeing to the Amendment",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "No",
+        "C001101": "No",
+        "K000375": "No",
+        "L000562": "No",
+        "M000312": "No",
+        "M001196": "No",
+        "N000015": "No",
+        "P000617": "No",
+        "T000482": "No"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll365.xml"
+    },
+    {
+      "n": 360,
+      "date": "2024-07-23",
+      "bill": "H RES 1370",
+      "question": "On Agreeing to the Resolution",
+      "result": "Passed",
+      "title": "Providing for consideration of the bills (H.R. 8997) Energy and Water Development and Related Agencies Appropriations Act, 2025; and (H.R. 8998) Department of the Interior, Environment, and Related Agencies Appropriations Act, 2025.",
+      "issue": "Environment",
+      "votes": {
+        "A000148": "No",
+        "C001101": "No",
+        "K000375": "No",
+        "L000562": "No",
+        "M000312": "No",
+        "M001196": "No",
+        "N000015": "No",
+        "P000617": "No",
+        "T000482": "No"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll360.xml"
+    },
+    {
+      "n": 355,
+      "date": "2024-07-11",
+      "bill": "H J RES 109",
+      "question": "Passage, Objections of the President To The Contrary Notwithstanding",
+      "result": "Failed",
+      "title": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Securities and Exchange Commission relating to “Staff Accounting Bulletin No. 121”",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "Yea",
+        "C001101": "Nay",
+        "K000375": "Nay",
+        "L000562": "Nay",
+        "M000312": "Nay",
+        "M001196": "Yea",
+        "N000015": "Nay",
+        "P000617": "Nay",
+        "T000482": "Nay"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll355.xml"
+    },
+    {
+      "n": 350,
+      "date": "2024-07-11",
+      "bill": "H R 8772",
+      "question": "On Agreeing to the Amendment",
+      "result": "Failed",
+      "title": "On Agreeing to the Amendment",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "No",
+        "C001101": "No",
+        "K000375": "No",
+        "L000562": "No",
+        "M000312": "No",
+        "M001196": "No",
+        "N000015": "No",
+        "P000617": "No",
+        "T000482": "No"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll350.xml"
+    },
+    {
+      "n": 345,
+      "date": "2024-07-10",
+      "bill": "H R 8281",
+      "question": "On Passage",
+      "result": "Passed",
+      "title": "Safeguard American Voter Eligibility Act",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "No",
+        "C001101": "No",
+        "K000375": "No",
+        "L000562": "No",
+        "M000312": "No",
+        "M001196": "No",
+        "N000015": "No",
+        "P000617": "No",
+        "T000482": "No"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll345.xml"
+    },
+    {
+      "n": 340,
+      "date": "2024-07-09",
+      "bill": "H R 7637",
+      "question": "On Motion to Recommit",
+      "result": "Failed",
+      "title": "Refrigerator Freedom Act",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "Yea",
+        "C001101": "Yea",
+        "K000375": "Nay",
+        "L000562": "Yea",
+        "M000312": "Yea",
+        "M001196": "Yea",
+        "N000015": "Yea",
+        "P000617": "Yea",
+        "T000482": "Yea"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll340.xml"
+    },
+    {
+      "n": 335,
+      "date": "2024-06-28",
+      "bill": "H R 8771",
+      "question": "On Passage",
+      "result": "Passed",
+      "title": "Making appropriations for the Department of State, foreign operations, and related programs for the fiscal year ending September 30, 2025, and for other purposes",
+      "issue": "Budget",
+      "votes": {
+        "A000148": "Nay",
+        "C001101": "Nay",
+        "K000375": "Nay",
+        "L000562": "Nay",
+        "M000312": "Nay",
+        "M001196": "Nay",
+        "N000015": "Nay",
+        "P000617": "Nay",
+        "T000482": "Nay"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll335.xml"
+    },
+    {
+      "n": 330,
+      "date": "2024-06-28",
+      "bill": "H R 8774",
+      "question": "On Motion to Recommit",
+      "result": "Failed",
+      "title": "Department of Defense Appropriations Act, 2025",
+      "issue": "Defense",
+      "votes": {
+        "A000148": "Yea",
+        "C001101": "Yea",
+        "K000375": "Yea",
+        "L000562": "Yea",
+        "M000312": "Yea",
+        "M001196": "Yea",
+        "N000015": "Yea",
+        "P000617": "Yea",
+        "T000482": "Yea"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll330.xml"
+    },
+    {
+      "n": 325,
+      "date": "2024-06-27",
+      "bill": "H R 8774",
+      "question": "On Agreeing to the Amendment",
+      "result": "Failed",
+      "title": "On Agreeing to the Amendment",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "Aye",
+        "C001101": "Aye",
+        "K000375": "No",
+        "L000562": "No",
+        "M000312": "Aye",
+        "M001196": "Aye",
+        "N000015": "No",
+        "P000617": "Aye",
+        "T000482": "Aye"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll325.xml"
+    },
+    {
+      "n": 320,
+      "date": "2024-06-27",
+      "bill": "H R 8771",
+      "question": "On Agreeing to the Amendment",
+      "result": "Failed",
+      "title": "On Agreeing to the Amendment",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "No",
+        "C001101": "No",
+        "K000375": "No",
+        "L000562": "Not Voting",
+        "M000312": "No",
+        "M001196": "No",
+        "N000015": "No",
+        "P000617": "No",
+        "T000482": "No"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll320.xml"
+    },
+    {
+      "n": 315,
+      "date": "2024-06-27",
+      "bill": "H R 8771",
+      "question": "On Agreeing to the Amendment",
+      "result": "Failed",
+      "title": "On Agreeing to the Amendment",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "No",
+        "C001101": "No",
+        "K000375": "No",
+        "L000562": "No",
+        "M000312": "No",
+        "M001196": "No",
+        "N000015": "No",
+        "P000617": "No",
+        "T000482": "No"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll315.xml"
+    },
+    {
+      "n": 310,
+      "date": "2024-06-27",
+      "bill": "H R 8771",
+      "question": "On Agreeing to the Amendment",
+      "result": "Failed",
+      "title": "On Agreeing to the Amendment",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "No",
+        "C001101": "No",
+        "K000375": "No",
+        "L000562": "No",
+        "M000312": "No",
+        "M001196": "No",
+        "N000015": "No",
+        "P000617": "No",
+        "T000482": "No"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll310.xml"
+    },
+    {
+      "n": 305,
+      "date": "2024-06-27",
+      "bill": "H R 8771",
+      "question": "On Agreeing to the Amendment",
+      "result": "Failed",
+      "title": "On Agreeing to the Amendment",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "No",
+        "C001101": "No",
+        "K000375": "No",
+        "L000562": "No",
+        "M000312": "No",
+        "M001196": "No",
+        "N000015": "No",
+        "P000617": "No",
+        "T000482": "No"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll305.xml"
+    },
+    {
+      "n": 300,
+      "date": "2024-06-27",
+      "bill": "H R 8771",
+      "question": "On Agreeing to the Amendment",
+      "result": "Failed",
+      "title": "On Agreeing to the Amendment",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "No",
+        "C001101": "No",
+        "K000375": "No",
+        "L000562": "No",
+        "M000312": "No",
+        "M001196": "No",
+        "N000015": "No",
+        "P000617": "No",
+        "T000482": "No"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll300.xml"
+    },
+    {
+      "n": 295,
+      "date": "2024-06-26",
+      "bill": "H R 8752",
+      "question": "On Agreeing to the Amendment",
+      "result": "Failed",
+      "title": "On Agreeing to the Amendment",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "No",
+        "C001101": "No",
+        "K000375": "No",
+        "L000562": "No",
+        "M000312": "No",
+        "M001196": "No",
+        "N000015": "No",
+        "P000617": "No",
+        "T000482": "No"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll295.xml"
+    },
+    {
+      "n": 290,
+      "date": "2024-06-26",
+      "bill": "H R 8752",
+      "question": "On Agreeing to the Amendment",
+      "result": "Failed",
+      "title": "On Agreeing to the Amendment",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "No",
+        "C001101": "No",
+        "K000375": "No",
+        "L000562": "No",
+        "M000312": "No",
+        "M001196": "No",
+        "N000015": "No",
+        "P000617": "No",
+        "T000482": "No"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll290.xml"
+    },
+    {
+      "n": 285,
+      "date": "2024-06-26",
+      "bill": "H R 8752",
+      "question": "On Agreeing to the Amendment",
+      "result": "Agreed to",
+      "title": "On Agreeing to the Amendment",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "Not Voting",
+        "C001101": "No",
+        "K000375": "No",
+        "L000562": "No",
+        "M000312": "Not Voting",
+        "M001196": "No",
+        "N000015": "No",
+        "P000617": "Not Voting",
+        "T000482": "No"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll285.xml"
+    },
+    {
+      "n": 280,
+      "date": "2024-06-25",
+      "bill": "H RES 901",
+      "question": "On Motion to Suspend the Rules and Agree, as Amended",
+      "result": "Passed",
+      "title": "Expressing support for democracy and human rights in Pakistan",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "Yea",
+        "C001101": "Yea",
+        "K000375": "Yea",
+        "L000562": "Yea",
+        "M000312": "Yea",
+        "M001196": "Not Voting",
+        "N000015": "Yea",
+        "P000617": "Yea",
+        "T000482": "Yea"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll280.xml"
+    },
+    {
+      "n": 275,
+      "date": "2024-06-13",
+      "bill": "H R 8070",
+      "question": "On Agreeing to the Amendment",
+      "result": "Agreed to",
+      "title": "On Agreeing to the Amendment",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "No",
+        "C001101": "No",
+        "K000375": "No",
+        "L000562": "No",
+        "M000312": "No",
+        "M001196": "No",
+        "N000015": "No",
+        "P000617": "No",
+        "T000482": "No"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll275.xml"
+    },
+    {
+      "n": 270,
+      "date": "2024-06-13",
+      "bill": "H R 8070",
+      "question": "On Agreeing to the Amendment",
+      "result": "Agreed to",
+      "title": "On Agreeing to the Amendment",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "No",
+        "C001101": "No",
+        "K000375": "No",
+        "L000562": "No",
+        "M000312": "No",
+        "M001196": "No",
+        "N000015": "No",
+        "P000617": "No",
+        "T000482": "No"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll270.xml"
+    },
+    {
+      "n": 265,
+      "date": "2024-06-13",
+      "bill": "H R 8070",
+      "question": "On Agreeing to the Amendment",
+      "result": "Agreed to",
+      "title": "On Agreeing to the Amendment",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "No",
+        "C001101": "No",
+        "K000375": "No",
+        "L000562": "No",
+        "M000312": "No",
+        "M001196": "No",
+        "N000015": "No",
+        "P000617": "No",
+        "T000482": "No"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll265.xml"
+    },
+    {
+      "n": 260,
+      "date": "2024-06-12",
+      "bill": "H RES 1292",
+      "question": "On Agreeing to the Resolution",
+      "result": "Passed",
+      "title": "Resolution Recommending that the House of Representatives find United States Attorney General Merrick B. Garland in Contempt of Congress for Refusal to Comply with a Subpoena Duly Issued by the Committee on the Judiciary",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "Nay",
+        "C001101": "Nay",
+        "K000375": "Nay",
+        "L000562": "Nay",
+        "M000312": "Nay",
+        "M001196": "Nay",
+        "N000015": "Nay",
+        "P000617": "Nay",
+        "T000482": "Nay"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll260.xml"
+    },
+    {
+      "n": 255,
+      "date": "2024-06-12",
+      "bill": "H R 8070",
+      "question": "On Agreeing to the Amendment",
+      "result": "Failed",
+      "title": "On Agreeing to the Amendment",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "No",
+        "C001101": "No",
+        "K000375": "No",
+        "L000562": "No",
+        "M000312": "No",
+        "M001196": "No",
+        "N000015": "No",
+        "P000617": "No",
+        "T000482": "No"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll255.xml"
+    },
+    {
+      "n": 250,
+      "date": "2024-06-12",
+      "bill": "H RES 1287",
+      "question": "On Ordering the Previous Question",
+      "result": "Passed",
+      "title": "Providing for consideration of the bill (H.R. 8070) the Servicemember Quality of Life Improvement and National Defense Authorization Act for Fiscal Year 2025; and relating to the consideration of House Report 118-527 and an accompanying resolution; and for other purposes",
+      "issue": "Defense",
+      "votes": {
+        "A000148": "Nay",
+        "C001101": "Nay",
+        "K000375": "Nay",
+        "L000562": "Nay",
+        "M000312": "Nay",
+        "M001196": "Nay",
+        "N000015": "Nay",
+        "P000617": "Nay",
+        "T000482": "Nay"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll250.xml"
+    },
+    {
+      "n": 245,
+      "date": "2024-06-05",
+      "bill": "H R 8580",
+      "question": "On Agreeing to the Amendment",
+      "result": "Agreed to",
+      "title": "On Agreeing to the Amendment",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "No",
+        "C001101": "No",
+        "K000375": "No",
+        "L000562": "No",
+        "M000312": "No",
+        "M001196": "No",
+        "N000015": "No",
+        "P000617": "No",
+        "T000482": "No"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll245.xml"
+    },
+    {
+      "n": 240,
+      "date": "2024-06-04",
+      "bill": "H R 8580",
+      "question": "On Agreeing to the Amendment",
+      "result": "Agreed to",
+      "title": "On Agreeing to the Amendment",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "Aye",
+        "C001101": "Aye",
+        "K000375": "Aye",
+        "L000562": "Aye",
+        "M000312": "Aye",
+        "M001196": "Aye",
+        "N000015": "Aye",
+        "P000617": "Aye",
+        "T000482": "Aye"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll240.xml"
+    },
+    {
+      "n": 235,
+      "date": "2024-06-04",
+      "bill": "H RES 1269",
+      "question": "On Ordering the Previous Question",
+      "result": "Passed",
+      "title": "Providing for consideration of the bill (H.R. 8580) making appropriations for military construction, the Department of Veterans Affairs, and related agencies for the fiscal year ending September 30, 2025, and providing for consideration of the bill (H.R. 8282) Illegitimate Court Counteraction Act",
+      "issue": "Defense",
+      "votes": {
+        "A000148": "Nay",
+        "C001101": "Nay",
+        "K000375": "Nay",
+        "L000562": "Nay",
+        "M000312": "Nay",
+        "M001196": "Nay",
+        "N000015": "Nay",
+        "P000617": "Nay",
+        "T000482": "Nay"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll235.xml"
+    },
+    {
+      "n": 230,
+      "date": "2024-05-23",
+      "bill": "H R 5403",
+      "question": "On Passage",
+      "result": "Passed",
+      "title": "CBDC Anti-Surveillance State Act",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "No",
+        "C001101": "No",
+        "K000375": "No",
+        "L000562": "No",
+        "M000312": "No",
+        "M001196": "No",
+        "N000015": "No",
+        "P000617": "No",
+        "T000482": "No"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll230.xml"
+    },
+    {
+      "n": 225,
+      "date": "2024-05-22",
+      "bill": "H R 4763",
+      "question": "On Agreeing to the Amendment",
+      "result": "Agreed to",
+      "title": "On Agreeing to the Amendment",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "No",
+        "C001101": "No",
+        "K000375": "No",
+        "L000562": "No",
+        "M000312": "No",
+        "M001196": "No",
+        "N000015": "No",
+        "P000617": "No",
+        "T000482": "No"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll225.xml"
+    },
+    {
+      "n": 220,
+      "date": "2024-05-21",
+      "bill": "H R 3019",
+      "question": "On Motion to Suspend the Rules and Pass, as Amended",
+      "result": "Passed",
+      "title": "Federal Prison Oversight Act",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "Yea",
+        "C001101": "Yea",
+        "K000375": "Yea",
+        "L000562": "Yea",
+        "M000312": "Yea",
+        "M001196": "Yea",
+        "N000015": "Yea",
+        "P000617": "Yea",
+        "T000482": "Yea"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll220.xml"
+    },
+    {
+      "n": 215,
+      "date": "2024-05-16",
+      "bill": "H R 8146",
+      "question": "On Passage",
+      "result": "Passed",
+      "title": "Police Our Border Act",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "Nay",
+        "C001101": "Nay",
+        "K000375": "Yea",
+        "L000562": "Yea",
+        "M000312": "Nay",
+        "M001196": "Nay",
+        "N000015": "Nay",
+        "P000617": "Nay",
+        "T000482": "Nay"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll215.xml"
+    },
+    {
+      "n": 210,
+      "date": "2024-05-15",
+      "bill": "H R 6572",
+      "question": "On Motion to Suspend the Rules and Pass, as Amended",
+      "result": "Passed",
+      "title": "Deploying American Blockchains Act",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "Yea",
+        "C001101": "Yea",
+        "K000375": "Yea",
+        "L000562": "Yea",
+        "M000312": "Nay",
+        "M001196": "Yea",
+        "N000015": "Yea",
+        "P000617": "Nay",
+        "T000482": "Yea"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll210.xml"
+    },
+    {
+      "n": 205,
+      "date": "2024-05-15",
+      "bill": "H R 4510",
+      "question": "On Motion to Suspend the Rules and Pass, as Amended",
+      "result": "Passed",
+      "title": "NTIA Reauthorization Act",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "Yea",
+        "C001101": "Yea",
+        "K000375": "Yea",
+        "L000562": "Yea",
+        "M000312": "Yea",
+        "M001196": "Yea",
+        "N000015": "Yea",
+        "P000617": "Yea",
+        "T000482": "Yea"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll205.xml"
+    },
+    {
+      "n": 200,
+      "date": "2024-05-15",
+      "bill": "H R 3935",
+      "question": "On Motion to Suspend the Rules and Concur in the Senate Amendment",
+      "result": "Passed",
+      "title": "Securing Growth and Robust Leadership in American Aviation Act",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "Yea",
+        "C001101": "Yea",
+        "K000375": "Yea",
+        "L000562": "Yea",
+        "M000312": "Yea",
+        "M001196": "Yea",
+        "N000015": "Yea",
+        "P000617": "Yea",
+        "T000482": "Yea"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll200.xml"
+    },
+    {
+      "n": 195,
+      "date": "2024-05-08",
+      "bill": "H R 4143",
+      "question": "On Motion to Suspend the Rules and Pass, as Amended",
+      "result": "Passed",
+      "title": "National Construction Safety Team Enhancement Act",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "Yea",
+        "C001101": "Yea",
+        "K000375": "Yea",
+        "L000562": "Yea",
+        "M000312": "Yea",
+        "M001196": "Yea",
+        "N000015": "Yea",
+        "P000617": "Yea",
+        "T000482": "Yea"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll195.xml"
+    },
+    {
+      "n": 190,
+      "date": "2024-05-08",
+      "bill": "H R 2925",
+      "question": "On Motion to Recommit",
+      "result": "Failed",
+      "title": "Mining Regulatory Clarity Act",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "Yea",
+        "C001101": "Yea",
+        "K000375": "Yea",
+        "L000562": "Yea",
+        "M000312": "Yea",
+        "M001196": "Yea",
+        "N000015": "Yea",
+        "P000617": "Yea",
+        "T000482": "Yea"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll190.xml"
+    },
+    {
+      "n": 185,
+      "date": "2024-05-07",
+      "bill": "H J RES 98",
+      "question": "Passage, Objections of the President To The Contrary Notwithstanding",
+      "result": "Failed",
+      "title": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the National Labor Relations Board relating to “Standard for Determining Joint Employer Status”",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "Nay",
+        "C001101": "Nay",
+        "K000375": "Nay",
+        "L000562": "Nay",
+        "M000312": "Nay",
+        "M001196": "Nay",
+        "N000015": "Nay",
+        "P000617": "Nay",
+        "T000482": "Nay"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll185.xml"
+    },
+    {
+      "n": 180,
+      "date": "2024-05-07",
+      "bill": "H RES 1194",
+      "question": "On Ordering the Previous Question",
+      "result": "Passed",
+      "title": "Providing for consideration of the bills (H.R. 6192) Hands Off Our Home Appliances Act; (H.R. 7109) Equal Representation Act; (H.R. 2925) Mining Regulatory Clarity Act; and the joint resolution (H.J Res. 109) providing for congressional disapproval of the rule relating to “Staff Accounting Bulletin No. 121”",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "Nay",
+        "C001101": "Nay",
+        "K000375": "Nay",
+        "L000562": "Nay",
+        "M000312": "Nay",
+        "M001196": "Nay",
+        "N000015": "Nay",
+        "P000617": "Nay",
+        "T000482": "Nay"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll180.xml"
+    },
+    {
+      "n": 175,
+      "date": "2024-05-01",
+      "bill": "H R 2925",
+      "question": "On Motion to Recommit",
+      "result": "Passed",
+      "title": "Mining Regulatory Clarity Act",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "Yea",
+        "C001101": "Yea",
+        "K000375": "Yea",
+        "L000562": "Yea",
+        "M000312": "Yea",
+        "M001196": "Yea",
+        "N000015": "Yea",
+        "P000617": "Yea",
+        "T000482": "Yea"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll175.xml"
+    },
+    {
+      "n": 170,
+      "date": "2024-04-30",
+      "bill": "H R 3195",
+      "question": "On Motion to Recommit",
+      "result": "Failed",
+      "title": "Superior National Forest Restoration Act",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "Yea",
+        "C001101": "Yea",
+        "K000375": "Yea",
+        "L000562": "Yea",
+        "M000312": "Yea",
+        "M001196": "Yea",
+        "N000015": "Yea",
+        "P000617": "Yea",
+        "T000482": "Yea"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll170.xml"
+    },
+    {
+      "n": 165,
+      "date": "2024-04-30",
+      "bill": "H R 3397",
+      "question": "On Passage",
+      "result": "Passed",
+      "title": "WEST Act",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "No",
+        "C001101": "No",
+        "K000375": "No",
+        "L000562": "No",
+        "M000312": "No",
+        "M001196": "No",
+        "N000015": "No",
+        "P000617": "No",
+        "T000482": "No"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll165.xml"
+    },
+    {
+      "n": 160,
+      "date": "2024-04-30",
+      "bill": "H R 4016",
+      "question": "On Motion to Suspend the Rules and Pass",
+      "result": "Passed",
+      "title": "Veteran Fraud Reimbursement Act",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "Yea",
+        "C001101": "Yea",
+        "K000375": "Yea",
+        "L000562": "Yea",
+        "M000312": "Yea",
+        "M001196": "Yea",
+        "N000015": "Yea",
+        "P000617": "Yea",
+        "T000482": "Yea"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll160.xml"
+    },
+    {
+      "n": 155,
+      "date": "2024-04-30",
+      "bill": "H R 529",
+      "question": "On Passage",
+      "result": "Passed",
+      "title": "Extending Limits of U.S. Customs Waters Act",
+      "issue": "Environment",
+      "votes": {
+        "A000148": "Yea",
+        "C001101": "Yea",
+        "K000375": "Yea",
+        "L000562": "Yea",
+        "M000312": "Yea",
+        "M001196": "Yea",
+        "N000015": "Yea",
+        "P000617": "Nay",
+        "T000482": "Yea"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll155.xml"
+    },
+    {
+      "n": 150,
+      "date": "2024-04-20",
+      "bill": "H R 8035",
+      "question": "On Motion to Recommit",
+      "result": "Failed",
+      "title": "Ukraine Security Supplemental Appropriations Act, 2024",
+      "issue": "Budget",
+      "votes": {
+        "A000148": "No",
+        "C001101": "No",
+        "K000375": "No",
+        "L000562": "No",
+        "M000312": "No",
+        "M001196": "No",
+        "N000015": "No",
+        "P000617": "No",
+        "T000482": "No"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll150.xml"
+    },
+    {
+      "n": 145,
+      "date": "2024-04-20",
+      "bill": "H R 8038",
+      "question": "On Passage",
+      "result": "Passed",
+      "title": "21st Century Peace through Strength Act",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "Yea",
+        "C001101": "Yea",
+        "K000375": "Yea",
+        "L000562": "Yea",
+        "M000312": "Nay",
+        "M001196": "Yea",
+        "N000015": "Yea",
+        "P000617": "Nay",
+        "T000482": "Yea"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll145.xml"
+    },
+    {
+      "n": 140,
+      "date": "2024-04-17",
+      "bill": "H R 6323",
+      "question": "On Passage",
+      "result": "Passed",
+      "title": "Iran Counterterrorism Act",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "Yea",
+        "C001101": "Nay",
+        "K000375": "Nay",
+        "L000562": "Yea",
+        "M000312": "Nay",
+        "M001196": "Nay",
+        "N000015": "Not Voting",
+        "P000617": "Nay",
+        "T000482": "Nay"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll140.xml"
+    },
+    {
+      "n": 135,
+      "date": "2024-04-17",
+      "bill": "H R 4639",
+      "question": "On Agreeing to the Amendment",
+      "result": "Failed",
+      "title": "On Agreeing to the Amendment",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "No",
+        "C001101": "Aye",
+        "K000375": "Aye",
+        "L000562": "Aye",
+        "M000312": "No",
+        "M001196": "No",
+        "N000015": "No",
+        "P000617": "No",
+        "T000482": "No"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll135.xml"
+    },
+    {
+      "n": 130,
+      "date": "2024-04-16",
+      "bill": "H R 6603",
+      "question": "On Motion to Suspend the Rules and Pass, as Amended",
+      "result": "Passed",
+      "title": "No Technology for Terror Act",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "Yea",
+        "C001101": "Yea",
+        "K000375": "Yea",
+        "L000562": "Yea",
+        "M000312": "Nay",
+        "M001196": "Yea",
+        "N000015": "Yea",
+        "P000617": "Nay",
+        "T000482": "Yea"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll130.xml"
+    },
+    {
+      "n": 125,
+      "date": "2024-04-16",
+      "bill": "H RES 1149",
+      "question": "On Agreeing to the Resolution",
+      "result": "Passed",
+      "title": "Providing for consideration of the bill H.R. 6323, H.R. 4691, H.R. 5947, H.R. 6046, and H.R. 4639; and providing for consideration of the resolution H. Res. 1143",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "No",
+        "C001101": "No",
+        "K000375": "No",
+        "L000562": "No",
+        "M000312": "No",
+        "M001196": "No",
+        "N000015": "No",
+        "P000617": "No",
+        "T000482": "No"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll125.xml"
+    },
+    {
+      "n": 120,
+      "date": "2024-04-15",
+      "bill": "H R 7888",
+      "question": "Table Motion to Reconsider",
+      "result": "Passed",
+      "title": "Reforming Intelligence and Securing America Act",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "Aye",
+        "C001101": "Aye",
+        "K000375": "Aye",
+        "L000562": "Aye",
+        "M000312": "No",
+        "M001196": "Aye",
+        "N000015": "Aye",
+        "P000617": "No",
+        "T000482": "Aye"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll120.xml"
+    },
+    {
+      "n": 115,
+      "date": "2024-04-12",
+      "bill": "H R 7888",
+      "question": "On Agreeing to the Amendment",
+      "result": "Agreed to",
+      "title": "On Agreeing to the Amendment",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "No",
+        "C001101": "Aye",
+        "K000375": "No",
+        "L000562": "No",
+        "M000312": "No",
+        "M001196": "No",
+        "N000015": "No",
+        "P000617": "Aye",
+        "T000482": "Aye"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll115.xml"
+    },
+    {
+      "n": 110,
+      "date": "2024-04-11",
+      "bill": "S 382",
+      "question": "On Motion to Suspend the Rules and Pass",
+      "result": "Passed",
+      "title": "Puyallup Tribe of Indians Land Into Trust Confirmation Act",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "Yea",
+        "C001101": "Yea",
+        "K000375": "Yea",
+        "L000562": "Yea",
+        "M000312": "Yea",
+        "M001196": "Yea",
+        "N000015": "Yea",
+        "P000617": "Yea",
+        "T000482": "Yea"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll110.xml"
+    },
+    {
+      "n": 105,
+      "date": "2024-04-09",
+      "bill": "H R 6655",
+      "question": "On Motion to Suspend the Rules and Pass, as Amended",
+      "result": "Passed",
+      "title": "A Stronger Workforce for America Act",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "Yea",
+        "C001101": "Yea",
+        "K000375": "Yea",
+        "L000562": "Yea",
+        "M000312": "Yea",
+        "M001196": "Yea",
+        "N000015": "Yea",
+        "P000617": "Yea",
+        "T000482": "Yea"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll105.xml"
+    },
+    {
+      "n": 100,
+      "date": "2024-03-21",
+      "bill": "H R 7023",
+      "question": "On Motion to Recommit",
+      "result": "Failed",
+      "title": "Creating Confidence in Clean Water Permitting Act",
+      "issue": "Environment",
+      "votes": {
+        "A000148": "Yea",
+        "C001101": "Yea",
+        "K000375": "Yea",
+        "L000562": "Yea",
+        "M000312": "Yea",
+        "M001196": "Yea",
+        "N000015": "Yea",
+        "P000617": "Not Voting",
+        "T000482": "Yea"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll100.xml"
+    },
+    {
+      "n": 95,
+      "date": "2024-03-20",
+      "bill": "H R 6009",
+      "question": "On Passage",
+      "result": "Passed",
+      "title": "Restoring American Energy Dominance Act",
+      "issue": "Environment",
+      "votes": {
+        "A000148": "Nay",
+        "C001101": "Nay",
+        "K000375": "Nay",
+        "L000562": "Nay",
+        "M000312": "Nay",
+        "M001196": "Nay",
+        "N000015": "Nay",
+        "P000617": "Nay",
+        "T000482": "Nay"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll095.xml"
+    },
+    {
+      "n": 90,
+      "date": "2024-03-20",
+      "bill": "H RES 1085",
+      "question": "On Agreeing to the Resolution",
+      "result": "Passed",
+      "title": "Providing for consideration of the bills H.R. 1023, H.R. 1121, H.R. 6009, and H.R. 7023; providing for consideration of the concurrent resolution H. Con. Res. 86; and providing for consideration of the resolution H. Res. 987",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "No",
+        "C001101": "No",
+        "K000375": "No",
+        "L000562": "No",
+        "M000312": "No",
+        "M001196": "No",
+        "N000015": "No",
+        "P000617": "No",
+        "T000482": "No"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll090.xml"
+    },
+    {
+      "n": 85,
+      "date": "2024-03-12",
+      "bill": "H RES 1065",
+      "question": "On Agreeing to the Resolution",
+      "result": "Passed",
+      "title": "Denouncing the Biden administration’s immigration policies",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "Nay",
+        "C001101": "Nay",
+        "K000375": "Nay",
+        "L000562": "Nay",
+        "M000312": "Nay",
+        "M001196": "Nay",
+        "N000015": "Nay",
+        "P000617": "Nay",
+        "T000482": "Nay"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll085.xml"
+    },
+    {
+      "n": 80,
+      "date": "2024-03-11",
+      "bill": "H R 886",
+      "question": "On Motion to Suspend the Rules and Pass, as Amended",
+      "result": "Passed",
+      "title": "Save Our Seas 2.0 Amendments Act",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "Yea",
+        "C001101": "Yea",
+        "K000375": "Yea",
+        "L000562": "Yea",
+        "M000312": "Yea",
+        "M001196": "Yea",
+        "N000015": "Yea",
+        "P000617": "Yea",
+        "T000482": "Yea"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll080.xml"
+    },
+    {
+      "n": 75,
+      "date": "2024-03-08",
+      "bill": "H R 2799",
+      "question": "On Agreeing to the Amendment",
+      "result": "Failed",
+      "title": "On Agreeing to the Amendment",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "Aye",
+        "C001101": "Aye",
+        "K000375": "Aye",
+        "L000562": "Aye",
+        "M000312": "Aye",
+        "M001196": "Aye",
+        "N000015": "Aye",
+        "P000617": "Aye",
+        "T000482": "Aye"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll075.xml"
+    },
+    {
+      "n": 70,
+      "date": "2024-03-07",
+      "bill": "H R 2799",
+      "question": "On Agreeing to the Amendment",
+      "result": "Agreed to",
+      "title": "On Agreeing to the Amendment",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "Aye",
+        "C001101": "No",
+        "K000375": "Aye",
+        "L000562": "No",
+        "M000312": "No",
+        "M001196": "Aye",
+        "N000015": "No",
+        "P000617": "No",
+        "T000482": "No"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll070.xml"
+    },
+    {
+      "n": 65,
+      "date": "2024-03-06",
+      "bill": "H R 3821",
+      "question": "On Motion to Suspend the Rules and Pass",
+      "result": "Passed",
+      "title": "Firefighter Cancer Registry Reauthorization Act",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "Yea",
+        "C001101": "Yea",
+        "K000375": "Yea",
+        "L000562": "Yea",
+        "M000312": "Yea",
+        "M001196": "Yea",
+        "N000015": "Not Voting",
+        "P000617": "Yea",
+        "T000482": "Yea"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll065.xml"
+    },
+    {
+      "n": 60,
+      "date": "2024-03-05",
+      "bill": "H R 3391",
+      "question": "On Motion to Suspend the Rules and Pass, as Amended",
+      "result": "Passed",
+      "title": "Gabriella Miller Kids First Research Act 2.0",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "Yea",
+        "C001101": "Yea",
+        "K000375": "Yea",
+        "L000562": "Yea",
+        "M000312": "Yea",
+        "M001196": "Yea",
+        "N000015": "Yea",
+        "P000617": "Yea",
+        "T000482": "Yea"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll060.xml"
+    },
+    {
+      "n": 55,
+      "date": "2024-02-28",
+      "bill": "H R 6544",
+      "question": "On Motion to Suspend the Rules and Pass, as Amended",
+      "result": "Passed",
+      "title": "Atomic Energy Advancement Act",
+      "issue": "Environment",
+      "votes": {
+        "A000148": "Yea",
+        "C001101": "Yea",
+        "K000375": "Yea",
+        "L000562": "Yea",
+        "M000312": "Nay",
+        "M001196": "Yea",
+        "N000015": "Yea",
+        "P000617": "Nay",
+        "T000482": "Yea"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll055.xml"
+    },
+    {
+      "n": 50,
+      "date": "2024-02-15",
+      "bill": "H R 2766",
+      "question": "On Motion to Suspend the Rules and Pass, as Amended",
+      "result": "Passed",
+      "title": "Uyghur Policy Act",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "Yea",
+        "C001101": "Yea",
+        "K000375": "Yea",
+        "L000562": "Yea",
+        "M000312": "Yea",
+        "M001196": "Yea",
+        "N000015": "Yea",
+        "P000617": "Yea",
+        "T000482": "Yea"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll050.xml"
+    },
+    {
+      "n": 45,
+      "date": "2024-02-14",
+      "bill": "H RES 1009",
+      "question": "On Ordering the Previous Question",
+      "result": "Passed",
+      "title": "Providing for consideration of the bill (H.R. 7176) Unlocking our Domestic LNG Potential Act",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "Nay",
+        "C001101": "Nay",
+        "K000375": "Nay",
+        "L000562": "Nay",
+        "M000312": "Nay",
+        "M001196": "Nay",
+        "N000015": "Nay",
+        "P000617": "Nay",
+        "T000482": "Nay"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll045.xml"
+    },
+    {
+      "n": 40,
+      "date": "2024-02-07",
+      "bill": "H R 485",
+      "question": "On Passage",
+      "result": "Passed",
+      "title": "Protecting Health Care for All Patients Act",
+      "issue": "Health",
+      "votes": {
+        "A000148": "No",
+        "C001101": "No",
+        "K000375": "No",
+        "L000562": "No",
+        "M000312": "No",
+        "M001196": "No",
+        "N000015": "No",
+        "P000617": "No",
+        "T000482": "No"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll040.xml"
+    },
+    {
+      "n": 35,
+      "date": "2024-02-06",
+      "bill": "H RES 996",
+      "question": "On Agreeing to the Resolution",
+      "result": "Passed",
+      "title": "Providing for consideration of the resolution (H.Res. 863) Impeaching Alejandro Nicholas Mayorkas, Secretary of Homeland Security, for high crimes and misdemeanors, and providing for consideration of the bill (H.R. 485) Protecting Health Care for All Patients Act",
+      "issue": "Health",
+      "votes": {
+        "A000148": "No",
+        "C001101": "No",
+        "K000375": "No",
+        "L000562": "No",
+        "M000312": "No",
+        "M001196": "No",
+        "N000015": "No",
+        "P000617": "No",
+        "T000482": "No"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll035.xml"
+    },
+    {
+      "n": 30,
+      "date": "2024-01-31",
+      "bill": "H R 7024",
+      "question": "On Motion to Suspend the Rules and Pass, as Amended",
+      "result": "Passed",
+      "title": "Tax Relief for American Families and Workers Act",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "Yea",
+        "C001101": "Yea",
+        "K000375": "Yea",
+        "L000562": "Yea",
+        "M000312": "Yea",
+        "M001196": "Yea",
+        "N000015": "Yea",
+        "P000617": "Yea",
+        "T000482": "Yea"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll030.xml"
+    },
+    {
+      "n": 25,
+      "date": "2024-01-30",
+      "bill": "H R 5585",
+      "question": "On Passage",
+      "result": "Passed",
+      "title": "Agent Raul Gonzalez Officer Safety Act",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "Nay",
+        "C001101": "Nay",
+        "K000375": "Yea",
+        "L000562": "Yea",
+        "M000312": "Nay",
+        "M001196": "Nay",
+        "N000015": "Nay",
+        "P000617": "Nay",
+        "T000482": "Nay"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll025.xml"
+    },
+    {
+      "n": 20,
+      "date": "2024-01-29",
+      "bill": "H R 5528",
+      "question": "On Motion to Suspend the Rules and Pass, as Amended",
+      "result": "Passed",
+      "title": "Safe and Smart Federal Purchasing Act",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "Yea",
+        "C001101": "Yea",
+        "K000375": "Yea",
+        "L000562": "Yea",
+        "M000312": "Yea",
+        "M001196": "Not Voting",
+        "N000015": "Yea",
+        "P000617": "Yea",
+        "T000482": "Yea"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll020.xml"
+    },
+    {
+      "n": 15,
+      "date": "2024-01-18",
+      "bill": "H R 2872",
+      "question": "On Motion to Suspend the Rules and Concur in the Senate Amendment",
+      "result": "Passed",
+      "title": "To amend the Permanent Electronic Duck Stamp Act of 2013 to allow the Secretary of the Interior to issue electronic stamps under such Act, and for other purposes",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "Nay",
+        "C001101": "Yea",
+        "K000375": "Yea",
+        "L000562": "Yea",
+        "M000312": "Yea",
+        "M001196": "Yea",
+        "N000015": "Yea",
+        "P000617": "Yea",
+        "T000482": "Yea"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll015.xml"
+    },
+    {
+      "n": 10,
+      "date": "2024-01-12",
+      "bill": "H J RES 98",
+      "question": "On Passage",
+      "result": "Passed",
+      "title": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the National Labor Relations Board relating to “Standard for Determining Joint Employer Status”",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "Nay",
+        "C001101": "Nay",
+        "K000375": "Nay",
+        "L000562": "Not Voting",
+        "M000312": "Nay",
+        "M001196": "Nay",
+        "N000015": "Nay",
+        "P000617": "Nay",
+        "T000482": "Nay"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll010.xml"
+    },
+    {
+      "n": 5,
+      "date": "2024-01-11",
+      "bill": "H RES 947",
+      "question": "On Agreeing to the Resolution",
+      "result": "Passed",
+      "title": "Providing for consideration of (H.R. 788) Stop Settlement Slush Funds Act; (H.J. Res. 98) congressional disapproval of the rule relating to Standard for Determining Joint Employer Status; (S.J. Res. 38) congressional disapproval of the rule relating to Waiver of Buy America Requirements for Electric Vehicle Chargers",
+      "issue": "Unclassified",
+      "votes": {
+        "A000148": "No",
+        "C001101": "No",
+        "K000375": "No",
+        "L000562": "No",
+        "M000312": "No",
+        "M001196": "No",
+        "N000015": "No",
+        "P000617": "No",
+        "T000482": "No"
+      },
+      "url": "https://clerk.house.gov/evs/2024/roll005.xml"
+    }
+  ],
+  "retrieved": "2026-12-19"
+}
