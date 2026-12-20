@@ -1,6 +1,7 @@
 import "@fontsource-variable/inter";
 import "./style.css";
 import "./studies.css";
+import "./public-library.css";
 export const metadata = {
   title: "Mandate · Political intelligence",
   description: "Politics is not a spectator sport.",

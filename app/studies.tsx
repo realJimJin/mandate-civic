@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import {
   ArrowLeft,
-  ArrowRight,
+  Send,
   BookOpen,
   Check,
   ChevronLeft,
@@ -32,7 +32,7 @@ import {
   type Chapter,
   type Note,
 } from "../lib/studies";
-import { Gate, Body, LedgerGraphic, Quiz, ResearchNote } from "./study-board";
+import { Body, LedgerGraphic, Quiz, ResearchNote } from "./study-board";
 import {
   Sheet,
   NameForm,
@@ -43,6 +43,15 @@ import {
   ImportPanel,
   Review,
 } from "./study-forms";
+
+import {
+  Discovery,
+  PublicContext,
+  parentName,
+  usePublicLibrary,
+} from "./public-library";
+import { PickDraft, Publish } from "./publish-study";
+import { publicId } from "../lib/public-library";
 
 const key = "mandate-civic.studies.v1.";
 function load() {
@@ -101,7 +110,22 @@ export function Studies({ hash }: { hash: string }) {
   const [checked, setChecked] = useState(loadChecks);
   const [deletion, remove] = useState<Study>();
   const [, id, chapterId, payload] = hash.split("/");
+  const catalog = usePublicLibrary(id);
+  const [subject, setSubject] = useState<Study>();
+  const target = subject ?? chinatown;
+  const publication = publicId.test(id || "");
   const shared = id === "shared";
+  const readOnly = shared || publication;
+  const drafts = list.filter((s) => s.id !== "chinatown");
+  const personal = list.filter((s) => s.id !== "chinatown" || s.notes.length);
+  function startFork(source: Study) {
+    setSubject(source);
+    popup("fork");
+  }
+  function publish(source: Study) {
+    setSubject(source);
+    popup("publish");
+  }
   const decoded = useMemo(() => {
     if (shared)
       try {
@@ -110,7 +134,11 @@ export function Studies({ hash }: { hash: string }) {
         return undefined;
       }
   }, [payload, shared]);
-  const active = shared ? decoded : list.find((s) => s.id === id);
+  const active = shared
+    ? decoded
+    : publication
+      ? catalog.item?.study
+      : list.find((s) => s.id === id);
   const study = active || chinatown;
   const original = study.id === chinatown.id;
   const current = list.find((s) => s.id === study.id);
@@ -120,7 +148,7 @@ export function Studies({ hash }: { hash: string }) {
   );
   const chapter = study.chapters[idx];
   const entries = study.notes.filter((n) => n.chapter === chapter.id);
-  const editable = !shared && !original;
+  const editable = !readOnly && !original;
   const shareSuffix = shared ? "/" + payload : "";
   const open = (s: Study, c?: string) => navigate(routeFor(s, c));
   const move = (i: number) => {
@@ -132,6 +160,7 @@ export function Studies({ hash }: { hash: string }) {
       );
   };
   const close = () => {
+    setSubject(undefined);
     popup("");
     setProblem("");
     edit(undefined);
@@ -190,7 +219,9 @@ export function Studies({ hash }: { hash: string }) {
       if (e.key?.startsWith(key) && !modal) store(load());
     };
     const onHistory = () => {
+      if (window.location.hash.startsWith("#studies/")) window.scrollTo(0, 0);
       popup("");
+      setSubject(undefined);
       edit(undefined);
       select("");
       receive(undefined);
@@ -255,48 +286,26 @@ export function Studies({ hash }: { hash: string }) {
         next.id,
       );
   }
-  const library = (
+  const local = (
     <>
-      <div className="ms-title">
-        <div>
-          <small>Workspace</small>
-          <h1>Mandate Studies</h1>
-        </div>
-        <div className="ms-actions">
-          <button className="ms-btn" onClick={() => popup("import")}>
-            <Upload />
-            Import
-          </button>
+      <p>
+        Drafts and annotations are stored in this browser. Use Share for a
+        backup or Publish to make an edition public.
+      </p>
+      {!personal.length && (
+        <div className="mc-empty">
+          <h2>No local studies yet</h2>
+          <p>
+            Fork a public study, add a chapter note or start a new
+            investigation.
+          </p>
           <button className="ms-btn solid" onClick={() => popup("new")}>
             <Plus />
             New study
           </button>
         </div>
-      </div>
-      {id && (
-        <p role="alert">
-          This study is unavailable here. Check the full link or import a shared
-          copy.
-        </p>
       )}
-      <button className="ms-cover" onClick={() => open(list[0])}>
-        <Gate />
-        <small>Featured investigation · Boston, MA</small>
-        <strong>{chinatown.title}</strong>
-        <span>
-          Follow a child care grant from the first request to a site visit.
-          Decide what the records can prove.
-        </span>
-        <span className="ms-start">
-          Open study <ArrowRight />
-        </span>
-      </button>
-      <h2>My studies</h2>
-      <p>
-        Your work stays in this browser. Share a snapshot with a collaborator or
-        bring back their notes using Import.
-      </p>
-      {list.map((s) => (
+      {personal.map((s) => (
         <div className="ms-list" key={s.id}>
           <button onClick={() => open(s)}>
             <BookOpen />
@@ -311,6 +320,16 @@ export function Studies({ hash }: { hash: string }) {
             </span>
             <ChevronRight />
           </button>
+          {s.id !== chinatown.id && (
+            <button
+              className="ms-btn"
+              aria-label={"Publish " + s.title}
+              onClick={() => publish(s)}
+            >
+              <Send />
+              Publish
+            </button>
+          )}
           {s.id !== chinatown.id && (
             <button
               aria-label={"Delete " + s.title}
@@ -427,27 +446,39 @@ export function Studies({ hash }: { hash: string }) {
           <div className="ms-sub">
             {original
               ? "Boston · MA-07  /  FY 2024  /  Mandate Civic"
-              : shared
-                ? "Shared snapshot · Unreviewed"
-                : "Local study · Saved in this browser"}
+              : publication
+                ? "Public study · @" + catalog.item?.author
+                : shared
+                  ? "Shared snapshot · Unreviewed"
+                  : "Local study · Saved in this browser"}
             {study.origin && (
-              <a className="ms-origin" href="#studies/chinatown">
-                <GitFork /> View the original Chinatown study
+              <a className="ms-origin" href={"#studies/" + study.origin}>
+                <GitFork /> Based on {parentName(study.origin, catalog)}
               </a>
             )}
           </div>
         </div>
         <div className="ms-actions">
-          <button className="ms-btn" onClick={() => popup("fork")}>
+          {editable && (
+            <button className="ms-btn solid" onClick={() => publish(study)}>
+              <Send />
+              Publish
+            </button>
+          )}
+          <button className="ms-btn" onClick={() => startFork(study)}>
             <GitFork />
             Fork study
           </button>
-          <button className="ms-btn solid" onClick={() => popup("share")}>
+          <button
+            className={editable ? "ms-btn" : "ms-btn solid"}
+            onClick={() => popup("share")}
+          >
             <Share2 />
             Share
           </button>
         </div>
       </div>
+      {catalog.item && <PublicContext item={catalog.item} catalog={catalog} />}
       {shared && (
         <div className="ms-alert">
           <span>Read-only snapshot. Treat contributions as unverified.</span>
@@ -502,10 +533,10 @@ export function Studies({ hash }: { hash: string }) {
               index={idx}
               language={language}
               setLanguage={setLanguage}
-              annotate={shared ? undefined : annotation}
+              annotate={readOnly ? undefined : annotation}
             />
             <div className="ms-actionline">
-              {!shared && (
+              {!readOnly && (
                 <button onClick={() => annotation()}>
                   <NotebookPen />
                   Add note
@@ -546,55 +577,66 @@ export function Studies({ hash }: { hash: string }) {
         </div>
         <div className="ms-side">
           {table}
-          <div className="ms-notes">
-            <div className="ms-between">
-              <h3>
-                <MessageSquare />
-                Chapter notes
-              </h3>
-              <span>{entries.length}</span>
-            </div>
-            {!entries.length && (
-              <p>
-                {shared
-                  ? "No annotations shared for this chapter."
-                  : "Add a question, a source or a translation. Your notes stay in this browser until you share them."}
-              </p>
-            )}
-            {entries.map((n) => (
-              <div key={n.id} className="ms-thread">
-                <ResearchNote note={n} />
-                {!shared && (
-                  <div className="ms-actionline">
-                    <button onClick={() => annotation(n.quote, n)}>Edit</button>
-                    <button
-                      onClick={() => {
-                        edit(n);
-                        popup("deleteNote");
-                      }}
-                    >
-                      Remove
-                    </button>
-                  </div>
-                )}
+          {!publication && (
+            <div className="ms-notes">
+              <div className="ms-between">
+                <h3>
+                  <MessageSquare />
+                  Chapter notes
+                </h3>
+                <span>{entries.length}</span>
               </div>
-            ))}
-            {!shared && (
-              <button className="ms-btn" onClick={() => annotation()}>
-                <Plus />
-                Add note
-              </button>
-            )}
-          </div>
+              {!entries.length && (
+                <p>
+                  {shared
+                    ? "No annotations shared for this chapter."
+                    : "Add a question, a source or a translation. Your notes stay in this browser until you share them."}
+                </p>
+              )}
+              {entries.map((n) => (
+                <div key={n.id} className="ms-thread">
+                  <ResearchNote note={n} />
+                  {!readOnly && (
+                    <div className="ms-actionline">
+                      <button onClick={() => annotation(n.quote, n)}>
+                        Edit
+                      </button>
+                      <button
+                        onClick={() => {
+                          edit(n);
+                          popup("deleteNote");
+                        }}
+                      >
+                        Remove
+                      </button>
+                    </div>
+                  )}
+                </div>
+              ))}
+              {!readOnly && (
+                <button className="ms-btn" onClick={() => annotation()}>
+                  <Plus />
+                  Add note
+                </button>
+              )}
+            </div>
+          )}
           <div className="ms-help">
             <h3>
               <CircleHelp />
               Work together
             </h3>
-            <button onClick={() => popup("import")}>
-              <Upload />
-              Import a collaborator’s notes
-            </button>
+            {publication ? (
+              <button onClick={() => startFork(study)}>
+                <GitFork />
+                Fork to add your own evidence
+              </button>
+            ) : (
+              <button onClick={() => popup("import")}>
+                <Upload />
+                Import a collaborator’s notes
+              </button>
+            )}
             {original && (
               <>
                 <a href={browseLink} target="_blank" rel="noreferrer">
@@ -621,7 +663,44 @@ export function Studies({ hash }: { hash: string }) {
           {warning}
         </div>
       )}
-      {active ? workspace : library}
+      {catalog.storageError && (
+        <p role="alert">Could not save the bookmark. Check browser storage.</p>
+      )}
+      <Discovery
+        catalog={catalog}
+        clone={startFork}
+        popup={popup}
+        local={local}
+        personal={personal.length}
+        visible={!active}
+        unavailable={
+          !id
+            ? undefined
+            : publication
+              ? catalog.resolving
+                ? "Looking up the public study…"
+                : catalog.error
+                  ? "The study couldn’t be loaded. Refresh the library to retry."
+                  : "This public study is unavailable. It may have been withdrawn."
+              : "This study is unavailable here. Check the full link or import a shared copy."
+        }
+      />
+      {active && workspace}
+      {modal === "choosePublish" &&
+        sheet(
+          "Publish a study",
+          <PickDraft
+            drafts={drafts}
+            pick={publish}
+            start={() => popup("new")}
+          />,
+        )}
+      {modal === "publish" &&
+        subject &&
+        sheet(
+          "Publish to the library",
+          <Publish study={subject} catalog={catalog} />,
+        )}
       {modal === "share" &&
         sheet("Share study", <SharePanel study={study} chapter={chapter} />)}
       {modal === "import" &&
@@ -647,14 +726,21 @@ export function Studies({ hash }: { hash: string }) {
           "Fork study",
           <>
             <p>
-              Creates an independent, editable copy of the text, linked sources
-              and annotations. The original keeps its interactive charts and
-              quizzes.
+              Save an editable copy of the text, sources and notes in this
+              browser. You can publish your own edition with a link back to the
+              public study.
             </p>
             <NameForm
-              value={idName(study.title)}
+              value={idName(target.title)}
               action="Create fork"
-              submit={(title) => save(fork(study, title))}
+              submit={(title) =>
+                save(
+                  fork(target, title),
+                  active && study.id === target.id
+                    ? chapter.id
+                    : target.chapters[0].id,
+                )
+              }
             />
           </>,
         )}

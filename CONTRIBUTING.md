@@ -4,6 +4,8 @@ Start with one question a resident could verify. Read METHODOLOGY.md before edit
 
 ## Review a study
 
+For a community study, choose **Discuss on GitHub** and reference the chapter, public source and date. Treat user-submitted work and fork attribution as unverified. For abusive content use GitHub’s report menu. Avoid repeating personal data in a public comment. Maintainers can close a publication issue or label it `hidden`, `spam`, `invalid` or `duplicate` to exclude it on the next successful library refresh. Removing a listing does not erase the underlying post.
+
 Start with [what changed at the Chinatown center](https://realjimjin.github.io/mandate-civic/#studies/chinatown/outcome). Can you find a public record linking a specific expense to HUD grant B-24-CP-MA-0982? A dated inspection could help establish what was completed. An itemized grant report could help establish who paid.
 
 - Check **Browse public contributions** in a chapter to see what others have found. Use **Suggest a public correction** to open a GitHub issue draft. Keep the chapter title, add a public record link, ID and date, and explain what the evidence leaves open. Your GitHub identity and issue will be public if you submit it.

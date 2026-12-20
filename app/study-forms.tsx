@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import {
   type Study,
+  fork,
   type Note,
   type Chapter,
   kinds,
@@ -406,7 +407,9 @@ export function SharePanel({
     change(ids);
     notify("");
   };
-  const canonical = study.id === "chinatown" && !shared.notes.length;
+  const published = study.id.startsWith("p-");
+  const canonical =
+    published || (study.id === "chinatown" && !shared.notes.length);
   const code = canonical ? "" : encodeShare(shared);
   const fragment = canonical
     ? routeFor(study, chapter.id)
@@ -498,21 +501,35 @@ export function SharePanel({
       ) : (
         <p>This study exceeds the link limit. Share the JSON file instead.</p>
       )}
-      <button className="ms-btn" onClick={() => download(shared)}>
+      <button
+        className="ms-btn"
+        onClick={() =>
+          download(published ? fork(shared, shared.title) : shared)
+        }
+      >
         <Download />
         Download study JSON
       </button>
       <hr />
-      <h3>Work with a contributor</h3>
-      <p>
-        Send the link or file. Your collaborator can add notes and share a new
-        copy with notes included. Open that copy to review individual additions.
-        Long links may be cut off in messaging apps.
-      </p>
-      <p>
-        Snapshots are readable by anyone who gets a copy. Share only public
-        information.
-      </p>
+      {published ? (
+        <p>
+          Share this public link to the current chapter. Downloading saves an
+          independent copy with a link back to the original.
+        </p>
+      ) : (
+        <>
+          <h3>Work with a contributor</h3>
+          <p>
+            Send the link or file. Your collaborator can add notes and share a
+            new copy with notes included. Open that copy to review individual
+            additions. Long links may be cut off in messaging apps.
+          </p>
+          <p>
+            Snapshots are readable by anyone who gets a copy. Share only public
+            information.
+          </p>
+        </>
+      )}
     </>
   );
 }

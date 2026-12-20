@@ -10,14 +10,24 @@ Can a parent tell if a classroom renovation is complete from a federal grant rec
 
 ## Mandate Studies
 
-[Open the study library](https://realjimjin.github.io/mandate-civic/#studies). Inspired by [Lichess Studies](https://lichess.org/blog/V0KrLSkAAMo3hsi4/study-chess-the-lichess-way), each investigation is divided into chapters that people can read, annotate and share. No account is needed to use the library.
+[Open the public library](https://realjimjin.github.io/mandate-civic/#studies). Inspired by [Lichess Studies](https://lichess.org/study), each investigation is divided into chapters people can read, annotate and fork. Anyone can browse, bookmark and fork a study. Publishing and commenting require a free GitHub account.
+
+### Discover and publish
+
+- Search for an author, topic, phrase or source ID. Try `@realJimJin`, `华埠` or `2024_6672`. Filter by topic or sort by title, publication date or recent activity. **Saved** holds your bookmarks. **My studies** holds drafts and locally annotated lessons.
+- Choose **Fork study** to build on someone else's work. The copy keeps a link to its parent. **New study** starts a fresh investigation. Write up one question per chapter, cite the relevant records and explain what remains uncertain.
+- Choose **Publish** in the editor. Check the summary, one to three topics, chapters and source URLs. Private notes and their display names are always excluded. Only include material you may share and let others fork. Continuing to GitHub can put the draft in your browser history.
+- On GitHub, review the populated title and description. For a long study use **Copy post** and paste it into the description. Keep the study data intact. Choose **Create** to publish, then return to Mandate and check for the matching entry. Public editions appear after the feed refreshes. No deployment or maintainer approval is needed.
+- The [first publication](https://github.com/realJimJin/mandate-civic/issues/1) also serves as its discussion thread. To withdraw a listing, close its issue. The GitHub post, edit history and other people's copies may remain public. Local edits do not change a published edition.
+
+### Read and exchange private drafts
 
 1. Open a chapter, use the left and right arrow keys to move between chapters, or jump to a funding stage. The featured study includes reading checks and Chinese summaries awaiting review.
 2. Choose **Add note** or select a passage to annotate. Add a question, translation or evidence with its public source URL. **Fork study** makes an editable copy. **New study** starts from a blank page.
 3. Choose **Share** to send the current chapter link or download JSON. A custom study includes all its chapters. Notes and display names are excluded by default. Select only those you want to exchange. For a complete backup include every note.
 4. Open a collaborator’s snapshot or use **Import**. Review notes individually and accept the ones you want to keep. Matching chapter IDs and content are required to merge notes. Fork a changed study to keep both versions.
 
-Work is stored in the current browser. Download a backup before clearing site data or switching devices. Shared snapshots are readable by anyone with the link or file. Link contents can remain in browser history. Use JSON for large studies. Changes travel with new snapshots and do not sync live. See [how to suggest a public correction](CONTRIBUTING.md#review-a-study).
+Drafts, bookmarks, notes and reading progress are stored in the current browser. Download a backup before clearing site data or switching devices. Shared snapshots are readable by anyone with the link or file. Link contents can remain in browser history. Use JSON for large studies. Changes travel with new snapshots and do not sync live. See [how to suggest a public correction](CONTRIBUTING.md#review-a-study).
 
 ## Local development
 

@@ -1,6 +1,14 @@
 # Architecture
 
-The private MVP separates network ingestion from a Next.js App Router application with a prerendered dashboard and two POST endpoints. React with strict TypeScript renders local data, CSS custom properties define themes, and SVG renders the activity series and distribution. The only persisted browser state is a list of bookmarked IDs in localStorage. No accounts or analytics.
+The pilot separates archive ingestion from a Next.js App Router application with a prerendered dashboard and two POST endpoints. React with strict TypeScript renders local records, CSS custom properties define themes and SVG renders the charts. Browser storage holds bookmarked IDs, studies, annotations and reading progress. Mandate keeps no account database.
+
+## Shared study library
+
+`lib/public-library.ts` turns a reviewed study into a GitHub issue draft. A contributor creates it in their GitHub session. The public post contains the title, summary, topics, chapters with citations and optional parent ID. The application never needs a GitHub token. The issue number defines a stable `#studies/p-<number>/<chapter>` route. The original interactive Chinatown study also has its permanent `#studies/chinatown` route.
+
+Opening Studies fetches up to 100 open issues from the public repository at a time, without cookies or a referrer. Older entries can be loaded on demand. Search and sorting run locally across loaded studies. A direct link can fetch its issue separately. GitHub availability and rate limits affect discovery. The built-in lesson, local editor and JSON exchange work offline.
+
+The parser accepts only open publication issues with the designated title prefix and a single versioned JSON block. It checks field lengths, unique chapter IDs, source URLs and parent references. The author and dates come from GitHub. The editor renders user text as plain text. A publication that passes these checks still needs independent fact checking. Only the repository owner's exact copy of the built-in chapters links to the interactive teaching edition.
 
 ## Record flow
 

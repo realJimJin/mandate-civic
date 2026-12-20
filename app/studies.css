@@ -149,23 +149,20 @@
   grid-template-columns: minmax(0, 1fr);
 }
 .ms-board,
-.ms-cover,
 .ms-chapters,
 .ms-notes,
 .ms-quiz {
   border: 1px solid var(--line);
   border-radius: 15px;
 }
-.ms-board,
-.ms-cover {
+.ms-board {
   overflow: hidden;
   text-align: left;
   background: var(--ms-pale);
   border-color: var(--ms-border);
   color: var(--ms-green);
 }
-.ms-illustration,
-.ms-cover {
+.ms-illustration {
   position: relative;
   isolation: isolate;
   background: var(--ms-surface);
@@ -192,8 +189,7 @@
   font-size: 13px;
   font-weight: 500;
 }
-.ms-data small,
-.ms-cover small {
+.ms-data small {
   color: var(--ms-green);
 }
 .ms-number {
@@ -523,45 +519,6 @@
 .ms-mobile-nav {
   display: none;
 }
-.ms .ms-cover {
-  padding: clamp(24px, 4vw, 55px);
-  display: flex;
-  width: 100%;
-  align-items: start;
-  flex-direction: column;
-  gap: 15px;
-  margin-bottom: 36px;
-}
-.ms .ms-cover .ms-gate {
-  width: min(48%, 560px);
-  height: auto;
-}
-.ms-cover strong,
-.ms-cover > span {
-  max-width: 53%;
-  line-height: 1.5;
-}
-.ms-cover strong {
-  text-wrap: balance;
-  font-size: clamp(26px, 2.6vw, 38px);
-  line-height: 1.12;
-  letter-spacing: -0.047em;
-}
-.ms-cover .ms-start {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 10px 15px;
-  font-size: 13px;
-  border-radius: 8px;
-  background: var(--ms-green);
-  color: var(--bg);
-  margin-top: 6px;
-}
-.ms .ms-cover:hover {
-  color: var(--ms-green);
-  border-color: var(--ms-green);
-}
 .ms-list {
   border-top: 1px solid var(--line);
   padding: 9px 0;
@@ -844,20 +801,6 @@
   }
   .ms-sheet :is(input, select, textarea) {
     font-size: 16px;
-  }
-  .ms .ms-cover .ms-gate {
-    width: min(67%, 285px);
-    max-height: 103px;
-  }
-  .ms-cover strong,
-  .ms-cover > span {
-    max-width: 100%;
-  }
-  .ms .ms-cover {
-    padding-bottom: 104px;
-  }
-  .ms-cover .ms-start {
-    margin-top: 0;
   }
   .ms-pager > span {
     display: none;
