@@ -1,0 +1,868 @@
+.ms-launch {
+  margin-left: auto;
+  gap: 6px;
+  color: var(--c0);
+  font-weight: 600;
+}
+.ms-launch + .search {
+  margin-left: 0;
+}
+.ms {
+  --ms-surface: #eaf4ef;
+  --ms-green: #11614f;
+  --ms-pale: #f5f9f7;
+  --ms-border: color-mix(in srgb, var(--ms-green) 16%, var(--bg));
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.dark .ms {
+  --ms-green: #81dfbe;
+  --ms-surface: #1b3029;
+  --ms-pale: #1a2622;
+}
+.ms button,
+.ms a,
+.ms h1,
+.ms h3,
+.ms small,
+.ms-label,
+.ms-between,
+.ms-title,
+.ms-actions,
+.ms-steps,
+.ms-by,
+.ms-pager,
+.ms-kicker,
+.ms-actionline,
+.ms-mobile-nav,
+.ms-sort,
+.ms-list {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ms :is(button, a) {
+  text-decoration: none;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+.ms svg:not(.ms-gate) {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.ms button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+.ms :is(input, textarea, button, a, select):focus-visible,
+.ms-launch:focus-visible {
+  outline: 3px solid var(--c0);
+  outline-offset: 2px;
+}
+.ms-between,
+.ms-title,
+.ms-by,
+.ms-kicker,
+.ms-pager {
+  justify-content: space-between;
+}
+.ms h1 {
+  display: block;
+  text-wrap: balance;
+  font-size: clamp(26px, 2.5vw, 37px);
+  letter-spacing: -0.05em;
+  line-height: 1.16;
+}
+.ms h1 button {
+  display: inline-flex;
+  vertical-align: middle;
+  padding: 6px;
+  color: var(--mut);
+}
+.ms small {
+  letter-spacing: 0.1em;
+  font-size: 10.5px;
+}
+.ms-title {
+  margin: 0 0 26px;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.ms-title > div:first-child {
+  flex: 1 1 400px;
+  min-width: 0;
+}
+.ms-title small,
+.ms-back {
+  margin-bottom: 11px;
+}
+.ms-back {
+  font-size: 13px;
+  color: var(--mut);
+}
+.ms-sub {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--mut);
+}
+.ms-btn {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  font-size: 13px;
+  font-weight: 550;
+  min-height: 37px;
+  padding: 8px 13px;
+  box-shadow: 0 1px 2px #00000008;
+  justify-content: center;
+}
+.ms-btn:hover:not(:disabled) {
+  background: var(--paper);
+  color: var(--ms-green);
+}
+.ms-btn.solid {
+  background: var(--ms-green);
+  color: var(--bg);
+  border-color: var(--ms-green);
+}
+.ms-btn.solid:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--ms-green) 84%, var(--ink));
+  color: var(--bg);
+}
+.ms-actions,
+.ms-actionline {
+  flex-wrap: wrap;
+}
+.ms-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(266px, 24vw, 337px);
+  gap: clamp(16px, 2.3vw, 36px);
+  align-items: start;
+}
+.ms-reading,
+.ms-side {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.ms-board,
+.ms-cover,
+.ms-chapters,
+.ms-notes,
+.ms-quiz {
+  border: 1px solid var(--line);
+  border-radius: 15px;
+}
+.ms-board,
+.ms-cover {
+  overflow: hidden;
+  text-align: left;
+  background: var(--ms-pale);
+  border-color: var(--ms-border);
+  color: var(--ms-green);
+}
+.ms-illustration,
+.ms-cover {
+  position: relative;
+  isolation: isolate;
+  background: var(--ms-surface);
+}
+.ms-illustration {
+  padding: 26px 28px;
+  min-height: 158px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.ms-gate {
+  width: min(54%, 445px);
+  height: auto;
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  opacity: 0.86;
+  z-index: -1;
+}
+.ms-data {
+  width: 53%;
+  line-height: 1.5;
+  font-size: 13px;
+  font-weight: 500;
+}
+.ms-data small,
+.ms-cover small {
+  color: var(--ms-green);
+}
+.ms-number {
+  font-size: clamp(32px, 3.1vw, 49px);
+  font-weight: 630;
+  line-height: 1.14;
+  letter-spacing: -0.06em;
+  margin: 9px 0 4px;
+}
+.ms-steps {
+  gap: 8px;
+  padding: 16px 19px 5px;
+}
+.ms-steps button {
+  flex: 1;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  border-radius: 8px;
+  min-width: 0;
+  padding: 9px;
+  background: transparent;
+  text-align: left;
+  color: var(--mut);
+  line-height: 1.25;
+  font-size: 12px;
+}
+.ms-steps button:hover,
+.ms-steps button[aria-pressed="true"] {
+  background: var(--ms-surface);
+  color: var(--ms-green);
+}
+.ms-steps strong {
+  color: var(--ink);
+  font-size: clamp(14px, 1.21vw, 18px);
+  letter-spacing: -0.035em;
+}
+.ms-steps button[aria-pressed="true"] strong {
+  color: var(--ms-green);
+}
+.ms-rule,
+.ms-rule > span {
+  height: 4px;
+  border-radius: 2px;
+  display: block;
+  background: var(--ms-border);
+}
+.ms-rule {
+  margin-top: 5px;
+}
+.ms-rule > span {
+  background: color-mix(in srgb, var(--ms-green) 43%, var(--ms-surface));
+}
+.ms-steps button:last-child .ms-rule > span,
+.ms-steps button[aria-pressed="true"] .ms-rule > span {
+  background: var(--c0);
+}
+.ms-caption {
+  font-size: 12px;
+  color: var(--mut);
+  line-height: 1.55;
+  padding: 4px 28px 18px;
+}
+.ms-text {
+  padding: 5px 2px;
+}
+.ms h2 {
+  margin: 9px 0 14px;
+  font-size: 25px;
+  letter-spacing: -0.04em;
+}
+.ms-kicker {
+  min-height: 32px;
+}
+.ms-kicker small {
+  color: var(--ms-green);
+  line-height: 1.55;
+}
+.ms-language {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  gap: 5px;
+  align-items: center;
+  color: var(--mut);
+  font-size: 12px;
+}
+.ms-language select {
+  cursor: pointer;
+  appearance: none;
+  border: none;
+  padding: 2px 16px 2px 3px;
+  height: 28px;
+  width: auto;
+  font-size: 12px;
+  box-shadow: none;
+}
+.ms-language svg:last-child {
+  position: absolute;
+  right: 0;
+  pointer-events: none;
+}
+.ms-prose,
+.ms-translation {
+  font-size: 15px;
+  line-height: 1.74;
+  white-space: pre-wrap;
+  max-width: 78ch;
+  letter-spacing: -0.009em;
+}
+.ms-prose::selection {
+  background: #b2ebce;
+  color: #143b35;
+}
+.ms-prose + .ms-btn {
+  margin-top: 10px;
+}
+.ms-translation {
+  margin: 15px 0;
+  padding: 15px 18px;
+  background: var(--paper);
+  border-radius: 10px;
+  letter-spacing: 0;
+}
+.ms-translation small {
+  margin-bottom: 8px;
+}
+.ms-cites {
+  margin-top: 22px;
+  padding: 16px 0 3px;
+  border-top: 1px solid var(--line);
+}
+.ms-cites small {
+  margin-bottom: 6px;
+}
+.ms-cites a {
+  justify-content: space-between;
+  padding: 10px 0;
+  color: var(--ms-green);
+  font-size: 14px;
+}
+.ms-cites a:hover strong,
+.ms-help a:hover,
+.ms-external:hover {
+  text-decoration: underline;
+}
+.ms-cites a + a {
+  border-top: 1px solid var(--line);
+}
+.ms-cites a span span {
+  font-size: 12px;
+  color: var(--mut);
+  display: block;
+  margin-top: 3px;
+}
+.ms-actionline {
+  gap: 16px;
+  margin-top: 10px;
+}
+.ms-actionline :is(button, a),
+.ms-help :is(button, a),
+.ms-external {
+  font-size: 13px;
+  color: var(--ms-green);
+  font-weight: 550;
+  padding-block: 4px;
+}
+.ms-actionline :is(button, a):hover,
+.ms-help :is(button, a):hover {
+  text-decoration: underline;
+}
+.ms-quiz {
+  padding: 22px 24px;
+  background: var(--paper);
+}
+.ms-quiz small {
+  color: var(--ms-green);
+}
+.ms-quiz h3 {
+  margin: 10px 0 15px;
+  font-size: 17px;
+}
+.ms-quiz button {
+  margin-top: 7px;
+  width: 100%;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  text-align: left;
+  justify-content: start;
+  padding: 9px 12px;
+  border-radius: 9px;
+  font-size: 13.5px;
+}
+.ms-quiz button > span {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--paper);
+  display: grid;
+  place-items: center;
+  flex: none;
+  font-size: 12px;
+}
+.ms-quiz .ms-ok {
+  color: var(--ms-green);
+  background: var(--ms-surface);
+  border-color: var(--ms-green);
+}
+.ms-quiz .ms-try {
+  border-color: #c9804a;
+}
+.ms-quiz p {
+  margin-bottom: 0;
+}
+.ms-pager {
+  font-size: 13px;
+  color: var(--mut);
+  flex-wrap: wrap;
+}
+.ms-chapters,
+.ms-notes,
+.ms-help {
+  padding: 19px 18px;
+  min-width: 0;
+}
+.ms-chapters .ms-between > span,
+.ms-notes .ms-between > span {
+  color: var(--mut);
+  font-size: 12px;
+}
+.ms-track {
+  margin: 14px -7px -5px;
+  display: grid;
+  gap: 3px;
+}
+.ms-track button {
+  text-align: left;
+  justify-content: start;
+  font-size: 13px;
+  border-radius: 9px;
+  padding: 11px 9px;
+  gap: 10px;
+  line-height: 1.45;
+}
+.ms-track button:hover {
+  background: var(--paper);
+}
+.ms-track button > span {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  color: var(--mut);
+  font-size: 11px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+}
+.ms-track button[aria-current="step"] {
+  background: var(--ms-surface);
+  color: var(--ms-green);
+  font-weight: 620;
+}
+.ms-track button[aria-current="step"] > span {
+  color: var(--bg);
+  background: var(--ms-green);
+  border: none;
+}
+.ms-track button > svg {
+  margin-left: auto;
+}
+.ms-notes p,
+.ms-help p {
+  font-size: 13px;
+  margin: 12px 0 15px;
+}
+.ms-notes > .ms-btn {
+  width: 100%;
+}
+.ms-thread,
+.ms-review {
+  border-top: 1px solid var(--line);
+  padding: 15px 0;
+}
+.ms-thread:first-of-type {
+  margin-top: 12px;
+}
+.ms-by {
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+.ms-by span {
+  color: var(--mut);
+}
+.ms-note-text,
+.ms-entry blockquote {
+  font-size: 13px;
+  line-height: 1.52;
+  white-space: pre-wrap;
+}
+.ms-entry blockquote {
+  margin: 8px 0;
+  padding: 6px 9px;
+}
+.ms-thread .ms-actionline button {
+  font-size: 12px;
+  padding: 0;
+  color: var(--mut);
+}
+.ms-help {
+  padding-top: 4px;
+}
+.ms-help h3 {
+  margin-bottom: 11px;
+  font-size: 14px;
+}
+.ms-help a,
+.ms-help button {
+  text-align: left;
+  font-weight: 490;
+  justify-content: start;
+  margin: 5px 0;
+}
+.ms-help p {
+  font-size: 12px;
+}
+.ms-mobile-nav {
+  display: none;
+}
+.ms .ms-cover {
+  padding: clamp(24px, 4vw, 55px);
+  display: flex;
+  width: 100%;
+  align-items: start;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 36px;
+}
+.ms .ms-cover .ms-gate {
+  width: min(48%, 560px);
+  height: auto;
+}
+.ms-cover strong,
+.ms-cover > span {
+  max-width: 53%;
+  line-height: 1.5;
+}
+.ms-cover strong {
+  text-wrap: balance;
+  font-size: clamp(26px, 2.6vw, 38px);
+  line-height: 1.12;
+  letter-spacing: -0.047em;
+}
+.ms-cover .ms-start {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 15px;
+  font-size: 13px;
+  border-radius: 8px;
+  background: var(--ms-green);
+  color: var(--bg);
+  margin-top: 6px;
+}
+.ms .ms-cover:hover {
+  color: var(--ms-green);
+  border-color: var(--ms-green);
+}
+.ms-list {
+  border-top: 1px solid var(--line);
+  padding: 9px 0;
+}
+.ms-list button:first-child {
+  flex: 1;
+  padding-block: 11px;
+  text-align: left;
+  gap: 14px;
+  justify-content: start;
+}
+.ms-list button:first-child > svg:last-child {
+  margin-left: auto;
+}
+.ms-list button:first-child > svg:first-child {
+  color: var(--c0);
+  width: 23px;
+  height: 23px;
+}
+.ms-list span span {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--mut);
+  font-weight: 400;
+}
+.ms-alert {
+  background: var(--ms-surface);
+  color: var(--ms-green);
+  padding: 13px 16px;
+  border-radius: 10px;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ms-sheet {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  border: 1px solid var(--line);
+  width: min(94%, 510px);
+  max-width: none;
+  height: fit-content;
+  max-height: 90dvh;
+  overscroll-behavior: contain;
+  padding: 25px;
+  border-radius: 16px;
+  color: var(--ink);
+  box-shadow: 0 16px 55px #0002;
+}
+.ms-sheet h2 {
+  font-size: 21px;
+  margin: 0;
+}
+.ms-sheet .ms-between {
+  margin-bottom: 20px;
+}
+.ms .ms-sheet label {
+  display: block;
+  margin: 16px 0 8px;
+  font-size: 13px;
+  font-weight: 590;
+}
+.ms-sheet :is(input, textarea, select) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 430;
+  line-height: 1.5;
+  min-height: 39px;
+  height: auto;
+  padding: 9px 12px;
+  margin-top: 6px;
+  resize: vertical;
+}
+.ms-sheet .ms-btn {
+  margin: 13px 0 3px;
+}
+.ms-sheet .solid {
+  width: 100%;
+  margin-top: 18px;
+}
+.ms-sheet hr {
+  border: none;
+  border-top: 1px solid var(--line);
+  margin: 20px 0;
+}
+.ms .ms-origin,
+.ms-choose summary {
+  margin-top: 8px;
+  color: var(--ms-green);
+  font-size: 13px;
+  cursor: pointer;
+  font-weight: 560;
+}
+.ms-choose[open] {
+  max-height: 34dvh;
+  overflow-y: auto;
+}
+.ms-sheet p {
+  font-size: 13px;
+}
+.ms-sheet a {
+  display: inline;
+  text-decoration: underline;
+}
+.ms-sheet [role="alert"] {
+  color: #b6512a;
+  font-weight: 550;
+}
+.dark .ms-sheet [role="alert"] {
+  color: #ffb48a;
+}
+.ms-sheet .ms-src-edit {
+  background: var(--paper);
+  padding: 12px 16px;
+  border-radius: 10px;
+  margin-top: 14px;
+}
+.ms-sheet .ms-src-edit .ms-between {
+  margin: 0;
+}
+.ms-sheet .ms-src-edit input {
+  background: var(--bg);
+}
+.ms .ms-sheet .ms-check {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+}
+.ms-check input {
+  width: 17px;
+  height: 17px;
+  min-height: 0;
+  margin: 0;
+  flex: none;
+  accent-color: var(--ms-green);
+}
+.ms-sort {
+  gap: 8px;
+  border-bottom: 1px solid var(--line);
+  padding: 9px 0;
+  font-size: 13px;
+}
+.ms-sort strong {
+  margin-right: auto;
+}
+.ms-sort button,
+.ms-sheet .ms-between button {
+  padding: 6px;
+}
+@media (max-width: 1180px) {
+  .ms-steps {
+    gap: 0;
+    padding-inline: 7px;
+  }
+  .ms-steps button {
+    padding-inline: 6px;
+    font-size: 11px;
+  }
+  .ms-layout {
+    gap: 18px;
+  }
+  .ms-chapters,
+  .ms-notes {
+    padding: 15px;
+  }
+  .ms-caption {
+    padding-inline: 15px;
+  }
+}
+@media (max-width: 840px) {
+  .ms-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ms-mobile-nav {
+    display: flex;
+    gap: 4px;
+  }
+  .ms-mobile-nav select {
+    min-width: 0;
+    flex: 1;
+  }
+  .ms-mobile-nav button {
+    padding: 10px;
+  }
+  .ms-side {
+    gap: 16px;
+  }
+  .ms-side .ms-notes {
+    grid-row: 1;
+  }
+  .ms-illustration {
+    min-height: 140px;
+  }
+  .ms-steps button {
+    padding-inline: 8px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 600px) {
+  .ms-title {
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .ms-title h1 {
+    font-size: 26px;
+  }
+  .ms-actions {
+    width: 100%;
+  }
+  .ms-actions .ms-btn {
+    flex: 1;
+  }
+  .ms-launch {
+    font-size: 12px;
+    gap: 3px;
+  }
+  .ms-launch svg {
+    display: none;
+  }
+  .ms-illustration {
+    padding: 17px 16px;
+    min-height: 130px;
+  }
+  .ms-gate {
+    width: 48%;
+  }
+  .ms-data {
+    width: 62%;
+    font-size: 11px;
+  }
+  .ms-data small {
+    font-size: 9.5px;
+  }
+  .ms-number {
+    font-size: 28px;
+  }
+  .ms-steps {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 8px;
+  }
+  .ms-steps button {
+    font-size: 11px;
+    gap: 3px;
+  }
+  .ms-caption {
+    font-size: 11.5px;
+    padding: 6px 15px 13px;
+  }
+  .ms-reading {
+    gap: 13px;
+  }
+  .ms-quiz {
+    padding: 15px;
+  }
+  .ms-kicker small {
+    font-size: 9px;
+    letter-spacing: 0.055em;
+  }
+  .ms-text h2 {
+    font-size: 22px;
+  }
+  .ms-prose {
+    font-size: 14px;
+  }
+  .ms-sheet {
+    padding: 20px;
+  }
+  .ms-sheet :is(input, select, textarea) {
+    font-size: 16px;
+  }
+  .ms .ms-cover .ms-gate {
+    width: min(67%, 285px);
+    max-height: 103px;
+  }
+  .ms-cover strong,
+  .ms-cover > span {
+    max-width: 100%;
+  }
+  .ms .ms-cover {
+    padding-bottom: 104px;
+  }
+  .ms-cover .ms-start {
+    margin-top: 0;
+  }
+  .ms-pager > span {
+    display: none;
+  }
+  .ms-btn {
+    font-size: 12.5px;
+  }
+}

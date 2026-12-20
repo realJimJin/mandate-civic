@@ -1,6 +1,13 @@
 "use client";
-import { useState, useEffect, useRef, ReactNode } from "react";
 import {
+  useState,
+  useEffect,
+  useRef,
+  useSyncExternalStore,
+  ReactNode,
+} from "react";
+import {
+  Library,
   Users,
   Landmark,
   BookOpen,
@@ -39,6 +46,7 @@ import {
   Bills,
   memberFor,
 } from "./intelligence";
+import { Studies } from "./studies";
 import { Family } from "./family";
 import { Research } from "./research";
 import { Activity } from "./chart";
@@ -68,6 +76,7 @@ const nav = [
   ["Compare policies", Scale],
   ["Civic academy", GraduationCap],
   ["Research assistant", Search],
+  ["Mandate Studies", Library],
   ["Saved officials", Bookmark],
   ["Source library", Database],
 ] as const;
@@ -234,9 +243,24 @@ function Comparison({ person }: { person: Person }) {
     </>
   );
 }
+function subscribeHash(listener: () => void) {
+  window.addEventListener("hashchange", listener);
+  return () => window.removeEventListener("hashchange", listener);
+}
 export default function Page() {
+  const hash = useSyncExternalStore(
+    subscribeHash,
+    () => window.location.hash,
+    () => "",
+  );
+  const inStudies = hash === "#studies" || hash.startsWith("#studies/");
   const [p, P] = useState(first),
-    [page, set] = useState("Overview"),
+    [basePage, set] = useState("Overview"),
+    page = inStudies
+      ? "Mandate Studies"
+      : hash === "#chinatown"
+        ? "Family civic lab"
+        : basePage,
     [query, Q] = useState(""),
     [filter, F] = useState("All"),
     [dark, D] = useState(false),
@@ -247,7 +271,18 @@ export default function Page() {
     [metric, H] = useState("Votes cast");
   const dialog = useRef<HTMLDialogElement>(null);
   const go = (s: string) => {
-    set(s);
+    if (s === "Mandate Studies") window.location.hash = "studies";
+    else if (s === "Family civic lab") window.location.hash = "chinatown";
+    else {
+      const current = window.location.hash;
+      if (
+        current === "#studies" ||
+        current.startsWith("#studies/") ||
+        current === "#chinatown"
+      )
+        window.location.hash = "";
+      set(s);
+    }
     M(false);
     Q("");
     F("All");
@@ -261,6 +296,7 @@ export default function Page() {
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       if (e.key === "Escape") M(false);
+      if (document.querySelector("dialog[open]")) return;
       if ((e.ctrlKey || e.metaKey) && e.key === "k") {
         e.preventDefault();
         go("Officials");
@@ -455,6 +491,12 @@ export default function Page() {
           </button>
           <ChevronRight size={14} />
           <strong>{profile ? p.name : page}</strong>
+          {!inStudies && (
+            <button className="ms-launch" onClick={() => go("Mandate Studies")}>
+              <Library />
+              Studies
+            </button>
+          )}
           <button
             className="search"
             aria-label="Search directory"
@@ -476,7 +518,16 @@ export default function Page() {
           </button>
         </header>
         <article>
-          {page === "Family civic lab" && <Family />}
+          {inStudies && <Studies hash={hash} />}
+          {page === "Family civic lab" && (
+            <>
+              <a className="btn" href="#studies/chinatown">
+                <Library />
+                Investigate Chinatown funding
+              </a>
+              <Family />
+            </>
+          )}
           {profile && (
             <>
               <div className={"hero " + (fed(p) ? "" : "state")}>
@@ -904,6 +955,10 @@ export default function Page() {
           {page === "Civic academy" && (
             <>
               <h1>Civic academy</h1>
+              <a className="btn" href="#studies/chinatown">
+                <Library />
+                Chinatown funding study
+              </a>{" "}
               <button className="btn" onClick={() => go("Family civic lab")}>
                 中文 · Family civic lab ↗
               </button>

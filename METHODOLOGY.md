@@ -31,9 +31,15 @@ Reviewed 2026-12-19. The two Massachusetts examples were selected for the pilot.
 
 The Family civic lab pairs English editorial summaries with AI-generated Simplified and Traditional Chinese. Both inherit the English source links. The campaign quotations remain in English. Have bilingual reviewers check the content before classroom distribution. The fictional ledger illustrates implementation separately. For future records use implemented for documented delivery of the specified action, partially implemented for a documented subset, pending for an active process, withdrawn for explicit retraction, no documented action for a completed scoped search with no matching action, and insufficient evidence for unresolved gaps. Distinguish filing a measure from enacting, funding and delivering it. Report observable outcomes separately from causal claims. Neither partisan loyalty nor changing parties establishes good judgment.
 
+## Chinatown study
+
+The last chapter compares [BCNC’s September 23, 2025 account](https://bcnc.net/news/congresswoman-ayanna-pressley-celebrates-bcnc-child-care/) with [its director’s statement published by Rep. Pressley](https://pressley.house.gov/2025/09/23/pressley-community-partners-celebrate-425k-delivered-for-childcare-at-boston-chinatown-neighborhood-center/). These accounts describe improvements at Acorn and identify multiple funding sources. Neither itemizes the costs paid by this federal grant. The site visit predates the payment snapshot. The chapters follow the questions a reader can ask of the records.
+
+The study’s Chinese summaries are AI translations awaiting community review. Treat shared annotations and edited copies as independent contributions. Check the underlying record before relying on a claim.
+
 ## Corrections
 
-Contact the repository maintainer privately with the official ID, date, record, disputed text and primary source. Preserve prior versions. Review conflicts against contemporaneous evidence, mark gaps and stale claims, and explain accepted changes with source links and dates in the Git log. Update tests and derived displays. Do not expose submitter details. No public intake service exists yet.
+Use the [chapter review process](CONTRIBUTING.md#review-a-study) for public evidence. Contact the repository maintainer privately for sensitive reports. Include the official ID, date, record, disputed text and primary source. Preserve prior versions. Review conflicts against contemporaneous evidence, mark gaps and stale claims, and explain accepted changes with source links and dates in the Git log. Update tests and derived displays. Do not expose private submitter details.
 
 ## Provider review
 

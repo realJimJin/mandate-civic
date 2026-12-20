@@ -11,7 +11,8 @@
     "check": "tsc --noEmit",
     "import": "node --import tsx scripts/import.ts",
     "smoke": "node scripts/smoke.mjs",
-    "model": "sh scripts/model.sh"
+    "model": "sh scripts/model.sh",
+    "preview:build": "node scripts/preview.cjs"
   },
   "keywords": [],
   "author": "",
@@ -35,7 +36,8 @@
     "playwright-core": "^1.66.1",
     "prettier": "^3.10.3",
     "tsx": "^4.23.16",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "esbuild": "0.28.2"
   },
   "private": true
 }

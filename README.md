@@ -4,9 +4,20 @@ Political intelligence for citizens. Politics is not a spectator sport.
 
 ## Try the Massachusetts pilot
 
-Can a parent tell if a classroom renovation is complete from a federal grant record? Open 中文 → Education and inspect the Chinatown example. Compare a request, an appropriation, an obligation and an outlay. Trace a claim to the linked record. The pilot uses historical samples and includes separately labeled practice material.
+Can a parent tell if a classroom renovation is complete from a federal grant record? [Investigate Chinatown’s $425,000 request](https://realjimjin.github.io/mandate-civic/#studies/chinatown). Follow five chapters from a congressional funding request to a visit at the center. Check the source behind each claim. The pilot uses historical samples and includes separately labeled practice material.
 
 [Project pitch](PITCH.md) · [Contribute](CONTRIBUTING.md) · [Review the evidence](METHODOLOGY.md) · [Run a family pilot](PILOT.md)
+
+## Mandate Studies
+
+[Open the study library](https://realjimjin.github.io/mandate-civic/#studies). Inspired by [Lichess Studies](https://lichess.org/blog/V0KrLSkAAMo3hsi4/study-chess-the-lichess-way), each investigation is divided into chapters that people can read, annotate and share. No account is needed to use the library.
+
+1. Open a chapter, use the left and right arrow keys to move between chapters, or jump to a funding stage. The featured study includes reading checks and Chinese summaries awaiting review.
+2. Choose **Add note** or select a passage to annotate. Add a question, translation or evidence with its public source URL. **Fork study** makes an editable copy. **New study** starts from a blank page.
+3. Choose **Share** to send the current chapter link or download JSON. A custom study includes all its chapters. Notes and display names are excluded by default. Select only those you want to exchange. For a complete backup include every note.
+4. Open a collaborator’s snapshot or use **Import**. Review notes individually and accept the ones you want to keep. Matching chapter IDs and content are required to merge notes. Fork a changed study to keep both versions.
+
+Work is stored in the current browser. Download a backup before clearing site data or switching devices. Shared snapshots are readable by anyone with the link or file. Link contents can remain in browser history. Use JSON for large studies. Changes travel with new snapshots and do not sync live. See [how to suggest a public correction](CONTRIBUTING.md#review-a-study).
 
 ## Local development
 
@@ -23,6 +34,8 @@ npm start -- -H 127.0.0.1
 ```
 
 For the full smoke test install the local model first. In another shell run `npm run smoke` with Chromium installed. Set CHROMIUM to its executable if different from /usr/bin/chromium. This test uses a disposable browser without its sandbox for trusted localhost only.
+
+For the standalone Pages preview, run `npm run preview:build` and open `preview-out/index.html`. The file bundles the archive, styles, fonts and app for offline use. It uses local keyword search and an archived district example. External source links and GitHub require connectivity. The `gh-pages` branch carries this HTML file, the license, notices and `.nojekyll`.
 
 ## Explore
 

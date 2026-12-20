@@ -5,3 +5,4 @@ node_modules
 next-env.d.ts
 data/review.json
 .models/
+preview-out/
