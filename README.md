@@ -12,6 +12,14 @@ Can a parent tell if a classroom renovation is complete from a federal grant rec
 
 [Open the public library](https://mandate-civic.realjemeny246.chatgpt.site/#studies). Inspired by [Lichess Studies](https://lichess.org/study), each investigation is divided into chapters people can read, annotate and fork. Anyone can browse, bookmark and fork a study. [Create a free Mandate account](https://mandate-civic.realjemeny246.chatgpt.site/#studies/signup) to publish directly. All you need is a username, password and recovery email. Reading and forking are open to everyone.
 
+### Profiles and following
+
+Open an author’s username on a public study to see their profile, or type an exact handle like `@realJimJin` into the library search box and choose **View profile**. [The original author profile](https://mandate-civic.realjemeny246.chatgpt.site/#studies/@realJimJin) includes the five-chapter Chinatown investigation. Use **Copy link** to share a profile.
+
+- Sign in and select **Follow** on an author’s profile. The [Following tab](https://mandate-civic.realjemeny246.chatgpt.site/#studies/following) lists the authors you follow and their studies, newest first. Choose **Refresh following** for new publications. Return to an author’s profile to unfollow.
+- Your public profile shows your username, public studies and follower count. Your email, drafts, notes, bookmarks and list of followed authors remain private. Follows are saved to your account. Bookmarks and drafts stay in your browser.
+- Select your username to view your own public profile. Choose **My publications** to manage published editions.
+
 ### Discover and publish
 
 - Search for an author, topic, phrase or source ID. Try `@realJimJin`, `华埠` or `2024_6672`. Filter by topic or sort by title, publication date or recent activity. **Saved** holds your bookmarks. **My studies** holds drafts and locally annotated lessons.
@@ -20,7 +28,7 @@ Can a parent tell if a classroom renovation is complete from a federal grant rec
 - [Forgot your password?](https://mandate-civic.realjemeny246.chatgpt.site/#studies/reset) Enter your email and follow the link to choose a new password. Sign in again after resetting. Signing out, leaving the page, reloading or reaching the sign-in time limit ends your session.
 - If you joined with a private key, choose **Have an old sign-in key? Set a password** under **Sign in**. Enter your original username, key, recovery email and password. Verify the email, then select **Finish upgrade**. Keep your original key until the upgrade succeeds. A key-only account has no recovery email yet.
 - Choose **Publish** in the editor. Review the summary, topics, chapters and source URLs. Private notes and their display names are excluded. Only include material you may share and let others fork. Confirm permission and select **Publish study** to get a public link.
-- Open your username to see **My publications** and withdraw an edition. Local edits leave the public edition unchanged. Withdrawal removes the listing and the public link. Previously shared copies and independent forks may still exist.
+- Select **My publications** to withdraw an edition. Local edits leave the public edition unchanged. Withdrawal removes the listing and the public link. Previously shared copies and independent forks may still exist.
 - Already have drafts on [the original preview](https://realjimjin.github.io/mandate-civic/#studies)? Choose **Publish** and **Continue on Mandate** to review the chapters and sources on the new site. That link may remain in browser history. Use **Share** and JSON export for a longer study. The [original Chinatown discussion](https://github.com/realJimJin/mandate-civic/issues/1) remains on GitHub.
 
 ### Read and exchange private drafts

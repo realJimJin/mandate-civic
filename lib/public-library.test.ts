@@ -11,6 +11,8 @@ import {
   searchLibrary,
   topicsFrom,
   loadPublic,
+  loadProfile,
+  profileRoute,
   loadOne,
   featured,
   home,
@@ -420,4 +422,236 @@ test("registration throttling applies across usernames", async () => {
       ).body.token,
     );
   assert.equal((await api("register", second)).status, 429);
+});
+
+test("public profiles show only published research and aggregate counts", async () => {
+  const { api, reader, other, publish, sqlite } = await enrolled();
+  const url = "profile?username=CIVICreader";
+  assert.deepEqual((await api(url)).body, {
+    username: reader.username,
+    followers: 0,
+    published: 0,
+    featured: false,
+    rows: [],
+    next: null,
+  });
+  assert.equal((await api("profile?username=MissingPerson")).status, 404);
+  assert.equal((await api("profile?username=bad%2Fname")).status, 404);
+  const {
+    body: { id, revision },
+  } = await api("publish", publish);
+  const target = { account: other, author: reader.username };
+  assert.equal((await api("follow", target)).body.followers, 1);
+  const display = (await api(url)).body;
+  assert.deepEqual(Object.keys(display).sort(), [
+    "featured",
+    "followers",
+    "next",
+    "published",
+    "rows",
+    "username",
+  ]);
+  assert.equal(display.rows[0].id, id);
+  assert.equal(display.published, 1);
+  for (const privateValue of [
+    reader.token,
+    other.username,
+    first.email,
+    second.email,
+    first.password,
+    "recovery_email",
+    "auth_uid",
+    "key_hash",
+  ])
+    assert.ok(!JSON.stringify(display).includes(privateValue));
+  assert.equal(
+    (await api("withdraw", { account: reader, id, revision })).status,
+    200,
+  );
+  assert.equal((await api(url)).body.published, 0);
+  assert.equal(
+    (await api("following", { account: other })).body.rows.length,
+    0,
+  );
+  await api("publish", publish);
+  sqlite.exec("UPDATE publications SET state='hidden'");
+  assert.equal((await api(url)).body.published, 0);
+  assert.equal(
+    (await api("following", { account: other })).body.rows.length,
+    0,
+  );
+  sqlite.exec("UPDATE authors SET suspended=1 WHERE username='CivicReader'");
+  assert.equal((await api(url)).status, 404);
+  assert.deepEqual(
+    (await api("following", { account: other })).body.authors,
+    [],
+  );
+  assert.equal((await api("follow", target)).status, 404);
+});
+test("follow and unfollow are idempotent, private, authenticated and scoped to the account", async () => {
+  const { api, reader, other, publish } = await enrolled();
+  const target = { account: other, author: reader.username.toLowerCase() };
+  assert.equal((await api("follow")).status, 404);
+  assert.equal((await api("following")).status, 404);
+  assert.equal((await api("follow", { author: reader.username })).status, 401);
+  assert.equal(
+    (await api("follow", target, "https://example.org")).status,
+    403,
+  );
+  assert.equal(
+    (await api("follow", { ...target, account: reader })).status,
+    400,
+  );
+  assert.equal(
+    (await api("follow", { ...target, reader: reader.username })).status,
+    400,
+  );
+  assert.equal(
+    (
+      await api("follow", {
+        ...target,
+        account: { ...reader, token: other.token },
+      })
+    ).status,
+    401,
+  );
+  assert.equal(
+    (await api("follow", { ...target, author: "NotHere" })).status,
+    404,
+  );
+  assert.equal((await api("relationship", target)).body.following, false);
+  for (let i = 0; i < 2; i++)
+    assert.deepEqual((await api("follow", target)).body, {
+      following: true,
+      followers: 1,
+    });
+  assert.deepEqual(
+    (await api("following", { account: reader })).body.authors,
+    [],
+  );
+  assert.equal(
+    (await api("following", { account: reader, username: other.username }))
+      .status,
+    400,
+  );
+  const pub = (await api("publish", publish)).body;
+  await api("publish", { ...publish, account: other });
+  const signed = (await api("login", login(second))).body;
+  const account = { username: signed.username, token: signed.token };
+  assert.equal(
+    (await api("relationship", { ...target, account })).body.following,
+    true,
+  );
+  const feed = (await api("following", { account })).body;
+  assert.deepEqual(feed.authors, [reader.username]);
+  assert.deepEqual(
+    feed.rows.map((r: { id: string }) => r.id),
+    [pub.id],
+  );
+  assert.equal(feed.featured, false);
+  for (let i = 0; i < 2; i++)
+    assert.deepEqual((await api("unfollow", target)).body, {
+      following: false,
+      followers: 0,
+    });
+  assert.deepEqual((await api("following", { account })).body, {
+    authors: [],
+    rows: [],
+    next: null,
+    featured: false,
+  });
+});
+test("the reserved Chinatown author is followable and follows do not survive account deletion", async () => {
+  const { api, reader, other, sqlite } = await enrolled();
+  const featuredURL = "profile?username=realjimjin";
+  const target = { account: reader, author: "RealJimJin" };
+  assert.equal((await api(featuredURL)).body.username, featured.author);
+  assert.equal((await api(featuredURL)).body.published, 1);
+  assert.equal((await api(featuredURL)).body.featured, true);
+  for (let i = 0; i < 2; i++)
+    assert.deepEqual((await api("follow", target)).body, {
+      following: true,
+      followers: 1,
+    });
+  assert.deepEqual((await api("following", { account: reader })).body, {
+    authors: [featured.author],
+    next: null,
+    rows: [],
+    featured: true,
+  });
+  assert.equal((await api("unfollow", target)).body.followers, 0);
+  await api("follow", target);
+  await api("follow", { account: other, author: reader.username });
+  sqlite.exec("UPDATE authors SET suspended=1 WHERE username='CivicReader'");
+  assert.equal((await api(featuredURL)).body.followers, 0);
+  sqlite.exec("UPDATE authors SET suspended=0 WHERE username='CivicReader'");
+  assert.equal((await api("close", { account: reader })).status, 200);
+  assert.equal((await api(featuredURL)).body.followers, 0);
+  assert.equal(sqlite.prepare("SELECT count(*) AS n FROM follows").get()?.n, 0);
+});
+test("unverified accounts remain unavailable until successful verified sign-in", async () => {
+  const { api, local } = setup(false);
+  await api("register", first);
+  const url = "profile?username=" + first.username;
+  assert.equal((await api(url)).status, 404);
+  await api("login", login());
+  assert.equal((await api(url)).status, 404);
+  local.verify(first.email);
+  await api("login", login());
+  assert.equal((await api(url)).status, 200);
+});
+test("profiles and private feeds paginate independently of library pages, without skipping studies after new publications", async () => {
+  const { api, reader, other, sqlite } = await enrolled();
+  await api("follow", { account: other, author: reader.username });
+  await api("follow", { account: other, author: featured.author });
+  const add = sqlite.prepare(
+    "INSERT INTO publications(author_id,edition,created_at,updated_at) SELECT id,?,?,? FROM authors WHERE username=?",
+  );
+  const stamp = new Date().toISOString();
+  for (let i = 1; i <= 30; i++)
+    add.run(
+      JSON.stringify({ ...draft.data, title: "Edition " + i }),
+      stamp,
+      stamp,
+      reader.username,
+    );
+  const url = "profile?username=" + reader.username;
+  const page = (await api(url)).body;
+  assert.equal(page.published, 30);
+  assert.equal(page.rows.length, 12);
+  assert.equal(page.rows[0].id, "m-30");
+  const feed = (await api("following", { account: other })).body;
+  assert.deepEqual(feed.rows, page.rows);
+  assert.equal(feed.featured, false);
+  add.run(
+    JSON.stringify({ ...draft.data, title: "Added later" }),
+    stamp,
+    stamp,
+    reader.username,
+  );
+  const older = (await api(url + "&before=" + page.next)).body;
+  assert.equal(older.rows[0].id, "m-18");
+  const last = (await api("following", { account: other, before: older.next }))
+    .body;
+  assert.equal(last.rows.length, 6);
+  assert.equal(last.rows.at(-1).id, "m-1");
+  assert.equal(last.featured, true);
+  assert.equal(last.next, null);
+  assert.equal(
+    (await api("following", { account: other, before: -1 })).status,
+    400,
+  );
+});
+test("public profile links and the archived author preserve the public identity", async (t) => {
+  const { api } = setup();
+  t.mock.method(globalThis, "fetch", async (url: string, init: RequestInit) => {
+    assert.equal(init.credentials, "omit");
+    assert.equal(init.referrerPolicy, "no-referrer");
+    const { body, status } = await api(url.split("/api/mandate/")[1]);
+    return Response.json(body, { status });
+  });
+  const founder = await loadProfile("REALJIMJIN");
+  assert.equal(profileRoute(founder!.username), "#studies/@realJimJin");
+  assert.equal(founder?.rows[0].study.id, "chinatown");
+  assert.equal(await loadProfile("no/such/person"), null);
 });

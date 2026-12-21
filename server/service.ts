@@ -1,3 +1,5 @@
+import { view, visible, type Row } from "./publications";
+import { profile, relationship, following } from "./profiles";
 import { z } from "zod";
 import {
   accountSchema,
@@ -27,7 +29,7 @@ const signupFields = loginFields.extend({
     .refine((s) => s.trim().length >= passwordMin),
 });
 const upgradeFields = signupFields.extend({ legacy: legacyFormat });
-type Scalar = string | number;
+type Scalar = string | number | null;
 export interface Database {
   prepare(sql: string): {
     bind(...params: Scalar[]): {
@@ -37,24 +39,6 @@ export interface Database {
     };
   };
 }
-type Row = {
-  id: number;
-  username: string;
-  edition: string;
-  revision: number;
-  created_at: string;
-  updated_at: string;
-};
-const view =
-  "SELECT p.id,a.username,p.edition,p.created_at,p.updated_at,p.revision FROM publications p JOIN authors a ON a.id=p.author_id WHERE p.state='public' AND a.suspended=0";
-const visible = (r: Row) => ({
-  id: "m-" + r.id,
-  author: r.username,
-  edition: JSON.parse(r.edition),
-  revision: r.revision,
-  created: r.created_at,
-  updated: r.updated_at,
-});
 const reserved =
   /^(?:mandate.*|real_?jim_?jin|jimjin|admin(?:istrator)?|moderator|support|official|staff|system|root|help|security|deleted|anonymous)$/i;
 const id = z.string().regex(/^m-[1-9]\d{0,9}$/);
@@ -148,6 +132,12 @@ export async function service(
     const u = new URL(req.url);
     const action = u.pathname.slice("/api/mandate/".length);
     if (req.method === "GET") {
+      if (action === "profile") {
+        const result = await profile(db, u.searchParams);
+        return result
+          ? json(result)
+          : problem("This profile is unavailable.", 404);
+      }
       if (action === "feed") {
         const page = Number(u.searchParams.get("page") ?? 1);
         if (!Number.isSafeInteger(page) || page < 1 || page > 100000)
@@ -236,12 +226,20 @@ export async function service(
           return json({ verify: true, sent: false });
         }
       };
-      const signedIn = (identity: Identity, handle: string) =>
-        json({
+      const signedIn = async (identity: Identity, handle: string) => {
+        // Registration alone is not proof of a confirmed email.
+        await db
+          .prepare(
+            "UPDATE authors SET profile_active=1 WHERE auth_uid=? AND profile_active=0 AND suspended=0",
+          )
+          .bind(identity.uid)
+          .run();
+        return json({
           username: handle,
           token: identity.token,
           expires: identity.expires,
         });
+      };
       if (!signup) {
         if (!current?.auth_uid || current.suspended || !current.recovery_email)
           return invalid();
@@ -253,7 +251,7 @@ export async function service(
         )
           return invalid();
         if (!identity.verified) return checkMail(identity, action === "resend");
-        return signedIn(identity, current.username);
+        return await signedIn(identity, current.username);
       }
       const upgrading = action === "upgrade";
       if (upgrading) {
@@ -307,7 +305,7 @@ export async function service(
           409,
         );
       if (!identity.verified) return checkMail(identity, true);
-      return signedIn(identity, account.username);
+      return await signedIn(identity, account.username);
     }
     const session = accountSchema.safeParse(body?.account);
     if (!session.success) return expired();
@@ -322,6 +320,25 @@ export async function service(
       .first<{ id: number; username: string }>();
     if (!user) return expired();
 
+    if (action === "following") {
+      const feed = await following(db, user.id, body);
+      return feed ? json(feed) : problem("Invalid feed request.");
+    }
+    if (
+      action === "relationship" ||
+      action === "follow" ||
+      action === "unfollow"
+    ) {
+      if (
+        action !== "relationship" &&
+        (await throttle(db, "follows", String(user.id), 60))
+      )
+        return limited();
+      const result = await relationship(db, user.id, action, body);
+      if (!result) return problem("This profile is unavailable.", 404);
+      if (result.error) return problem(result.error);
+      return json(result);
+    }
     if (action === "mine") {
       const rows = await db
         .prepare(view + " AND p.author_id=? ORDER BY p.id DESC LIMIT 100")

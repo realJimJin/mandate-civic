@@ -1,0 +1,233 @@
+.ms .mp-author {
+  color: var(--ms-green);
+  font-weight: 650;
+  display: inline-flex;
+  align-items: baseline;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.ms .mp-author:hover,
+.mp-people a:hover,
+.mp-section a:hover,
+.mp-lookup:hover {
+  text-decoration: underline;
+}
+.ms .mp-lookup {
+  margin: 0 0 16px;
+  color: var(--ms-green);
+  font-weight: 570;
+  width: fit-content;
+}
+.ms .mp-profile .ms-back {
+  width: fit-content;
+  margin-bottom: 18px;
+  font-size: 14px;
+}
+.mp-head {
+  color: var(--ink);
+  height: auto;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px;
+  padding: 12px 0 29px;
+  border-bottom: 1px solid var(--line);
+}
+.mp-avatar {
+  display: grid;
+  place-items: center;
+  width: 90px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--ms-green);
+  color: var(--bg);
+  font-size: 39px;
+  font-weight: 635;
+  letter-spacing: -0.05em;
+  box-shadow:
+    0 0 0 4px var(--bg),
+    0 0 0 5px var(--ms-border);
+  margin: 5px;
+  flex-shrink: 0;
+}
+.mp-identity h1 {
+  font-size: clamp(26px, 2.5vw, 35px);
+  overflow-wrap: anywhere;
+}
+.mp-identity p {
+  font-size: 15px;
+  margin: 4px 0;
+  line-height: 1.4;
+}
+.mp-counts {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  color: var(--mut);
+  font-size: 14px;
+  margin-top: 12px;
+}
+.mp-counts b {
+  color: var(--ink);
+}
+.mp-controls {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  max-width: 300px;
+}
+.mp-controls .ms-btn {
+  min-height: 40px;
+  padding: 8px 16px;
+  font-size: 14px;
+}
+.mp-controls [role="alert"],
+.mp-controls input {
+  font-size: 14px;
+  width: 100%;
+}
+.mp-section {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 25px 0 17px;
+}
+.mp-section h2 {
+  margin: 0;
+}
+.mp-section a {
+  color: var(--ms-green);
+  font-size: 14px;
+  font-weight: 550;
+}
+.mp-filter {
+  margin-bottom: 16px;
+}
+.mp-people {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.mp-people a {
+  min-width: 0;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 5px 14px 5px 6px;
+  font-weight: 550;
+  color: var(--ms-green);
+}
+.mp-people .mp-avatar {
+  margin: 0;
+  width: 28px;
+  font-size: 13px;
+  box-shadow: none;
+}
+.mp-following > h2 {
+  margin-bottom: 18px;
+}
+.mp-private {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 12px 0 28px;
+  font-size: 14px;
+}
+.ms .mc-empty a.ms-btn {
+  width: fit-content;
+  margin-inline: auto;
+}
+.ms .mc-empty > svg {
+  height: 32px;
+  width: 32px;
+  color: var(--ms-green);
+}
+.ms .mc-empty p {
+  max-width: 48ch;
+  margin: 10px auto;
+}
+.ms .mc-empty .ms-btn {
+  margin: 16px auto 0;
+}
+.ms .mc-tabs {
+  gap: clamp(14px, 2vw, 27px);
+}
+@media (max-width: 820px) {
+  .mp-head {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 16px;
+  }
+  .mp-head .mp-avatar {
+    width: 70px;
+    font-size: 31px;
+  }
+  .mp-controls {
+    grid-column: 1/-1;
+    max-width: none;
+  }
+  .ms .mc-tabs {
+    gap: 14px;
+    justify-content: space-between;
+  }
+  .mc-tabs a {
+    gap: 5px;
+  }
+}
+@media (max-width: 620px) {
+  .mc-tabs span {
+    display: none;
+  }
+  .ms .mc-tabs {
+    gap: 6px;
+  }
+  .mc-tabs a {
+    font-size: 13px;
+  }
+  .mp-head {
+    padding: 5px 0 20px;
+    gap: 16px;
+  }
+  .mp-head .mp-avatar {
+    width: 58px;
+    font-size: 27px;
+  }
+  .mp-identity h1 {
+    font-size: 24px;
+  }
+  .mp-identity p {
+    font-size: 14px;
+  }
+  .mp-counts {
+    gap: 5px 13px;
+    margin-top: 8px;
+    font-size: 13px;
+  }
+  .mp-controls .ms-btn {
+    flex: 1;
+    padding: 8px 5px;
+  }
+  .mp-section {
+    margin: 20px 0 14px;
+  }
+  .mp-section h2 {
+    font-size: 19px;
+  }
+  .ma-nav .ma-username {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 360px) {
+  .mc-tabs a {
+    font-size: 12px;
+  }
+  .ms .mc-tabs {
+    gap: 3px;
+  }
+  .mp-section h2 {
+    font-size: 17px;
+  }
+}

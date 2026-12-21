@@ -52,7 +52,13 @@ import {
 } from "./public-library";
 import { PickDraft, Publish } from "./publish-study";
 import { AccountBar, AccountPanel, Authenticate } from "./mandate-account";
-import { canWrite, publicId } from "../lib/public-library";
+import { AuthorProfile, FollowingPage } from "./author-pages";
+import {
+  canWrite,
+  publicId,
+  profileRoute,
+  featured,
+} from "../lib/public-library";
 
 const key = "mandate-civic.studies.v1.";
 function load() {
@@ -112,6 +118,8 @@ export function Studies({ hash }: { hash: string }) {
   const [deletion, remove] = useState<Study>();
   const [, id, chapterId, payload] = hash.split("/");
   const catalog = usePublicLibrary(id);
+  const author = id?.startsWith("@") ? id.slice(1) : undefined;
+  const section = ["mine", "saved", "following"].includes(id) ? id : "public";
   const arrival = useMemo(() => {
     if (id !== "submit" || !chapterId || !canWrite()) return;
     try {
@@ -232,7 +240,7 @@ export function Studies({ hash }: { hash: string }) {
       if (e.key?.startsWith(key) && !modal) store(load());
     };
     const onHistory = () => {
-      if (window.location.hash.startsWith("#studies/")) window.scrollTo(0, 0);
+      if (window.location.hash.startsWith("#studies")) window.scrollTo(0, 0);
       popup("");
       setSubject(undefined);
       edit(undefined);
@@ -460,10 +468,22 @@ export function Studies({ hash }: { hash: string }) {
             {original
               ? "Boston · MA-07  /  FY 2024  /  Mandate Civic"
               : publication
-                ? "Public study · @" + catalog.item?.author
+                ? "Public study"
                 : shared
                   ? "Shared snapshot · Unreviewed"
                   : "Local study · Saved in this browser"}
+            {(original || publication) && !shared && (
+              <span>
+                {" "}
+                ·{" "}
+                <a
+                  className="mp-author"
+                  href={profileRoute(catalog.item?.author ?? featured.author)}
+                >
+                  @{catalog.item?.author ?? featured.author}
+                </a>
+              </span>
+            )}
             {study.origin && (
               <a className="ms-origin" href={"#studies/" + study.origin}>
                 <GitFork /> Based on {parentName(study.origin, catalog)}
@@ -680,15 +700,28 @@ export function Studies({ hash }: { hash: string }) {
       {catalog.storageError && (
         <p role="alert">Could not save the bookmark. Check browser storage.</p>
       )}
+      {author !== undefined && (
+        <AuthorProfile
+          key={author + ":" + catalog.version}
+          username={author}
+          catalog={catalog}
+          clone={startFork}
+          popup={popup}
+        />
+      )}
       <Discovery
+        section={section}
+        following={
+          <FollowingPage catalog={catalog} clone={startFork} popup={popup} />
+        }
         catalog={catalog}
         clone={startFork}
         popup={popup}
         local={local}
         personal={personal.length}
-        visible={!active}
+        visible={!active && author === undefined}
         unavailable={
-          !id || !!initial
+          !id || !!initial || section !== "public"
             ? undefined
             : publication
               ? catalog.resolving

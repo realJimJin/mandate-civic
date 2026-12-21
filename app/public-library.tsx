@@ -5,6 +5,7 @@ import {
   BookOpen,
   CircleAlert,
   Globe2,
+  Users,
   Library,
   MessageSquare,
   GitFork,
@@ -23,6 +24,8 @@ import {
   loadPublic,
   loadOne,
   publicId,
+  profileRoute,
+  handle,
   repoIssues,
   searchLibrary,
   type Listing,
@@ -53,6 +56,7 @@ export function usePublicLibrary(id: string | undefined) {
   }>({ rows: [], more: false, error: "", page: 0 });
   const [request, requestPage] = useState({ page: 1 });
   const [loading, busy] = useState(true);
+  const [version, changed] = useState(0);
   const [saved, save] = useState(savedIds);
   const [storageError, warn] = useState(false);
   const [direct, resolve] = useState<{
@@ -121,6 +125,7 @@ export function usePublicLibrary(id: string | undefined) {
   const item =
     found || (needId && direct?.id === needId ? direct.entry : undefined);
   function refresh(page = 1) {
+    if (page === 1) changed((v) => v + 1);
     busy(true);
     resolve(undefined);
     requestPage({ page });
@@ -144,6 +149,7 @@ export function usePublicLibrary(id: string | undefined) {
     saved,
     toggle,
     storageError,
+    version,
     loading,
     more: feed.more,
     error:
@@ -211,8 +217,8 @@ export function PublicContext({
       </div>
       {item.study.id !== "chinatown" && (
         <p>
-          Community study by @{item.author}. Check the sources before relying on
-          its claims. Fork to edit or annotate a personal copy.
+          Check the sources before relying on community claims. Fork to edit or
+          annotate a personal copy.
         </p>
       )}
       {children.length > 0 && (
@@ -240,19 +246,17 @@ function cardDate(date: string) {
       })
     : "";
 }
-function Card({
+export function Card({
   item,
   catalog,
   clone,
   filter,
-  by,
   updated,
 }: {
   item: Listing;
   catalog: Catalog;
   clone: (study: Study) => void;
   filter: (topic: string) => void;
-  by: (author: string) => void;
   updated: boolean;
 }) {
   const { study, author, number, topics } = item;
@@ -280,7 +284,9 @@ function Card({
           <a href={routeFor(study)}>{study.title}</a>
         </h2>
         <div className="mc-by">
-          <button onClick={() => by(author)}>@{author}</button>
+          <a className="mp-author" href={profileRoute(author)}>
+            @{author}
+          </a>
           {item.created && (
             <span>
               · {updated ? "Updated " : ""}
@@ -365,6 +371,8 @@ export function Discovery({
   personal,
   unavailable,
   visible,
+  section,
+  following,
 }: {
   catalog: Catalog;
   clone: (study: Study) => void;
@@ -373,8 +381,9 @@ export function Discovery({
   personal: number;
   unavailable?: string;
   visible: boolean;
+  section: string;
+  following: ReactNode;
 }) {
-  const [section, choose] = useState("public");
   const [query, search] = useState(""),
     [topic, filter] = useState(""),
     [order, sort] = useState("newest");
@@ -436,29 +445,30 @@ export function Discovery({
           <a href="#studies">Public library</a>
         </div>
       )}
-      <div className="mc-tabs">
+      <nav className="mc-tabs" aria-label="Study collections">
         {(
           [
             ["public", "Public library", Globe2, catalog.rows.length],
+            ["following", "Following", Users, null],
             ["saved", "Saved", Bookmark, catalog.saved.length],
             ["mine", "My studies", Library, personal],
           ] as const
         ).map(([id, label, Icon, num]) => (
-          <button
+          <a
             key={id}
-            aria-pressed={section === id}
-            onClick={() => {
-              choose(id);
-              reset();
-            }}
+            href={id === "public" ? "#studies" : "#studies/" + id}
+            aria-current={section === id ? "page" : undefined}
+            onClick={reset}
           >
             <Icon />
             {label}
-            <span>{num}</span>
-          </button>
+            {num !== null && <span>{num}</span>}
+          </a>
         ))}
-      </div>
-      {mine ? (
+      </nav>
+      {section === "following" ? (
+        following
+      ) : mine ? (
         local
       ) : (
         <>
@@ -507,6 +517,16 @@ export function Discovery({
               <RefreshCw />
             </button>
           </div>
+          {query.trim().startsWith("@") &&
+            handle.safeParse(query.trim().slice(1)).success && (
+              <a
+                className="mp-lookup"
+                href={profileRoute(query.trim().slice(1))}
+              >
+                <Users />
+                View profile for {query.trim()}
+              </a>
+            )}
           {catalog.error && (
             <div className="ms-alert" role="status">
               <CircleAlert />
@@ -538,10 +558,6 @@ export function Discovery({
                 catalog={catalog}
                 clone={clone}
                 filter={filter}
-                by={(name) => {
-                  filter("");
-                  search("@" + name);
-                }}
                 updated={order === "updated"}
               />
             ))}
@@ -559,15 +575,9 @@ export function Discovery({
                   ? "Use the bookmark on any public study to save it here."
                   : "Try another topic, author or source."}
               </p>
-              <button
-                className="ms-btn"
-                onClick={() => {
-                  reset();
-                  choose("public");
-                }}
-              >
+              <a className="ms-btn" href="#studies" onClick={reset}>
                 Browse all studies
-              </button>
+              </a>
             </div>
           )}
           {catalog.loading && <p role="status">Checking public studies…</p>}
@@ -602,10 +612,11 @@ export function Discovery({
           <details className="mc-about">
             <summary>How the public library works</summary>
             <p>
-              Publish under a Mandate username. Search runs in your browser.
-              Drafts, bookmarks and private notes stay on this device. Open your
-              account to see your publications or withdraw an edition. Others
-              may have made copies.
+              Open an author’s username to see their public studies. Follow them
+              to see their work in Following. Your list of authors is private.
+              Search runs in your browser. Drafts, bookmarks and private notes
+              stay on this device. Open your account to see your publications or
+              withdraw an edition. Others may have made copies.
             </p>
             <p>
               Community studies are unreviewed. Check the source links and

@@ -17,6 +17,7 @@ import {
   authenticate,
   legacyFormat,
   passwordMin,
+  profileRoute,
   passwordMax,
   recoveryEmail,
   type Account,
@@ -65,9 +66,13 @@ export function AccountBar({ popup }: { popup: (s: string) => void }) {
       </div>
       {user ? (
         <>
-          <button className="ma-username" onClick={() => popup("account")}>
+          <a
+            className="ma-username mp-author"
+            href={profileRoute(user.username)}
+          >
             @{user.username}
-          </button>
+          </a>
+          <button onClick={() => popup("account")}>My publications</button>
           <button onClick={() => setUser(null)}>
             <LogOut />
             Sign out
@@ -223,8 +228,8 @@ export function Authenticate({
         </p>
       ) : create ? (
         <p>
-          Your username appears on public studies. Your recovery email stays
-          private.
+          Your username, studies you publish and follower count are public. Your
+          email and following list stay private.
         </p>
       ) : null}
       <form
@@ -415,7 +420,15 @@ export function AccountPanel({
   if (!user) return <Authenticate done={close} />;
   return (
     <>
-      <h3>@{user.username}</h3>
+      <h3>
+        <a
+          className="mp-author"
+          href={profileRoute(user.username)}
+          onClick={close}
+        >
+          @{user.username}
+        </a>
+      </h3>
       <p>
         Public studies are linked to your account. Private drafts, notes and
         bookmarks stay in this browser.

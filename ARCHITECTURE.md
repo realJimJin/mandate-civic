@@ -18,6 +18,12 @@ Existing author IDs and studies survive the additive migration in `server/drizzl
 
 For local testing, `scripts/serve-worker.mjs` runs the built Worker on loopback with disposable SQLite and a simulated Firebase transport. `scripts/test-identity.mjs` is excluded from deployment. Run `npm test` for verification, recovery, revoked credentials, authorization and migration checks. Use a dedicated account and approved recipient for live delivery checks.
 
+## Public profiles and following
+
+`#studies/@username` resolves an exact handle case-insensitively. Public profile requests expose the username, public studies and aggregate counts. Verified sign-in activates a member profile. Authors of existing public studies have profiles even before their next sign-in. Suspended authors and nonpublic editions are excluded. The reserved `realJimJin` byline refers to the built-in Chinatown edition published before accounts existed. It has no login or account privileges.
+
+The additive `0002_profiles.sql` migration creates a unique relationship per reader and author. Both IDs reference accounts with cascading deletion. A null target represents only the reserved original author and has a separate unique index. The Worker derives the reader from an authenticated request, forbids self-follows and ignores duplicate writes. Only the signed-in reader can request the names and feed in `#studies/following`. No identity list is exposed through follower counts. Profile and following queries paginate by publication ID independently of the public library. The client includes the older built-in study at the end of the feed only for readers following its author.
+
 ## Publishing and moderation
 
 The service validates each edition, including citation links, topics, optional parent ID and unique chapter IDs. The server derives the author from the credential. A repeated identical publication by the same author resolves to the same ID. A withdrawal requires the current revision and original author. Withdrawn or moderator-hidden rows stay in the database but are excluded from public queries. Moderators can inspect reports and suspend accounts in D1. Forks are independent copies. Text is displayed as plain text and source URLs are never fetched by the publication service. Check the underlying records before relying on a claim.

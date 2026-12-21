@@ -20,7 +20,7 @@
   border-bottom: 1px solid var(--line);
   gap: 27px;
 }
-.mc-tabs button {
+.mc-tabs a {
   font-weight: 530;
   color: var(--mut);
   padding: 13px 1px;
@@ -28,7 +28,7 @@
   margin-bottom: -1px;
   font-size: 13px;
 }
-.mc-tabs button[aria-pressed="true"] {
+.mc-tabs a[aria-current="page"] {
   color: var(--ms-green);
   border-color: currentColor;
   font-weight: 660;
@@ -40,7 +40,7 @@
   font-size: 11px;
   font-variant-numeric: tabular-nums;
 }
-.mc-tabs button[aria-pressed="true"] span {
+.mc-tabs a[aria-current="page"] span {
   background: var(--ms-surface);
 }
 .mc-bar {
@@ -382,11 +382,11 @@
   .mc-tabs {
     gap: 16px;
   }
-  .mc-tabs button {
+  .mc-tabs a {
     font-size: 12.5px;
     gap: 4px;
   }
-  .mc-tabs button svg {
+  .mc-tabs a svg {
     display: none;
   }
   .mc-intro,

@@ -201,6 +201,62 @@ export async function loadOne(id: string, signal: AbortSignal) {
   const item = listing(await res.json());
   if (item.study.id === id) return item;
 }
+export const profileRoute = (name: string) => "#studies/@" + handle.parse(name);
+const count = z.number().int().nonnegative();
+const collection = z.object({
+  rows: z.array(entrySchema),
+  next: z.number().positive().int().nullable(),
+  featured: z.boolean(),
+});
+const profileSchema = collection.extend({
+  username: handle,
+  published: count,
+  followers: count,
+});
+const followingSchema = collection.extend({ authors: z.array(handle) });
+const relationshipSchema = z.object({
+  following: z.boolean(),
+  followers: count,
+});
+function readPage<T extends z.infer<typeof collection>>(data: T) {
+  const rows = data.rows.map(listing);
+  if (data.featured) rows.push(featured);
+  return { ...data, rows } as Omit<T, "rows"> & { rows: Listing[] };
+}
+export async function loadProfile(
+  username: string,
+  before?: number,
+  signal?: AbortSignal,
+) {
+  if (!handle.safeParse(username).success) return null;
+  const params = new URLSearchParams({ username });
+  if (before) params.set("before", String(before));
+  const res = await fetch(endpoint() + "profile?" + params, {
+    credentials: "omit",
+    cache: "no-store",
+    referrerPolicy: "no-referrer",
+    signal: signal ?? AbortSignal.timeout(15000),
+  });
+  if (res.status === 404) return null;
+  if (!res.ok) throw Error("Couldn’t load this profile.");
+  const profile = profileSchema.parse(await res.json());
+  if (profile.username.toLowerCase() !== username.toLowerCase())
+    throw Error("Wrong author.");
+  return readPage(profile);
+}
+export async function loadFollowing(account: Account, before?: number) {
+  return readPage(
+    followingSchema.parse(await post("following", { account, before })),
+  );
+}
+export async function relationship(
+  account: Account,
+  author: string,
+  action: "follow" | "unfollow" | "relationship" = "relationship",
+) {
+  return relationshipSchema.parse(await post(action, { account, author }));
+}
+
 export function accountRequest(
   path: "publish" | "withdraw" | "mine" | "report" | "close",
   account: Account,

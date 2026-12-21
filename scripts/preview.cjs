@@ -18,7 +18,8 @@ const css =
     read("app/style.css") +
     read("app/studies.css") +
     read("app/public-library.css") +
-    read("app/accounts.css")
+    read("app/accounts.css") +
+    read("app/author-pages.css")
   ).replace(
     "url(/capitol.jpg)",
     "url(data:image/jpeg;base64," + b64("public/capitol.jpg") + ")",
