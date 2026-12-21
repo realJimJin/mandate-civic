@@ -27,6 +27,7 @@ import {
   decodeShare,
   additions,
 } from "../lib/studies";
+import { home, publicId } from "../lib/public-library";
 import { ResearchNote } from "./study-board";
 
 export function Sheet({
@@ -407,7 +408,7 @@ export function SharePanel({
     change(ids);
     notify("");
   };
-  const published = study.id.startsWith("p-");
+  const published = publicId.test(study.id);
   const canonical =
     published || (study.id === "chinatown" && !shared.notes.length);
   const code = canonical ? "" : encodeShare(shared);
@@ -415,8 +416,8 @@ export function SharePanel({
     ? routeFor(study, chapter.id)
     : "#studies/shared/" + chapter.id + "/" + code;
   const url =
-    window.location.protocol === "file:"
-      ? "https://realjimjin.github.io/mandate-civic/"
+    published || window.location.protocol === "file:"
+      ? home
       : window.location.href.split("#")[0];
   const shareLink = url + fragment;
   const input = useRef<HTMLTextAreaElement>(null);

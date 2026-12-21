@@ -2,14 +2,31 @@ import { z } from "zod";
 import { chapterSchema, chinatown, type Study } from "./studies";
 
 export const repoIssues = "https://github.com/realJimJin/mandate-civic/issues";
-export const apiIssues =
-  "https://api.github.com/repos/realJimJin/mandate-civic/issues";
-export const home = "https://realjimjin.github.io/mandate-civic/";
-export const publicId = /^p-[1-9]\d{0,9}$/;
-export const prefix = "[Mandate Study] ";
-const marker = "<!-- mandate-study:v1 -->";
-const fence = "~~~";
-const maxBody = 64000;
+export const home = "https://mandate-civic.realjemeny246.chatgpt.site/";
+export const publicId = /^(?:p-1|m-[1-9]\d{0,9})$/;
+export const canWrite = () =>
+  typeof window !== "undefined" &&
+  [
+    new URL(home).origin,
+    "http://localhost:49389",
+    "http://127.0.0.1:49389",
+  ].includes(window.location.origin);
+export const handle = z.string().regex(/^[a-zA-Z][a-zA-Z0-9_]{2,23}$/);
+export const keyFormat = z.string().regex(/^mc_[A-Za-z0-9_-]{32}$/);
+export const accountSchema = z.strictObject({
+  username: handle,
+  key: keyFormat,
+});
+export type Account = z.infer<typeof accountSchema>;
+export function newKey() {
+  const bytes = crypto.getRandomValues(new Uint8Array(24));
+  return (
+    "mc_" +
+    btoa(String.fromCharCode(...bytes))
+      .replaceAll("+", "-")
+      .replaceAll("/", "_")
+  );
+}
 const oneLine = (limit: number) =>
   z
     .string()
@@ -17,7 +34,7 @@ const oneLine = (limit: number) =>
     .min(1)
     .max(limit)
     .regex(/^[^\r\n\u202a-\u202e\u2066-\u2069]+$/);
-const editionSchema = z
+export const editionSchema = z
   .strictObject({
     title: oneLine(110),
     summary: oneLine(240),
@@ -30,7 +47,7 @@ const editionSchema = z
   .refine(
     (s) => new Set(s.chapters.map((c) => c.id)).size === s.chapters.length,
   );
-type Edition = z.infer<typeof editionSchema>;
+export type Edition = z.infer<typeof editionSchema>;
 
 export type Listing = {
   study: Study;
@@ -41,16 +58,17 @@ export type Listing = {
   created: string;
   updated: string;
   comments: number;
+  revision?: number;
 };
 export const featured: Listing = {
   study: chinatown,
   summary:
     "Follow a Boston child care grant from the first request to a site visit. What do the records prove about the work at the center?",
   topics: ["Public spending", "Education", "Boston"],
-  author: "Mandate Civic",
-  number: 0,
-  created: "",
-  updated: "",
+  author: "realJimJin",
+  number: 1,
+  created: "2026-12-20T13:38:37Z",
+  updated: "2026-12-20T13:38:37Z",
   comments: 0,
 };
 export function topicsFrom(value: string) {
@@ -78,108 +96,38 @@ export function prepare(study: Study, summary: string, topics: string[]) {
         "Add a short summary and one to three topics of up to 32 characters each. Use a single line for each field.",
     } as const;
   const data = result.data;
-  const title =
-    prefix + data.title.replace(/[@#]/g, (c) => (c === "@" ? "＠" : "＃"));
-  const body = [
-    ...(study.id === chinatown.id
-      ? [
-          "[Read the Chinatown funding investigation](" +
-            home +
-            "#studies/chinatown)",
-        ]
-      : []),
-    "[Open Mandate Studies](" +
-      home +
-      "#studies) · " +
-      data.chapters.length +
-      (data.chapters.length === 1 ? " chapter" : " chapters"),
-    ...(data.origin
-      ? ["[View the source study](" + home + "#studies/" + data.origin + ")"]
-      : []),
-    "Use this thread to discuss the evidence and suggest corrections. Please leave out personal information.",
-    "<details><summary>Public study and source links</summary>",
-    marker +
-      "\n" +
-      fence +
-      "json\n" +
-      JSON.stringify(data, null, 2) +
-      "\n" +
-      fence,
-    "</details>",
-  ].join("\n\n");
-  if (body.length > maxBody)
-    return {
-      error:
-        "This edition is too large for one public post. Shorten the chapters or split the investigation into parts.",
-    } as const;
-  const start = repoIssues + "/new?" + new URLSearchParams({ title });
-  const full = start + "&" + new URLSearchParams({ body });
-  // Browsers and GitHub limit the length of pre-filled URLs.
-  const paste = full.length > 6500;
-  return { title, body, data, paste, url: paste ? start : full } as const;
+  if (new TextEncoder().encode(JSON.stringify(data)).length > 120000)
+    return { error: "Split this study into parts of up to 120 KB." } as const;
+  return { data } as const;
 }
 
-const ghIssue = z.object({
-  number: z.number().int().positive().max(9999999999),
-  state: z.literal("open"),
-  title: z.string().startsWith(prefix),
-  body: z.string().max(65536),
-  user: z.object({
-    login: z.string().regex(/^[a-z0-9-]+$/i),
-    id: z.number().int().positive(),
-  }),
-  created_at: z.iso.datetime(),
-  updated_at: z.iso.datetime(),
-  comments: z.number().int().nonnegative(),
-  pull_request: z.never().optional(),
-  labels: z.array(z.object({ name: z.string() })).optional(),
+export const entrySchema = z.strictObject({
+  id: z.string().regex(/^m-[1-9]\d{0,9}$/),
+  author: handle,
+  edition: editionSchema,
+  revision: z.number().int().positive(),
+  created: z.iso.datetime(),
+  updated: z.iso.datetime(),
 });
-export function parsePublication(raw: unknown): Listing | undefined {
-  const result = ghIssue.safeParse(raw);
-  if (!result.success) return;
-  const issue = result.data;
-  if (
-    issue.labels?.some((l) =>
-      ["spam", "invalid", "hidden", "duplicate"].includes(l.name.toLowerCase()),
-    )
-  )
-    return;
-  const lines = issue.body
-    .replaceAll("\r\n", "\n")
-    .split(marker + "\n" + fence + "json\n");
-  if (lines.length !== 2) return;
-  const data = lines[1].split("\n" + fence);
-  if (data.length !== 2) return;
-  let edition: Edition;
-  try {
-    edition = editionSchema.parse(JSON.parse(data[0]));
-  } catch {
-    return;
-  }
-  const { summary, topics, ...content } = edition;
-  const id = "p-" + issue.number;
-  if (
-    content.origin === id ||
-    (content.origin?.startsWith("p-") &&
-      Number(content.origin.slice(2)) >= issue.number)
-  )
-    return;
-  // Only the official publisher can connect the unchanged teaching edition
-  // to the interactive lesson. No contributor-supplied author or verified flag.
-  const lesson =
-    issue.user.id === 51539585 &&
-    !content.origin &&
-    content.title === chinatown.title &&
-    JSON.stringify(content.chapters) === JSON.stringify(chinatown.chapters);
+export function listing(raw: unknown): Listing {
+  const {
+    id,
+    author,
+    edition: { summary, topics, ...content },
+    created,
+    updated,
+    revision,
+  } = entrySchema.parse(raw);
   return {
-    study: lesson ? chinatown : { ...content, id, version: 1, notes: [] },
+    study: { ...content, id, version: 1, notes: [] },
     summary,
     topics,
-    author: issue.user.login,
-    number: issue.number,
-    created: issue.created_at,
-    updated: issue.updated_at,
-    comments: issue.comments,
+    author,
+    number: 0,
+    created,
+    updated,
+    comments: 0,
+    revision,
   };
 }
 export function libraryWithSeed(rows: Listing[]) {
@@ -229,28 +177,26 @@ export function searchLibrary(
         : b.created.localeCompare(a.created),
   );
 }
+const endpoint = () =>
+  new URL("/api/mandate/", canWrite() ? window.location.origin : home).href;
 export async function loadPublic(page: number, signal: AbortSignal) {
-  const url =
-    apiIssues +
-    "?state=open&sort=created&direction=desc&per_page=100&page=" +
-    page;
-  const res = await fetch(url, {
+  const res = await fetch(endpoint() + "feed?page=" + page, {
     signal,
     credentials: "omit",
     referrerPolicy: "no-referrer",
     cache: "no-store",
   });
   if (!res.ok) throw Error(String(res.status));
-  const items: unknown = await res.json();
-  if (!Array.isArray(items)) throw Error("Invalid feed");
-  const rows = items.map(parsePublication).filter((x): x is Listing => !!x);
-  const more =
-    res.headers.get("link")?.includes('rel="next"') ?? items.length === 100;
-  return { rows, more };
+  const data = await res.json();
+  return {
+    rows: (data.rows as unknown[]).map(listing),
+    more: data.more === true,
+  };
 }
 export async function loadOne(id: string, signal: AbortSignal) {
   if (!publicId.test(id)) return;
-  const res = await fetch(apiIssues + "/" + id.slice(2), {
+  if (id === "p-1") return featured;
+  const res = await fetch(endpoint() + "study?id=" + id, {
     signal,
     credentials: "omit",
     referrerPolicy: "no-referrer",
@@ -258,6 +204,37 @@ export async function loadOne(id: string, signal: AbortSignal) {
   });
   if (res.status === 404 || res.status === 410) return;
   if (!res.ok) throw Error(String(res.status));
-  const item = parsePublication(await res.json());
-  if (item?.number === Number(id.slice(2))) return item;
+  const item = listing(await res.json());
+  if (item.study.id === id) return item;
+}
+export async function accountRequest(
+  path:
+    "register" | "login" | "publish" | "withdraw" | "mine" | "report" | "close",
+  account: Account,
+  fields: Record<string, unknown> = {},
+) {
+  if (!canWrite()) throw Error("Open the Mandate app to continue.");
+  let response;
+  try {
+    response = await fetch("/api/mandate/" + path, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ account, ...fields }),
+      referrerPolicy: "origin",
+      credentials: "omit",
+      redirect: "error",
+      cache: "no-store",
+      signal: AbortSignal.timeout(20000),
+    });
+  } catch {
+    throw Error(
+      "Could not reach Mandate. Check your connection and try again.",
+    );
+  }
+  const result = await response.json().catch(() => null);
+  if (!response.ok || !result)
+    throw Error(
+      result?.error || "Mandate is unavailable. Please try again later.",
+    );
+  return result;
 }

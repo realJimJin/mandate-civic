@@ -51,7 +51,8 @@ import {
   usePublicLibrary,
 } from "./public-library";
 import { PickDraft, Publish } from "./publish-study";
-import { publicId } from "../lib/public-library";
+import { AccountBar, AccountPanel, Authenticate } from "./mandate-account";
+import { canWrite, publicId } from "../lib/public-library";
 
 const key = "mandate-civic.studies.v1.";
 function load() {
@@ -111,6 +112,16 @@ export function Studies({ hash }: { hash: string }) {
   const [deletion, remove] = useState<Study>();
   const [, id, chapterId, payload] = hash.split("/");
   const catalog = usePublicLibrary(id);
+  const arrival = useMemo(() => {
+    if (id !== "submit" || !chapterId || !canWrite()) return;
+    try {
+      const source = decodeShare(chapterId);
+      if (source.id.startsWith("s-") && !source.notes.length) return source;
+    } catch {}
+  }, [id, chapterId]);
+  const joining = canWrite() && (id === "signin" || id === "signup");
+  const initial = arrival ? "publish" : joining ? id : "";
+
   const [subject, setSubject] = useState<Study>();
   const target = subject ?? chinatown;
   const publication = publicId.test(id || "");
@@ -160,6 +171,7 @@ export function Studies({ hash }: { hash: string }) {
       );
   };
   const close = () => {
+    if (initial) navigate("#studies");
     setSubject(undefined);
     popup("");
     setProblem("");
@@ -658,6 +670,7 @@ export function Studies({ hash }: { hash: string }) {
   );
   return (
     <div className="ms">
+      <AccountBar popup={popup} />
       {warning && (
         <div className="ms-alert" role="status">
           {warning}
@@ -674,7 +687,7 @@ export function Studies({ hash }: { hash: string }) {
         personal={personal.length}
         visible={!active}
         unavailable={
-          !id
+          !id || !!initial
             ? undefined
             : publication
               ? catalog.resolving
@@ -686,6 +699,24 @@ export function Studies({ hash }: { hash: string }) {
         }
       />
       {active && workspace}
+      {(modal === "signin" || modal === "signup" || joining) &&
+        sheet(
+          "Mandate account",
+          <Authenticate
+            register={modal === "signup" || id === "signup"}
+            done={close}
+          />,
+        )}
+      {modal === "account" &&
+        sheet(
+          "My publications",
+          <AccountPanel catalog={catalog} close={close} />,
+        )}
+      {arrival &&
+        sheet(
+          "Publish to the library",
+          <Publish study={arrival} catalog={catalog} />,
+        )}
       {modal === "choosePublish" &&
         sheet(
           "Publish a study",

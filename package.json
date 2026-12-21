@@ -7,12 +7,14 @@
     "dev": "next dev",
     "build": "next build --webpack",
     "start": "node --use-env-proxy node_modules/next/dist/bin/next start",
-    "lint": "eslint app scripts lib",
+    "lint": "eslint app scripts lib server",
     "check": "tsc --noEmit",
     "import": "node --import tsx scripts/import.ts",
     "smoke": "node scripts/smoke.mjs",
     "model": "sh scripts/model.sh",
-    "preview:build": "node scripts/preview.cjs"
+    "preview:build": "node scripts/preview.cjs",
+    "worker:dev": "npm run worker:build && node scripts/serve-worker.mjs",
+    "worker:build": "npm run preview:build && node scripts/worker.cjs"
   },
   "keywords": [],
   "author": "",

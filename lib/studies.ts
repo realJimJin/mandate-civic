@@ -45,7 +45,7 @@ const studySchema = z
     id: key,
     origin: z
       .string()
-      .regex(/^(chinatown|p-[1-9][0-9]{0,9})$/)
+      .regex(/^(chinatown|[pm]-[1-9][0-9]{0,9})$/)
       .optional(),
     title: text(110),
     chapters: z.array(chapterSchema).min(1).max(40),
@@ -216,7 +216,7 @@ export const prompts = [
 export function fork(s: Study, title: string): Study {
   const copy = { ...s, id: "s-" + uid(), title };
   if (s.id === chinatown.id) copy.origin = "chinatown";
-  else if (/^p-[1-9][0-9]{0,9}$/.test(s.id)) copy.origin = s.id;
+  else if (/^[pm]-[1-9][0-9]{0,9}$/.test(s.id)) copy.origin = s.id;
   return copy;
 }
 export function snapshot(s: Study, selected: string[] = []): Study {

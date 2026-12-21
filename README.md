@@ -4,21 +4,22 @@ Political intelligence for citizens. Politics is not a spectator sport.
 
 ## Try the Massachusetts pilot
 
-Can a parent tell if a classroom renovation is complete from a federal grant record? [Investigate Chinatown’s $425,000 request](https://realjimjin.github.io/mandate-civic/#studies/chinatown). Follow five chapters from a congressional funding request to a visit at the center. Check the source behind each claim. The pilot uses historical samples and includes separately labeled practice material.
+Can a parent tell if a classroom renovation is complete from a federal grant record? [Investigate Chinatown’s $425,000 request](https://mandate-civic.realjemeny246.chatgpt.site/#studies/chinatown). Follow five chapters from a congressional funding request to a visit at the center. Check the source behind each claim. The pilot uses historical samples and includes separately labeled practice material.
 
 [Project pitch](PITCH.md) · [Contribute](CONTRIBUTING.md) · [Review the evidence](METHODOLOGY.md) · [Run a family pilot](PILOT.md)
 
 ## Mandate Studies
 
-[Open the public library](https://realjimjin.github.io/mandate-civic/#studies). Inspired by [Lichess Studies](https://lichess.org/study), each investigation is divided into chapters people can read, annotate and fork. Anyone can browse, bookmark and fork a study. Publishing and commenting require a free GitHub account.
+[Open the public library](https://mandate-civic.realjemeny246.chatgpt.site/#studies). Inspired by [Lichess Studies](https://lichess.org/study), each investigation is divided into chapters people can read, annotate and fork. Anyone can browse, bookmark and fork a study. [Create a free Mandate account](https://mandate-civic.realjemeny246.chatgpt.site/#studies/signup) to publish directly. No GitHub account or email required.
 
 ### Discover and publish
 
 - Search for an author, topic, phrase or source ID. Try `@realJimJin`, `华埠` or `2024_6672`. Filter by topic or sort by title, publication date or recent activity. **Saved** holds your bookmarks. **My studies** holds drafts and locally annotated lessons.
 - Choose **Fork study** to build on someone else's work. The copy keeps a link to its parent. **New study** starts a fresh investigation. Write up one question per chapter, cite the relevant records and explain what remains uncertain.
-- Choose **Publish** in the editor. Check the summary, one to three topics, chapters and source URLs. Private notes and their display names are always excluded. Only include material you may share and let others fork. Continuing to GitHub can put the draft in your browser history.
-- On GitHub, review the populated title and description. For a long study use **Copy post** and paste it into the description. Keep the study data intact. Choose **Create** to publish, then return to Mandate and check for the matching entry. Public editions appear after the feed refreshes. No deployment or maintainer approval is needed.
-- The [first publication](https://github.com/realJimJin/mandate-civic/issues/1) also serves as its discussion thread. To withdraw a listing, close its issue. The GitHub post, edit history and other people's copies may remain public. Local edits do not change a published edition.
+- Pick a username. Save it and the generated private sign-in key in a password manager. Anyone with both can publish under that name. **There is no email reset.** Reloading, leaving the page or signing out clears the key from memory.
+- Choose **Publish** in the editor. Review the summary, topics, chapters and source URLs. Private notes and their display names are excluded. Only include material you may share and let others fork. Confirm permission and select **Publish study** to get a public link.
+- Open your username to see **My publications** and withdraw an edition. Local edits leave the public edition unchanged. Withdrawal removes the listing and the public link. Previously shared copies and independent forks may still exist.
+- Already have drafts on [the original preview](https://realjimjin.github.io/mandate-civic/#studies)? Choose **Publish** and **Continue on Mandate** to review the chapters and sources on the new site. That link may remain in browser history. Use **Share** and JSON export for a longer study. The [original Chinatown discussion](https://github.com/realJimJin/mandate-civic/issues/1) remains on GitHub.
 
 ### Read and exchange private drafts
 
@@ -33,6 +34,8 @@ Drafts, bookmarks, notes and reading progress are stored in the current browser.
 
 Use Node 24.5+ and npm. From the repository root run `npm ci`, then `npm run model` for local AI, then `npm run dev -- -H 127.0.0.1`. Open http://127.0.0.1:3000. No database, paid API or hosted inference service is required. The optional model install uses curl and sha256sum on Linux to download about 23 MB of public MiniLM files. The optional [Xenova MiniLM model](https://huggingface.co/Xenova/all-MiniLM-L6-v2) is distributed separately under Apache 2.0. Model files stay outside Git. Without them the assistant falls back to keyword search. The build uses the checked-in archive. Images and Inter are served locally.
 
+To develop **accounts and publishing** locally, run `npm run worker:dev` after `npm ci` and open [the local library](http://127.0.0.1:49389/#studies). This runs the bundled site with a disposable SQLite database. Use fictional authors. Stopping the process clears all test registrations and publications. Browser drafts are separate.
+
 For a production check run these commands in order. The build regenerates Next types so avoid concurrent type checks.
 
 ```sh
@@ -45,7 +48,7 @@ npm start -- -H 127.0.0.1
 
 For the full smoke test install the local model first. In another shell run `npm run smoke` with Chromium installed. Set CHROMIUM to its executable if different from /usr/bin/chromium. This test uses a disposable browser without its sandbox for trusted localhost only.
 
-For the standalone Pages preview, run `npm run preview:build` and open `preview-out/index.html`. The file bundles the archive, styles, fonts and app for offline use. It uses local keyword search and an archived district example. External source links and GitHub require connectivity. The `gh-pages` branch carries this HTML file, the license, notices and `.nojekyll`.
+For the standalone Pages preview, run `npm run preview:build` and open `preview-out/index.html`. The file bundles the archive, styles, fonts and app for offline use. It uses local keyword search and an archived district example. External source links and the shared library require connectivity. The standalone file hands off signup and publishing to the hosted app. The `gh-pages` branch carries this HTML file, the license, notices and `.nojekyll`.
 
 ## Explore
 

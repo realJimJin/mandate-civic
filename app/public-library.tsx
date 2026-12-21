@@ -27,6 +27,7 @@ import {
   searchLibrary,
   type Listing,
 } from "../lib/public-library";
+import { Report } from "./mandate-account";
 import { Gate } from "./study-board";
 
 const favoritesKey = "mandate-civic.public-bookmarks.v1";
@@ -84,7 +85,7 @@ export function usePublicLibrary(id: string | undefined) {
           setFeed((old) => ({
             ...old,
             error: /^(403|429)$/.test(error.message)
-              ? "GitHub’s public request limit was reached. Try again later."
+              ? "The public request limit was reached. Try again later."
               : "Couldn’t update the public library. The built-in study and local drafts are still available.",
           }));
       })
@@ -206,6 +207,7 @@ export function PublicContext({
           </a>
         )}
         <BookmarkButton catalog={catalog} id={item.study.id} />
+        {item.study.id.startsWith("m-") && <Report item={item} />}
       </div>
       {item.study.id !== "chinatown" && (
         <p>
@@ -219,7 +221,7 @@ export function PublicContext({
             {children.length} public {children.length === 1 ? "fork" : "forks"}
           </summary>
           {children.map((child) => (
-            <a key={child.number} href={routeFor(child.study)}>
+            <a key={child.study.id} href={routeFor(child.study)}>
               <GitFork />
               {child.study.title} · @{child.author}
             </a>
@@ -278,12 +280,8 @@ function Card({
           <a href={routeFor(study)}>{study.title}</a>
         </h2>
         <div className="mc-by">
-          {number ? (
-            <button onClick={() => by(author)}>@{author}</button>
-          ) : (
-            <span>Mandate Civic</span>
-          )}
-          {number > 0 && (
+          <button onClick={() => by(author)}>@{author}</button>
+          {item.created && (
             <span>
               · {updated ? "Updated " : ""}
               {cardDate(updated ? item.updated : item.created)}
@@ -592,8 +590,8 @@ export function Discovery({
             <div>
               <strong>Have a question about a public record?</strong>
               <p>
-                Start a study in your browser. Publishing takes a free GitHub
-                account.
+                Create a free Mandate account to publish. Reading and forking
+                are open to everyone.
               </p>
             </div>
             <button className="ms-btn" onClick={() => popup("new")}>
@@ -604,19 +602,15 @@ export function Discovery({
           <details className="mc-about">
             <summary>How the public library works</summary>
             <p>
-              Reading and forking are open to everyone. The library reads
-              published studies from{" "}
-              <a href={repoIssues} target="_blank" rel="noreferrer">
-                GitHub Issues
-              </a>
-              . Search and filters run in your browser. Authors can edit a post
-              on GitHub or close it to withdraw the listing. Earlier versions
-              and copies may remain public.
+              Publish under a Mandate username. Search runs in your browser.
+              Drafts, bookmarks and private notes stay on this device. Open your
+              account to see your publications or withdraw an edition. Others
+              may have made copies.
             </p>
             <p>
-              Community studies are unreviewed. Check the source links. Use the
-              discussion on each post to suggest a correction or GitHub’s report
-              menu to flag abuse.
+              Community studies are unreviewed. Check the source links and
+              report concerns from the study. The Chinatown project also retains
+              its original public discussion on GitHub.
             </p>
           </details>
         </>

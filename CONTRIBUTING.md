@@ -4,7 +4,9 @@ Start with one question a resident could verify. Read METHODOLOGY.md before edit
 
 ## Review a study
 
-For a community study, choose **Discuss on GitHub** and reference the chapter, public source and date. Treat user-submitted work and fork attribution as unverified. For abusive content use GitHub’s report menu. Avoid repeating personal data in a public comment. Maintainers can close a publication issue or label it `hidden`, `spam`, `invalid` or `duplicate` to exclude it on the next successful library refresh. Removing a listing does not erase the underlying post.
+Open a community study and choose **Report study** to send a private report about sources, privacy, spam or abuse. Sign in to Mandate to submit it. For a sourced correction, fork the study and explain your finding alongside the public record, date and chapter. Treat community claims and fork attribution as unverified. Keep personal data out of public posts.
+
+Maintainers can review `flags` in the library database by study ID. A moderator with database access can mark the relevant publication `hidden` or suspend the author after review. Keep reporter identities and account records private. Reports alone never hide a study. Existing copies may remain public.
 
 Start with [what changed at the Chinatown center](https://realjimjin.github.io/mandate-civic/#studies/chinatown/outcome). Can you find a public record linking a specific expense to HUD grant B-24-CP-MA-0982? A dated inspection could help establish what was completed. An itemized grant report could help establish who paid.
 

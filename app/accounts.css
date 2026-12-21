@@ -1,0 +1,131 @@
+.ma-nav,
+.ma-mark,
+.ma-tools,
+.ma-switch,
+.ma-tip,
+.ma-report summary,
+.ma-auth .ma-tip {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.ma-nav {
+  padding-bottom: 14px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--ms-green);
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.ma-nav .ms-btn {
+  min-height: 34px;
+  font-size: 14px;
+  background: var(--ms-surface);
+  border-color: var(--ms-border);
+  color: var(--ms-green);
+}
+.ma-nav .ma-username {
+  font-weight: 650;
+}
+.ma-mark {
+  margin-right: auto;
+  color: var(--mut);
+}
+.ma-switch {
+  padding: 4px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  gap: 4px;
+}
+.ma-switch button {
+  flex: 1;
+  padding: 10px 4px;
+  border-radius: 7px;
+  color: var(--mut);
+  font-size: 14px;
+}
+.ma-switch button[aria-pressed="true"] {
+  box-shadow: 0 1px 4px #0001;
+  color: var(--ms-green);
+  background: var(--bg);
+  font-weight: 620;
+}
+.ms .ma-auth p,
+.ms .ma-auth label,
+.ma-auth .ms-btn.solid {
+  font-size: 14px;
+}
+.ms .ma-auth input:not([type="checkbox"]) {
+  font-size: 16px;
+}
+.ma-auth .ma-tip {
+  background: var(--ms-surface);
+  color: var(--ms-green);
+  align-items: flex-start;
+  padding: 13px;
+  border-radius: 9px;
+}
+.ma-tip svg {
+  margin-top: 3px;
+}
+.ma-tools {
+  justify-content: space-between;
+  margin: 10px 0 14px;
+}
+.ma-tools button,
+.ma-report summary {
+  color: var(--ms-green);
+  font-size: 14px;
+}
+.ma-publication {
+  padding: 14px 0;
+  border-block-start: 1px solid var(--line);
+}
+.ms .ma-publication a {
+  display: block;
+  font-weight: 590;
+  color: var(--ms-green);
+}
+.ma-report {
+  position: relative;
+}
+.ma-report[open] {
+  flex-basis: 100%;
+}
+.ma-report select {
+  margin: 10px 0;
+  padding: 7px;
+  max-width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+.ma-report .ms-btn {
+  display: inline-flex;
+  margin-left: 7px;
+}
+@media (max-width: 640px) {
+  .ma-nav {
+    gap: 10px;
+    font-size: 14px;
+    justify-content: flex-end;
+    margin-bottom: 16px;
+  }
+  .ma-mark {
+    display: none;
+  }
+  .ma-username {
+    margin-right: auto;
+  }
+  .ma-nav .ms-btn {
+    padding: 8px 10px;
+  }
+  .ma-switch button {
+    font-size: 14px;
+  }
+  .ms .ma-auth input[aria-label="Sign-in key"] {
+    font-family: monospace;
+  }
+}

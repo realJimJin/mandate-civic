@@ -17,7 +17,8 @@ const css =
   (
     read("app/style.css") +
     read("app/studies.css") +
-    read("app/public-library.css")
+    read("app/public-library.css") +
+    read("app/accounts.css")
   ).replace(
     "url(/capitol.jpg)",
     "url(data:image/jpeg;base64," + b64("public/capitol.jpg") + ")",
@@ -126,7 +127,7 @@ const bundle = async () => {
     ].map((k) => k + "\n" + read("node_modules/" + k + "/LICENSE")),
   ].join("\n\n");
   const html =
-    '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data:; font-src data:; connect-src https://api.github.com/repos/realJimJin/mandate-civic/issues https://api.github.com/repos/realJimJin/mandate-civic/issues/; base-uri \'none\'; form-action \'none\'"><title>Mandate Civic · Massachusetts pilot</title><meta name="description" content="Track political promises, follow public money, and check the original government records. Explore the Massachusetts pilot in English and Chinese."><style>' +
+    '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data:; font-src data:; connect-src \'self\' https://mandate-civic.realjemeny246.chatgpt.site/api/mandate/; base-uri \'none\'; form-action \'none\'"><title>Mandate Civic · Massachusetts pilot</title><meta name="description" content="Track political promises, follow public money, and check the original government records. Explore the Massachusetts pilot in English and Chinese."><style>' +
     css +
     '</style></head><body><div id="app"></div><noscript>Open this preview in a browser with JavaScript enabled.</noscript><script>' +
     build.outputFiles[0].text.replace(/<\/script/gi, "<\\/script") +
