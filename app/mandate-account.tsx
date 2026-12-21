@@ -1,11 +1,9 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import {
-  Check,
-  Copy,
+  Mail,
   Eye,
   EyeOff,
   Flag,
-  KeyRound,
   LogOut,
   UserRound,
   UserRoundPlus,
@@ -16,14 +14,18 @@ import {
   handle,
   home,
   listing,
-  newKey,
+  authenticate,
+  legacyFormat,
+  passwordMin,
+  passwordMax,
+  recoveryEmail,
   type Account,
   type Listing,
 } from "../lib/public-library";
 import { routeFor } from "../lib/studies";
 import type { Catalog } from "./public-library";
 
-// Keep the sign-in key in this tab's memory only. Never include it in URLs,
+// Keep the short-lived identity token in this tab's memory only. Never include it in URLs,
 // local drafts, browser storage, share snapshots or the published record.
 let active: Account | null = null;
 const readers = new Set<() => void>();
@@ -33,7 +35,14 @@ function subscribe(cb: () => void) {
     readers.delete(cb);
   };
 }
-function setUser(value: Account | null) {
+let expiry: ReturnType<typeof setTimeout> | undefined;
+function setUser(value: Account | null, expires?: number) {
+  clearTimeout(expiry);
+  if (value && expires)
+    expiry = setTimeout(
+      () => setUser(null),
+      Math.min(expires - Date.now(), 2147483647),
+    );
   active = value;
   readers.forEach((fn) => fn());
 }
@@ -83,162 +92,297 @@ export function AccountBar({ popup }: { popup: (s: string) => void }) {
     </div>
   );
 }
+type Mode = "login" | "register" | "reset" | "upgrade";
 export function Authenticate({
   register = false,
+  recover = false,
   done,
 }: {
   register?: boolean;
+  recover?: boolean;
   done: () => void;
 }) {
-  const [create, mode] = useState(register);
+  const [mode, setMode] = useState<Mode>(
+    recover ? "reset" : register ? "register" : "login",
+  );
   const [name, setName] = useState("");
-  const [secret] = useState(newKey);
-  const [entered, type] = useState("");
-  const [saved, confirm] = useState(false),
-    [reveal, show] = useState(false),
-    [copied, copy] = useState(false);
-  const [problem, error] = useState(""),
-    [busy, setBusy] = useState(false);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [legacy, setLegacy] = useState("");
+  const [reveal, show] = useState(false);
+  const [busy, wait] = useState(false);
+  const [problem, error] = useState("");
+  const [notice, tell] = useState("");
+  const [pending, verify] = useState(false);
   if (!canWrite())
     return (
       <a href={home + "#studies/signin"} className="ms-btn solid">
         Open Mandate to sign in
       </a>
     );
-  const valid = handle.safeParse(name.trim()).success;
+  const reset = mode === "reset",
+    create = mode === "register",
+    upgrade = mode === "upgrade";
+  const choosing = create || upgrade;
+  function change(to: Mode) {
+    setMode(to);
+    setPassword("");
+    setLegacy("");
+    verify(false);
+    show(false);
+    error("");
+    tell("");
+  }
+  async function submit(resend = false) {
+    if (busy) return;
+    error("");
+    tell("");
+    const username = name.trim();
+    if (!reset && !handle.safeParse(username).success)
+      return error(
+        "Use 3–24 letters, numbers or underscores. Start with a letter.",
+      );
+    if ((choosing || reset) && !recoveryEmail.safeParse(email.trim()).success)
+      return error("Enter a valid recovery email.");
+    if (choosing && password.trim().length < passwordMin)
+      return error("Use 15–128 characters. Try a few unrelated words.");
+    if (upgrade && !legacyFormat.safeParse(legacy.trim()).success)
+      return error("Enter the complete key you saved when you joined.");
+    wait(true);
+    try {
+      const fields: Record<string, string> = reset
+        ? { email: email.trim() }
+        : { username, password };
+      if (choosing) fields.email = email.trim();
+      if (upgrade) fields.legacy = legacy.trim();
+      const data = await authenticate(resend ? "resend" : mode, fields);
+      if (reset) {
+        tell(
+          "If that email has a Mandate account, a password reset link will arrive shortly. Check your spam folder too.",
+        );
+        return;
+      }
+      if (data.verify) {
+        if (!upgrade) setMode("login");
+        verify(true);
+        show(false);
+        tell(
+          data.sent === false
+            ? "We couldn’t send the verification email. Please try again in a few minutes."
+            : data.sent
+              ? "Check your inbox for a verification link. Open it, then come back here to finish."
+              : "Your email still needs verification. Follow the link in your inbox, then sign in.",
+        );
+        return;
+      }
+      if (!data.token || !data.username || !(data.expires > Date.now()))
+        throw Error("Sign in again to continue.");
+      setPassword("");
+      setLegacy("");
+      setUser({ username: data.username, token: data.token }, data.expires);
+      done();
+    } catch (e) {
+      error((e as Error).message);
+    } finally {
+      wait(false);
+    }
+  }
   return (
     <div className="ma-auth">
-      <div className="ma-switch">
-        {[false, true].map((val) => (
+      {reset || upgrade ? (
+        <h3>{reset ? "Reset your password" : "Switch to a password"}</h3>
+      ) : (
+        <div className="ma-switch">
           <button
-            key={String(val)}
-            aria-pressed={val === create}
+            type="button"
+            aria-pressed={!create}
             disabled={busy}
-            onClick={() => {
-              mode(val);
-              show(false);
-              error("");
-              type("");
-            }}
+            onClick={() => change("login")}
           >
-            {val ? "Create account" : "Sign in"}
+            Sign in
           </button>
-        ))}
-      </div>
-      <p>
-        {create
-          ? "Choose a public username. Mandate generates a private sign-in key for you. No email is required."
-          : "Use the username and private key you saved when you joined. You’ll stay signed in until you sign out, reload or leave this page."}
-      </p>
+          <button
+            type="button"
+            aria-pressed={create}
+            disabled={busy}
+            onClick={() => change("register")}
+          >
+            Create account
+          </button>
+        </div>
+      )}
+      {reset ? (
+        <p>
+          Enter the recovery email you used for Mandate. We’ll send you a link
+          to choose a new password.
+        </p>
+      ) : upgrade ? (
+        <p>
+          Keep your username and studies. Verify your email to replace your
+          original sign-in key.
+        </p>
+      ) : create ? (
+        <p>
+          Your username appears on public studies. Your recovery email stays
+          private.
+        </p>
+      ) : null}
       <form
-        onSubmit={async (e) => {
+        onSubmit={(e) => {
           e.preventDefault();
-          if (busy || !valid || (create && !saved)) return;
-          error("");
-          setBusy(true);
-          try {
-            const key = create ? secret : entered.trim();
-            const data = await accountRequest(create ? "register" : "login", {
-              username: name.trim(),
-              key,
-            });
-            setUser({ username: data.username, key });
-            done();
-          } catch (e) {
-            error((e as Error).message);
-          } finally {
-            setBusy(false);
-          }
+          void submit();
         }}
       >
-        <label>
-          Username
-          <input
-            placeholder="Your public name"
-            autoCapitalize="none"
-            spellCheck={false}
-            autoComplete="username"
-            maxLength={24}
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            required
-            disabled={busy}
-          />
-        </label>
-        {create && (
-          <p>
-            Use 3–24 letters, numbers or underscores, starting with an English
-            letter.
-          </p>
+        {!reset && (
+          <label>
+            Username
+            <input
+              name="username"
+              autoCapitalize="none"
+              autoComplete="username"
+              spellCheck={false}
+              maxLength={24}
+              required
+              placeholder={choosing ? "Choose a username" : "Your username"}
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              disabled={busy}
+            />
+          </label>
         )}
-        <label>
-          {create ? "Your private sign-in key" : "Sign-in key"}
-          <input
-            aria-label="Sign-in key"
-            type={reveal ? "text" : "password"}
-            value={create ? secret : entered}
-            onChange={(e) => type(e.target.value)}
-            autoComplete={create ? "new-password" : "current-password"}
-            readOnly={create}
-            spellCheck={false}
-            autoCapitalize="none"
-            required
-            disabled={busy}
-          />
-        </label>
-        <div className="ma-tools">
-          <button type="button" onClick={() => show(!reveal)}>
-            {reveal ? <EyeOff /> : <Eye />}
-            {reveal ? "Hide key" : "Show key"}
-          </button>
-          {create && (
-            <button
-              type="button"
-              onClick={async () => {
-                try {
-                  await navigator.clipboard.writeText(secret);
-                  copy(true);
-                } catch {
-                  show(true);
-                  error("Select and copy your key above.");
-                }
-              }}
-            >
-              {copied ? <Check /> : <Copy />}
-              {copied ? "Copied" : "Copy key"}
-            </button>
-          )}
-        </div>
-        {create && (
+        {upgrade && (
+          <label>
+            Original sign-in key
+            <input
+              type="password"
+              autoComplete="off"
+              spellCheck={false}
+              required
+              value={legacy}
+              onChange={(e) => setLegacy(e.target.value)}
+              disabled={busy}
+            />
+          </label>
+        )}
+        {(reset || choosing) && (
+          <label>
+            Recovery email
+            <input
+              name="email"
+              type="email"
+              autoComplete="email"
+              spellCheck={false}
+              autoCapitalize="none"
+              maxLength={254}
+              placeholder="you@example.org"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              disabled={busy}
+            />
+          </label>
+        )}
+        {!reset && (
           <>
-            <p className="ma-tip">
-              <KeyRound />
-              Save your username and key in a password manager. Anyone with both
-              can publish as you. There is no email reset if you lose the key.
-            </p>
-            <label className="ms-check">
-              <input
-                type="checkbox"
-                checked={saved}
-                onChange={(e) => confirm(e.target.checked)}
-                disabled={busy}
-              />
-              I saved my private key.
+            <label htmlFor="ma-password">
+              {upgrade ? "New password" : "Password"}
             </label>
+            <div className="ma-password">
+              <input
+                id="ma-password"
+                name="password"
+                type={reveal ? "text" : "password"}
+                autoComplete={choosing ? "new-password" : "current-password"}
+                spellCheck={false}
+                autoCapitalize="none"
+                required
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                disabled={busy}
+                maxLength={passwordMax}
+                minLength={choosing ? passwordMin : 1}
+                aria-describedby={choosing ? "ma-rule" : undefined}
+              />
+              <button
+                type="button"
+                aria-label={reveal ? "Hide password" : "Show password"}
+                onClick={() => show(!reveal)}
+              >
+                {reveal ? <EyeOff /> : <Eye />}
+              </button>
+            </div>
+            {choosing && (
+              <small id="ma-rule">
+                Use 15–128 characters. Try a few unrelated words.
+              </small>
+            )}
           </>
         )}
+        {mode === "login" && (
+          <button
+            type="button"
+            className="ma-link"
+            disabled={busy}
+            onClick={() => change("reset")}
+          >
+            Forgot password?
+          </button>
+        )}
         {problem && <p role="alert">{problem}</p>}
-        <button
-          className="ms-btn solid"
-          disabled={busy || !valid || (create ? !saved : !entered.trim())}
-        >
+        {notice && (
+          <p className="ma-tip" role="status">
+            <Mail />
+            {notice}
+          </p>
+        )}
+        <button type="submit" className="ms-btn solid" disabled={busy}>
           {busy
             ? "Please wait…"
-            : create
-              ? "Create Mandate account"
-              : "Sign in to Mandate"}
+            : reset
+              ? "Send reset link"
+              : create
+                ? "Create Mandate account"
+                : upgrade
+                  ? pending
+                    ? "Finish upgrade"
+                    : "Verify email"
+                  : "Sign in to Mandate"}
         </button>
+        {pending && !upgrade && (
+          <button
+            className="ma-link"
+            type="button"
+            disabled={busy}
+            onClick={() => void submit(true)}
+          >
+            Resend verification email
+          </button>
+        )}
       </form>
+      {(upgrade || reset) && (
+        <button
+          className="ma-link"
+          disabled={busy}
+          onClick={() => change("login")}
+        >
+          Back to sign in
+        </button>
+      )}
+      {mode === "login" && !pending && (
+        <button
+          className="ma-link ma-legacy"
+          disabled={busy}
+          onClick={() => change("upgrade")}
+        >
+          Have an old sign-in key? Set a password
+        </button>
+      )}
+      {(create || upgrade) && (
+        <small>
+          Mandate uses Firebase for sign-in and recovery emails. Verify your
+          address before publishing.
+        </small>
+      )}
     </div>
   );
 }

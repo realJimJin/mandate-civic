@@ -10,13 +10,15 @@ Can a parent tell if a classroom renovation is complete from a federal grant rec
 
 ## Mandate Studies
 
-[Open the public library](https://mandate-civic.realjemeny246.chatgpt.site/#studies). Inspired by [Lichess Studies](https://lichess.org/study), each investigation is divided into chapters people can read, annotate and fork. Anyone can browse, bookmark and fork a study. [Create a free Mandate account](https://mandate-civic.realjemeny246.chatgpt.site/#studies/signup) to publish directly. No GitHub account or email required.
+[Open the public library](https://mandate-civic.realjemeny246.chatgpt.site/#studies). Inspired by [Lichess Studies](https://lichess.org/study), each investigation is divided into chapters people can read, annotate and fork. Anyone can browse, bookmark and fork a study. [Create a free Mandate account](https://mandate-civic.realjemeny246.chatgpt.site/#studies/signup) to publish directly. All you need is a username, password and recovery email. Reading and forking are open to everyone.
 
 ### Discover and publish
 
 - Search for an author, topic, phrase or source ID. Try `@realJimJin`, `华埠` or `2024_6672`. Filter by topic or sort by title, publication date or recent activity. **Saved** holds your bookmarks. **My studies** holds drafts and locally annotated lessons.
 - Choose **Fork study** to build on someone else's work. The copy keeps a link to its parent. **New study** starts a fresh investigation. Write up one question per chapter, cite the relevant records and explain what remains uncertain.
-- Pick a username. Save it and the generated private sign-in key in a password manager. Anyone with both can publish under that name. **There is no email reset.** Reloading, leaving the page or signing out clears the key from memory.
+- [Create an account](https://mandate-civic.realjemeny246.chatgpt.site/#studies/signup) with a public username, a private recovery email and a password of 15–128 characters. Open the Firebase verification email, then return to Mandate and [sign in](https://mandate-civic.realjemeny246.chatgpt.site/#studies/signin) with your username and password. Check spam if needed.
+- [Forgot your password?](https://mandate-civic.realjemeny246.chatgpt.site/#studies/reset) Enter your email and follow the link to choose a new password. Sign in again after resetting. Signing out, leaving the page, reloading or reaching the sign-in time limit ends your session.
+- If you joined with a private key, choose **Have an old sign-in key? Set a password** under **Sign in**. Enter your original username, key, recovery email and password. Verify the email, then select **Finish upgrade**. Keep your original key until the upgrade succeeds. A key-only account has no recovery email yet.
 - Choose **Publish** in the editor. Review the summary, topics, chapters and source URLs. Private notes and their display names are excluded. Only include material you may share and let others fork. Confirm permission and select **Publish study** to get a public link.
 - Open your username to see **My publications** and withdraw an edition. Local edits leave the public edition unchanged. Withdrawal removes the listing and the public link. Previously shared copies and independent forks may still exist.
 - Already have drafts on [the original preview](https://realjimjin.github.io/mandate-civic/#studies)? Choose **Publish** and **Continue on Mandate** to review the chapters and sources on the new site. That link may remain in browser history. Use **Share** and JSON export for a longer study. The [original Chinatown discussion](https://github.com/realJimJin/mandate-civic/issues/1) remains on GitHub.
@@ -34,7 +36,7 @@ Drafts, bookmarks, notes and reading progress are stored in the current browser.
 
 Use Node 24.5+ and npm. From the repository root run `npm ci`, then `npm run model` for local AI, then `npm run dev -- -H 127.0.0.1`. Open http://127.0.0.1:3000. No database, paid API or hosted inference service is required. The optional model install uses curl and sha256sum on Linux to download about 23 MB of public MiniLM files. The optional [Xenova MiniLM model](https://huggingface.co/Xenova/all-MiniLM-L6-v2) is distributed separately under Apache 2.0. Model files stay outside Git. Without them the assistant falls back to keyword search. The build uses the checked-in archive. Images and Inter are served locally.
 
-To develop **accounts and publishing** locally, run `npm run worker:dev` after `npm ci` and open [the local library](http://127.0.0.1:49389/#studies). This runs the bundled site with a disposable SQLite database. Use fictional authors. Stopping the process clears all test registrations and publications. Browser drafts are separate.
+To develop **accounts and publishing** locally, run `npm run worker:dev` after `npm ci` and open [the local library](http://127.0.0.1:49389/#studies). This runs the bundled site with a disposable SQLite database. Use fictional authors. The local identity simulator verifies them automatically and sends no email. Stopping the process clears all test registrations and publications. Browser drafts are separate.
 
 For a production check run these commands in order. The build regenerates Next types so avoid concurrent type checks.
 

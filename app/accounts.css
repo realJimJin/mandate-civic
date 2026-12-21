@@ -125,7 +125,57 @@
   .ma-switch button {
     font-size: 14px;
   }
-  .ms .ma-auth input[aria-label="Sign-in key"] {
-    font-family: monospace;
-  }
+}
+
+.ma-password {
+  position: relative;
+}
+.ms .ma-auth .ma-password input {
+  padding-right: 48px;
+  margin: 0;
+}
+.ma-password button {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 44px;
+  display: grid;
+  place-items: center;
+  color: var(--mut);
+}
+.ma-auth .ma-link {
+  display: block;
+  color: var(--ms-green);
+  font-weight: 550;
+  font-size: 14px;
+  padding: 11px 0;
+  text-align: left;
+}
+.ma-auth .ma-link:hover {
+  text-decoration: underline;
+}
+.ma-auth .ma-legacy {
+  font-weight: 450;
+}
+.ms .ma-auth small {
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+  display: block;
+  font-size: 14px;
+  color: var(--mut);
+  line-height: 1.45;
+  margin: 8px 0 12px;
+}
+.ma-auth form {
+  margin-top: 16px;
+}
+.ma-auth .ma-tip svg {
+  flex-shrink: 0;
+}
+.ms .ma-auth form button[type="submit"] {
+  justify-content: center;
+  width: 100%;
+  margin: 6px 0;
 }

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { service, type Database } from "../server/service";
 import { chinatown, fork, parseStudy, serialize, routeFor } from "./studies";
 import {
@@ -12,13 +12,20 @@ import {
   topicsFrom,
   loadPublic,
   loadOne,
-  newKey,
   featured,
   home,
 } from "./public-library";
-function setup() {
+import { randomBytes, randomUUID, createHash } from "node:crypto";
+import { firebase } from "../server/identity";
+import { testIdentity } from "../scripts/test-identity.mjs";
+function setup(verified = true) {
+  const local = testIdentity(verified);
+  const layer = firebase(local.project, "fixture", local.send);
   const sqlite = new DatabaseSync(":memory:");
-  sqlite.exec(readFileSync("server/drizzle/0000_accounts.sql", "utf8"));
+  for (const file of readdirSync("server/drizzle")
+    .filter((s) => s.endsWith(".sql"))
+    .sort())
+    sqlite.exec(readFileSync("server/drizzle/" + file, "utf8"));
   const db: Database = {
     prepare: (sql) => ({
       bind: (...params) => ({
@@ -48,56 +55,201 @@ function setup() {
           : {},
       ),
       db,
+      layer,
     );
     return { status: res.status, body: await res.json() };
   }
-  return { api, sqlite };
+  return { api, sqlite, local };
 }
-const reader = { username: "CivicReader", key: newKey() };
-const other = { username: "Reader2", key: newKey() };
+const first = {
+  username: "CivicReader",
+  email: "reader@example.org",
+  password: randomUUID(),
+};
+const second = {
+  username: "Reader2",
+  email: "other@example.org",
+  password: randomUUID(),
+};
 const copy = fork(chinatown, "Follow the records · 华埠");
 const draft = prepare(copy, "A second reading", ["Education", "华埠"]);
-const publish = { account: reader, consent: true, edition: draft.data };
-test("signup enforces case-insensitive ownership, reserved names, same origin and valid keys", async () => {
+const login = (who = first) => ({
+  username: who.username,
+  password: who.password,
+});
+type Session = { username: string; token: string };
+async function enrolled() {
+  const state = setup();
+  async function signup(fields: typeof first) {
+    const { body } = await state.api("register", fields);
+    assert.ok(body.token);
+    return { username: body.username, token: body.token } as Session;
+  }
+  const reader = await signup(first),
+    other = await signup(second);
+  const publish = { account: reader, consent: true, edition: draft.data };
+  return { ...state, reader, other, publish };
+}
+test("username sign-in, protected registration and private recovery email", async () => {
   const { api, sqlite } = setup();
   assert.equal(
-    (await api("register", { account: reader }, "https://example.org")).status,
+    (await api("register", first, "https://example.org")).status,
     403,
   );
   assert.equal(
-    (await api("register", { account: { ...reader, username: "realJimJin" } }))
-      .status,
+    (await api("register", { ...first, username: "realJimJin" })).status,
+    409,
+  );
+  for (const bad of [
+    { email: "nope" },
+    { password: "too short" },
+    { password: " ".repeat(15) },
+    { key: "old" },
+  ])
+    assert.equal((await api("register", { ...first, ...bad })).status, 400);
+  const { body } = await api("register", first);
+  assert.equal(body.username, first.username);
+  assert.ok(body.token);
+  assert.equal(
+    (await api("register", { ...second, username: "civicreader" })).status,
     409,
   );
   assert.equal(
-    (await api("register", { account: { ...reader, key: "a" } })).status,
-    400,
-  );
-  assert.equal((await api("register", { account: reader })).status, 201);
-  assert.equal(
-    (await api("register", { account: { ...other, username: "civicreader" } }))
-      .status,
+    (await api("register", { ...first, username: "secondname" })).status,
     409,
   );
   assert.equal(
-    (await api("login", { account: { ...reader, key: other.key } })).status,
+    (await api("login", { ...login(), password: second.password })).status,
     401,
   );
+  const signed = await api("login", { ...login(), username: "CIVICREADER" });
+  assert.equal(signed.body.username, first.username);
+  assert.ok(!JSON.stringify(signed.body).includes(first.email));
+  const stored = JSON.stringify(sqlite.prepare("SELECT * FROM authors").all());
+  assert.ok(!stored.includes(first.password) && !stored.includes(body.token));
+  assert.equal(
+    (
+      await api("close", {
+        account: { username: body.username, token: body.token },
+      })
+    ).status,
+    200,
+  );
+  assert.equal((await api("login", login())).status, 401);
+});
+test("verification gates access and a reset revokes earlier credentials", async () => {
+  const { api, local } = setup(false);
+  assert.deepEqual((await api("register", first)).body, {
+    verify: true,
+    sent: true,
+  });
+  assert.deepEqual(local.mail, [
+    { email: first.email, requestType: "VERIFY_EMAIL" },
+  ]);
+  assert.deepEqual((await api("login", login())).body, { verify: true });
+  assert.equal((await api("resend", login())).body.sent, true);
+  local.verify(first.email);
+  const logged = (await api("login", login())).body;
+  const account = { username: logged.username, token: logged.token };
+  assert.equal((await api("mine", { account })).status, 200);
+  const expected = await api("reset", { email: first.email });
+  assert.equal(expected.status, 200);
+  assert.equal(local.mail.at(-1)?.requestType, "PASSWORD_RESET");
   assert.deepEqual(
-    (await api("login", { account: { ...reader, username: "CIVICREADER" } }))
-      .body,
-    { username: reader.username },
+    await api("reset", { email: "absent@example.org" }),
+    expected,
   );
+  const next = randomUUID();
+  local.changePassword(first.email, next);
+  assert.equal((await api("mine", { account })).status, 401);
+  assert.equal((await api("login", login())).status, 401);
   assert.ok(
-    !JSON.stringify(sqlite.prepare("select * from authors").all()).includes(
-      reader.key,
-    ),
+    (await api("login", { username: first.username, password: next })).body
+      .token,
   );
-  assert.equal((await api("close", { account: reader })).status, 200);
-  assert.equal((await api("login", { account: reader })).status, 401);
+  for (let i = 0; i < 3; i++)
+    assert.deepEqual(await api("reset", { email: first.email }), expected);
+  assert.equal(
+    local.mail.filter((m) => m.requestType === "PASSWORD_RESET").length,
+    2,
+  );
+});
+test("migrating an author requires the existing key and a verified email, preserving study ownership", async () => {
+  const { api, local, sqlite } = setup(false);
+  const legacy = "mc_" + randomBytes(24).toString("base64url");
+  const oldHash = createHash("sha256")
+    .update("mandate/v1/civicreader/" + legacy)
+    .digest("hex");
+  sqlite
+    .prepare(
+      "INSERT INTO authors(id,username,key_hash,created_at) VALUES(14,?,?,?)",
+    )
+    .run(first.username, oldHash, new Date().toISOString());
+  sqlite
+    .prepare(
+      "INSERT INTO publications(author_id,edition,created_at,updated_at) VALUES(14,?,?,?)",
+    )
+    .run(
+      JSON.stringify(draft.data),
+      new Date().toISOString(),
+      new Date().toISOString(),
+    );
+  const fields = { ...first, legacy };
+  assert.equal(
+    (
+      await api("upgrade", {
+        ...fields,
+        legacy: "mc_" + randomBytes(24).toString("base64url"),
+      })
+    ).status,
+    401,
+  );
+  assert.equal(local.mail.length, 0);
+  assert.equal((await api("upgrade", fields)).body.verify, true);
+  assert.equal(
+    sqlite.prepare("SELECT key_hash FROM authors").get()?.key_hash,
+    oldHash,
+  );
+  local.verify(first.email);
+  const upgraded = (await api("upgrade", fields)).body;
+  assert.ok(upgraded.token);
+  assert.equal((await api("upgrade", fields)).status, 401);
+  assert.equal(
+    sqlite.prepare("SELECT key_hash FROM authors WHERE id=14").get()?.key_hash,
+    "",
+  );
+  const entries = (
+    await api("mine", {
+      account: { username: first.username, token: upgraded.token },
+    })
+  ).body;
+  assert.equal(entries.rows[0].id, "m-1");
+  assert.ok(!JSON.stringify(entries).includes(first.email));
+});
+test("token and username must agree and Google revocations disable publishing", async () => {
+  const { api, reader, other, local, publish } = await enrolled();
+  assert.equal(
+    (
+      await api("publish", {
+        ...publish,
+        account: { ...reader, token: other.token },
+      })
+    ).status,
+    401,
+  );
+  assert.equal(
+    (await api("mine", { account: { ...reader, token: reader.token + "x" } }))
+      .status,
+    401,
+  );
+  local.users.get(first.email).validSince = String(
+    Math.floor(Date.now() / 1000) + 2,
+  );
+  assert.equal((await api("publish", publish)).status, 401);
+  assert.equal((await api("feed")).body.rows.length, 0);
 });
 test("only the reviewed edition is sent and no account can publish as another user", async () => {
-  const { api } = setup();
+  const { api, reader, other, publish } = await enrolled();
   const local = prepare(
     {
       ...copy,
@@ -116,15 +268,17 @@ test("only the reviewed edition is sent and no account can publish as another us
   );
   assert.deepEqual(local, draft);
   assert.ok(!JSON.stringify(local).includes(copy.id));
-  assert.equal((await api("publish", publish)).status, 401);
-  await api("register", { account: reader });
+  assert.equal(
+    (await api("publish", { ...publish, account: undefined })).status,
+    401,
+  );
   for (const data of [
     { consent: false },
     { author: "realJimJin" },
     { edition: { ...draft.data, notes: [] } },
     { edition: { ...draft.data, author: other.username } },
     { edition: { ...draft.data, origin: "m-99" } },
-    { edition: { ...draft.data, title: reader.key } },
+    { edition: { ...draft.data, title: reader.token } },
     {
       edition: {
         ...draft.data,
@@ -151,12 +305,10 @@ test("only the reviewed edition is sent and no account can publish as another us
   const feed = (await api("feed")).body;
   assert.equal(feed.rows.length, 1);
   assert.equal(listing(feed.rows[0]).author, reader.username);
-  assert.ok(!JSON.stringify(feed).includes(reader.key));
+  assert.ok(!JSON.stringify(feed).includes(reader.token));
 });
 test("different readers can find and fork a publication, with parent ID retained after import", async () => {
-  const { api } = setup();
-  await api("register", { account: reader });
-  await api("register", { account: other });
+  const { api, reader, other, publish } = await enrolled();
   const first = listing((await api("publish", publish)).body);
   assert.equal(first.study.origin, "chinatown");
   assert.equal(routeFor(first.study, "outlays"), "#studies/m-1/outlays");
@@ -189,9 +341,7 @@ test("different readers can find and fork a publication, with parent ID retained
   assert.equal(searchLibrary(rows, "", "Nonexistent", "newest").length, 0);
 });
 test("withdrawal is owner-only, revision checked, reversible and respects moderation", async () => {
-  const { api, sqlite } = setup();
-  await api("register", { account: reader });
-  await api("register", { account: other });
+  const { api, sqlite, reader, other, publish } = await enrolled();
   const {
     body: { id, revision },
   } = await api("publish", publish);
@@ -226,8 +376,7 @@ test("withdrawal is owner-only, revision checked, reversible and respects modera
   assert.equal((await api("publish", publish)).status, 409);
 });
 test("public URLs preserve the original release and never include authentication", async (t) => {
-  const { api } = setup();
-  await api("register", { account: reader });
+  const { api, reader, publish } = await enrolled();
   await api("publish", publish);
   const urls: string[] = [];
   t.mock.method(globalThis, "fetch", async (url: string, init: RequestInit) => {
@@ -261,13 +410,14 @@ test("draft limits, topic delimiters and duplicate topics", () => {
 test("registration throttling applies across usernames", async () => {
   const { api } = setup();
   for (let i = 0; i < 12; i++)
-    assert.equal(
+    assert.ok(
       (
         await api("register", {
-          account: { username: "Member" + i, key: newKey() },
+          ...first,
+          username: "Member" + i,
+          email: "member" + i + "@example.org",
         })
-      ).status,
-      201,
+      ).body.token,
     );
-  assert.equal((await api("register", { account: other })).status, 429);
+  assert.equal((await api("register", second)).status, 429);
 });

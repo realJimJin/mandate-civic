@@ -119,7 +119,8 @@ export function Studies({ hash }: { hash: string }) {
       if (source.id.startsWith("s-") && !source.notes.length) return source;
     } catch {}
   }, [id, chapterId]);
-  const joining = canWrite() && (id === "signin" || id === "signup");
+  const joining =
+    canWrite() && (id === "signin" || id === "signup" || id === "reset");
   const initial = arrival ? "publish" : joining ? id : "";
 
   const [subject, setSubject] = useState<Study>();
@@ -704,6 +705,7 @@ export function Studies({ hash }: { hash: string }) {
           "Mandate account",
           <Authenticate
             register={modal === "signup" || id === "signup"}
+            recover={id === "reset"}
             done={close}
           />,
         )}

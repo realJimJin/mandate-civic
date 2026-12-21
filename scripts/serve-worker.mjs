@@ -1,9 +1,13 @@
 // Run the deployable bundle against disposable SQLite. No access to the hosted DB.
+import { testIdentity } from "./test-identity.mjs";
 import { createServer } from "node:http";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 const sqlite = new DatabaseSync(":memory:");
-sqlite.exec(readFileSync("server/drizzle/0000_accounts.sql", "utf8"));
+for (const file of readdirSync("server/drizzle")
+  .filter((s) => s.endsWith(".sql"))
+  .sort())
+  sqlite.exec(readFileSync("server/drizzle/" + file, "utf8"));
 const DB = {
   prepare: (sql) => ({
     bind: (...params) => ({
@@ -13,6 +17,8 @@ const DB = {
     }),
   }),
 };
+const local = testIdentity(true);
+globalThis.fetch = local.send;
 const src = readFileSync("preview-out/worker.js").toString("base64");
 const { default: worker } = await import("data:text/javascript;base64," + src);
 createServer(async (req, res) => {
@@ -36,12 +42,18 @@ createServer(async (req, res) => {
       headers: req.headers,
       body: chunks.length ? Buffer.concat(chunks) : undefined,
     });
-    const response = await worker.fetch(request, { DB });
+    const response = await worker.fetch(request, {
+      DB,
+      FIREBASE_PROJECT: local.project,
+      FIREBASE_API_KEY: "local-only",
+    });
     res.writeHead(response.status, Object.fromEntries(response.headers));
     res.end(Buffer.from(await response.arrayBuffer()));
   } catch {
     res.writeHead(500).end();
   }
 }).listen(49389, "127.0.0.1", () => {
-  console.log("Temporary Mandate library at http://127.0.0.1:49389/#studies");
+  console.log(
+    "Temporary Mandate library (use fictional accounts only, auto-verified locally, email delivery simulated) at http://127.0.0.1:49389/#studies",
+  );
 });

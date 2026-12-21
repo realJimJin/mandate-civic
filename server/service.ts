@@ -1,6 +1,32 @@
 import { z } from "zod";
-import { accountSchema, editionSchema } from "../lib/public-library";
+import {
+  accountSchema,
+  editionSchema,
+  handle,
+  passwordMin,
+  passwordMax,
+  legacyFormat,
+  recoveryEmail,
+} from "../lib/public-library";
 
+import {
+  type Identity,
+  type Provider,
+  RetryLater,
+  ProviderUnavailable,
+} from "./identity";
+const loginFields = z.strictObject({
+  username: handle,
+  password: z.string().min(1).max(passwordMax),
+});
+const signupFields = loginFields.extend({
+  email: recoveryEmail,
+  password: z
+    .string()
+    .min(passwordMin)
+    .refine((s) => s.trim().length >= passwordMin),
+});
+const upgradeFields = signupFields.extend({ legacy: legacyFormat });
 type Scalar = string | number;
 export interface Database {
   prepare(sql: string): {
@@ -59,7 +85,10 @@ const json = (data: unknown, status = 200) =>
   Response.json(data, { status, headers });
 const problem = (error: string, status = 400) => json({ error }, status);
 const missing = () => problem("This study is unavailable.", 404);
-const invalid = () => problem("Check the username and sign-in key.", 401);
+const invalid = () => problem("Check your username and password.", 401);
+const taken = () => problem("That username is taken. Choose another.", 409);
+const expired = () =>
+  problem("Sign in again to continue. Your local draft is safe.", 401);
 const limited = () =>
   problem("Too many requests. Please try again later.", 429);
 const bytes = (s: string) => new TextEncoder().encode(s);
@@ -110,7 +139,11 @@ async function readBody(req: Request) {
   }
   return JSON.parse(raw + decoder.decode());
 }
-export async function service(req: Request, db: Database): Promise<Response> {
+export async function service(
+  req: Request,
+  db: Database,
+  provider: Provider,
+): Promise<Response> {
   try {
     const u = new URL(req.url);
     const action = u.pathname.slice("/api/mandate/".length);
@@ -146,42 +179,149 @@ export async function service(req: Request, db: Database): Promise<Response> {
     )
       return problem("Please use the Mandate app.", 403);
     const body = await readBody(req).catch(() => null);
-    const login = accountSchema.safeParse(body?.account);
-    if (!login.success)
-      return problem(
-        "Use a 3–24 character username and a valid Mandate sign-in key.",
-      );
-    const { username, key } = login.data;
-    const name = username.toLowerCase();
     const client = req.headers.get("cf-connecting-ip") || "shared";
     if (await throttle(db, "attempt", client, 120)) return limited();
-    // Only random 192-bit credentials produced by the registration screen are supported.
-    // The database never holds the credential needed to exercise publication rights.
-    const verifier = await digest("mandate/v1/" + name + "/" + key);
-    if (action === "register") {
-      if (!auth.safeParse(body).success)
-        return problem("Invalid registration.");
-      if (reserved.test(name))
-        return problem("That username is reserved. Choose another.", 409);
-      if (await throttle(db, "signup", client, 12)) return limited();
-      const account = await db
-        .prepare(
-          "INSERT INTO authors(username,key_hash,created_at) VALUES(?,?,?) ON CONFLICT(username) DO NOTHING RETURNING username",
-        )
-        .bind(username, verifier, now())
-        .first<{ username: string }>();
-      return account
-        ? json(account, 201)
-        : problem("That username is taken. Choose another.", 409);
+    if (action === "reset") {
+      const fields = z.strictObject({ email: recoveryEmail }).safeParse(body);
+      if (!fields.success) return problem("Enter a valid recovery email.");
+      const email = fields.data.email.toLowerCase();
+      if (await throttle(db, "reset-client", client, 8)) return limited();
+      const reply = () => json({ accepted: true });
+      if (await throttle(db, "reset-address", email, 2)) return reply();
+      // The provider handles unknown addresses with the same response as members.
+      // Never reveal which recovery addresses have accounts.
+      await provider.reset(email);
+      return reply();
     }
+    if (["register", "upgrade", "login", "resend"].includes(action)) {
+      const signup = action === "register" || action === "upgrade";
+      const result = (
+        action === "upgrade"
+          ? upgradeFields
+          : signup
+            ? signupFields
+            : loginFields
+      ).safeParse(body);
+      if (!result.success)
+        return problem(
+          signup
+            ? "Use a valid username, recovery email and a password of 15–128 characters. Check your old key if upgrading."
+            : "Enter your username and password.",
+        );
+      const { username, password } = result.data;
+      const name = username.toLowerCase();
+      if (await throttle(db, "login-pair", client + "/" + name, 12))
+        return limited();
+      const current = await db
+        .prepare(
+          "SELECT id,username,auth_uid,recovery_email,key_hash,suspended FROM authors WHERE username=?",
+        )
+        .bind(name)
+        .first<{
+          id: number;
+          username: string;
+          auth_uid: string | null;
+          recovery_email: string | null;
+          key_hash: string;
+          suspended: number;
+        }>();
+      const checkMail = async (identity: Identity, send: boolean) => {
+        if (!send) return json({ verify: true });
+        if (await throttle(db, "verification", identity.uid, 3))
+          return limited();
+        try {
+          await provider.verify(identity.token);
+          return json({ verify: true, sent: true });
+        } catch {
+          return json({ verify: true, sent: false });
+        }
+      };
+      const signedIn = (identity: Identity, handle: string) =>
+        json({
+          username: handle,
+          token: identity.token,
+          expires: identity.expires,
+        });
+      if (!signup) {
+        if (!current?.auth_uid || current.suspended || !current.recovery_email)
+          return invalid();
+        const identity = await provider.login(current.recovery_email, password);
+        if (
+          !identity ||
+          identity.uid !== current.auth_uid ||
+          identity.email !== current.recovery_email
+        )
+          return invalid();
+        if (!identity.verified) return checkMail(identity, action === "resend");
+        return signedIn(identity, current.username);
+      }
+      const upgrading = action === "upgrade";
+      if (upgrading) {
+        const oldHash = await digest("mandate/v1/" + name + "/" + body.legacy);
+        if (
+          !current ||
+          current.auth_uid ||
+          current.suspended ||
+          current.key_hash !== oldHash
+        )
+          return problem(
+            "Check your original username and key, or sign in if you already upgraded.",
+            401,
+          );
+      } else {
+        if (reserved.test(name))
+          return problem("That username is reserved. Choose another.", 409);
+        if (current) return taken();
+      }
+      if (await throttle(db, "signup", client, 12)) return limited();
+      const email = body.email.toLowerCase();
+      if (await throttle(db, "enroll", email, 5)) return limited();
+      // Allow a verified, previously unlinked identity to finish an interrupted
+      // signup. Knowing just the email is never sufficient to link an author.
+      const identity =
+        (await provider.create(email, password)) ??
+        (await provider.login(email, password));
+      if (!identity || identity.email !== email)
+        return problem(
+          "Couldn’t create this account. If you’ve signed up before, sign in or reset your password.",
+          409,
+        );
+      if (upgrading && !identity.verified) return checkMail(identity, true);
+      // Never retire a legacy verifier until its replacement email is confirmed.
+      const account = upgrading
+        ? await db
+            .prepare(
+              "UPDATE OR IGNORE authors SET auth_uid=?,recovery_email=?,key_hash='' WHERE id=? AND auth_uid IS NULL AND key_hash=? AND suspended=0 RETURNING username",
+            )
+            .bind(identity.uid, email, current!.id, current!.key_hash)
+            .first<{ username: string }>()
+        : await db
+            .prepare(
+              "INSERT INTO authors(username,key_hash,auth_uid,recovery_email,created_at) VALUES(?,'',?,?,?) ON CONFLICT DO NOTHING RETURNING username",
+            )
+            .bind(username, identity.uid, email, now())
+            .first<{ username: string }>();
+      if (!account)
+        return problem(
+          "That username or email is already linked. Try signing in.",
+          409,
+        );
+      if (!identity.verified) return checkMail(identity, true);
+      return signedIn(identity, account.username);
+    }
+    const session = accountSchema.safeParse(body?.account);
+    if (!session.success) return expired();
+    const { username, token } = session.data;
+    const identity = await provider.inspect(token);
+    if (!identity?.verified || identity.expires <= Date.now()) return expired();
     const user = await db
       .prepare(
-        "SELECT id,username FROM authors WHERE username=? AND key_hash=? AND suspended=0",
+        "SELECT id,username FROM authors WHERE username=? AND auth_uid=? AND recovery_email=? AND suspended=0",
       )
-      .bind(name, verifier)
+      .bind(username, identity.uid, identity.email)
       .first<{ id: number; username: string }>();
-    if (!user) return invalid();
-    if (action === "login") return json({ username: user.username });
+    if (!user) return expired();
+
     if (action === "mine") {
       const rows = await db
         .prepare(view + " AND p.author_id=? ORDER BY p.id DESC LIMIT 100")
@@ -209,8 +349,8 @@ export async function service(req: Request, db: Database): Promise<Response> {
       const content = JSON.stringify(edition);
       if (bytes(content).length > 120000)
         return problem("This study exceeds 120 KB.", 413);
-      if (content.includes(key))
-        return problem("Remove your personal sign-in key before publishing.");
+      if (content.includes(token) || /mc_[A-Za-z0-9_-]{32}/.test(content))
+        return problem("Remove private credentials before publishing.");
       if (edition.origin?.startsWith("m-")) {
         const source = await db
           .prepare("SELECT id FROM publications WHERE id=? AND state='public'")
@@ -274,7 +414,18 @@ export async function service(req: Request, db: Database): Promise<Response> {
       return json({ received: true });
     }
     return missing();
-  } catch {
+  } catch (error) {
+    if (error instanceof RetryLater) return limited();
+    if (error instanceof ProviderUnavailable) {
+      console.error("Mandate identity", error.reason, error.status);
+      return json(
+        {
+          error: "Sign-in is temporarily unavailable. Please try again.",
+          reference: error.reason + (error.status || ""),
+        },
+        503,
+      );
+    }
     return problem(
       "Mandate is temporarily unavailable. Please try again.",
       503,

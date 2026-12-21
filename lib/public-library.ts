@@ -12,21 +12,15 @@ export const canWrite = () =>
     "http://127.0.0.1:49389",
   ].includes(window.location.origin);
 export const handle = z.string().regex(/^[a-zA-Z][a-zA-Z0-9_]{2,23}$/);
-export const keyFormat = z.string().regex(/^mc_[A-Za-z0-9_-]{32}$/);
+export const legacyFormat = z.string().regex(/^mc_[A-Za-z0-9_-]{32}$/);
 export const accountSchema = z.strictObject({
   username: handle,
-  key: keyFormat,
+  token: z.string().min(32).max(8192),
 });
 export type Account = z.infer<typeof accountSchema>;
-export function newKey() {
-  const bytes = crypto.getRandomValues(new Uint8Array(24));
-  return (
-    "mc_" +
-    btoa(String.fromCharCode(...bytes))
-      .replaceAll("+", "-")
-      .replaceAll("/", "_")
-  );
-}
+export const passwordMin = 15;
+export const passwordMax = 128;
+export const recoveryEmail = z.email().max(254);
 const oneLine = (limit: number) =>
   z
     .string()
@@ -207,19 +201,27 @@ export async function loadOne(id: string, signal: AbortSignal) {
   const item = listing(await res.json());
   if (item.study.id === id) return item;
 }
-export async function accountRequest(
-  path:
-    "register" | "login" | "publish" | "withdraw" | "mine" | "report" | "close",
+export function accountRequest(
+  path: "publish" | "withdraw" | "mine" | "report" | "close",
   account: Account,
   fields: Record<string, unknown> = {},
 ) {
+  return post(path, { account, ...fields });
+}
+export function authenticate(
+  path: "register" | "login" | "reset" | "upgrade" | "resend",
+  fields: Record<string, string>,
+) {
+  return post(path, fields);
+}
+async function post(path: string, body: Record<string, unknown>) {
   if (!canWrite()) throw Error("Open the Mandate app to continue.");
   let response;
   try {
     response = await fetch("/api/mandate/" + path, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ account, ...fields }),
+      body: JSON.stringify(body),
       referrerPolicy: "origin",
       credentials: "omit",
       redirect: "error",
