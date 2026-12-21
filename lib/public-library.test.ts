@@ -20,7 +20,7 @@ import {
 import { randomBytes, randomUUID, createHash } from "node:crypto";
 import { firebase } from "../server/identity";
 import { testIdentity } from "../scripts/test-identity.mjs";
-function setup(verified = true) {
+function setup(verified = true, ownerSetupEmail?: string) {
   const local = testIdentity(verified);
   const layer = firebase(local.project, "fixture", local.send);
   const sqlite = new DatabaseSync(":memory:");
@@ -58,6 +58,7 @@ function setup(verified = true) {
       ),
       db,
       layer,
+      ownerSetupEmail,
     );
     return { status: res.status, body: await res.json() };
   }
@@ -209,7 +210,7 @@ test("migrating an author requires the existing key and a verified email, preser
   assert.equal(local.mail.length, 0);
   assert.equal((await api("upgrade", fields)).body.verify, true);
   assert.equal(
-    sqlite.prepare("SELECT key_hash FROM authors").get()?.key_hash,
+    sqlite.prepare("SELECT key_hash FROM authors WHERE id=14").get()?.key_hash,
     oldHash,
   );
   local.verify(first.email);
@@ -391,10 +392,10 @@ test("public URLs preserve the original release and never include authentication
   const signal = new AbortController().signal;
   assert.equal((await loadPublic(1, signal)).rows.length, 1);
   assert.equal((await loadOne("m-1", signal))?.author, reader.username);
-  assert.equal(await loadOne("p-1", signal), featured);
+  assert.deepEqual((await loadOne("p-1", signal))?.study, featured.study);
   assert.equal(await loadOne("../invalid", signal), undefined);
   assert.equal(await loadOne("m-99", signal), undefined);
-  assert.equal(urls.length, 3);
+  assert.equal(urls.length, 4);
 });
 test("draft limits, topic delimiters and duplicate topics", () => {
   assert.deepEqual(topicsFrom("Housing, education，housing,  "), [
@@ -567,7 +568,7 @@ test("the reserved Chinatown author is followable and follows do not survive acc
   const target = { account: reader, author: "RealJimJin" };
   assert.equal((await api(featuredURL)).body.username, featured.author);
   assert.equal((await api(featuredURL)).body.published, 1);
-  assert.equal((await api(featuredURL)).body.featured, true);
+  assert.equal((await api(featuredURL)).body.rows[0].id, "chinatown");
   for (let i = 0; i < 2; i++)
     assert.deepEqual((await api("follow", target)).body, {
       following: true,
@@ -576,8 +577,8 @@ test("the reserved Chinatown author is followable and follows do not survive acc
   assert.deepEqual((await api("following", { account: reader })).body, {
     authors: [featured.author],
     next: null,
-    rows: [],
-    featured: true,
+    rows: (await api(featuredURL)).body.rows,
+    featured: false,
   });
   assert.equal((await api("unfollow", target)).body.followers, 0);
   await api("follow", target);
@@ -633,9 +634,10 @@ test("profiles and private feeds paginate independently of library pages, withou
   assert.equal(older.rows[0].id, "m-18");
   const last = (await api("following", { account: other, before: older.next }))
     .body;
-  assert.equal(last.rows.length, 6);
-  assert.equal(last.rows.at(-1).id, "m-1");
-  assert.equal(last.featured, true);
+  assert.equal(last.rows.length, 7);
+  assert.equal(last.rows.at(-2).id, "m-1");
+  assert.equal(last.rows.at(-1).id, "chinatown");
+  assert.equal(last.featured, false);
   assert.equal(last.next, null);
   assert.equal(
     (await api("following", { account: other, before: -1 })).status,
@@ -654,4 +656,127 @@ test("public profile links and the archived author preserve the public identity"
   assert.equal(profileRoute(founder!.username), "#studies/@realJimJin");
   assert.equal(founder?.rows[0].study.id, "chinatown");
   assert.equal(await loadProfile("no/such/person"), null);
+});
+
+test("provision once, verify identity, revise and restore the original without changing links", async () => {
+  const { api, local, sqlite } = setup(false, first.email);
+  const name = featured.author;
+  assert.equal((await api("register", first)).status, 409);
+  assert.equal(
+    (await api("register", { ...second, username: name })).status,
+    409,
+  );
+  await api("reset", { email: first.email });
+  const owner = sqlite
+    .prepare("SELECT auth_uid,recovery_email FROM authors WHERE username=?")
+    .get(name)!;
+  assert.equal(owner.auth_uid, local.users.get(first.email)?.localId);
+  assert.equal(owner.recovery_email, first.email);
+  assert.equal(local.mail.at(-1)?.requestType, "PASSWORD_RESET");
+  local.changePassword(first.email, first.password);
+  const creds = { username: name, password: first.password };
+  assert.equal((await api("login", creds)).body.verify, true);
+  local.verify(first.email);
+  const { token } = (await api("login", creds)).body;
+  const account = { username: name, token };
+  const original = (await api("mine", { account })).body.rows[0];
+  assert.deepEqual(listing(original).study, chinatown);
+  assert.equal((await api("follow", { account, author: name })).status, 400);
+  await api("register", second);
+  local.verify(second.email);
+  const other = {
+    username: second.username,
+    token: (await api("login", login(second))).body.token,
+  };
+  assert.equal((await api("mine", { account: other })).body.rows.length, 0);
+  assert.equal(
+    (
+      await api("bio", {
+        account: { username: name, token: other.token },
+        bio: "unrelated",
+      })
+    ).status,
+    401,
+  );
+  const bio = "Researching civic records.";
+  await api("bio", { account, bio });
+  const url = "profile?username=" + name;
+  const page = (await api(url)).body;
+  assert.equal(page.bio, bio);
+  assert.ok(!JSON.stringify(page).includes(first.email));
+  const update = {
+    account,
+    id: "chinatown",
+    revision: original.revision,
+    consent: true,
+    edition: { ...original.edition, summary: "A corrected summary." },
+  };
+  assert.equal(
+    (await api("revise", { ...update, account: other })).status,
+    409,
+  );
+  assert.equal(
+    (
+      await api("revise", {
+        ...update,
+        edition: {
+          ...update.edition,
+          chapters: update.edition.chapters.slice(1),
+        },
+      })
+    ).status,
+    400,
+  );
+  const changed = (await api("revise", update)).body;
+  assert.equal(changed.revision, 2);
+  assert.equal((await api("revise", update)).status, 409);
+  assert.equal(
+    (await api("feed")).body.original.edition.summary,
+    update.edition.summary,
+  );
+  await api("follow", { account: other, author: name });
+  assert.equal(
+    (await api("following", { account: other })).body.rows[0].revision,
+    2,
+  );
+  const remove = { id: "chinatown", account, revision: 2 };
+  assert.equal(
+    (await api("withdraw", { ...remove, account: other })).status,
+    404,
+  );
+  assert.equal((await api("withdraw", remove)).status, 200);
+  assert.equal((await api("feed")).body.original, null);
+  assert.equal((await api(url)).body.published, 0);
+  assert.equal((await api("study?id=chinatown")).status, 404);
+  assert.equal((await api("mine", { account })).body.archived, 3);
+  assert.equal(
+    (await api("restore", { ...remove, revision: 3, account: other })).status,
+    404,
+  );
+  assert.equal((await api("restore", { ...remove, revision: 3 })).status, 200);
+  assert.equal((await api("study?id=chinatown")).body.revision, 4);
+  assert.equal((await api("close", { account })).status, 409);
+});
+test("existing identities cannot claim the founder handle via a reset", async () => {
+  const { api, local, sqlite } = setup(true, first.email);
+  await local.send(
+    "https://identitytoolkit.googleapis.com/v1/accounts:signUp",
+    { body: JSON.stringify(first) },
+  );
+  await api("reset", { email: first.email });
+  assert.equal(
+    sqlite
+      .prepare("SELECT auth_uid FROM authors WHERE username=?")
+      .get(featured.author)?.auth_uid,
+    null,
+  );
+  assert.equal(
+    (
+      await api("login", {
+        username: featured.author,
+        password: first.password,
+      })
+    ).status,
+    401,
+  );
 });

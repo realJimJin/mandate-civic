@@ -10,6 +10,8 @@ import {
 } from "lucide-react";
 import {
   accountRequest,
+  prepare,
+  topicsFrom,
   canWrite,
   handle,
   home,
@@ -24,6 +26,7 @@ import {
   type Listing,
 } from "../lib/public-library";
 import { routeFor } from "../lib/studies";
+import { ChapterForm } from "./study-forms";
 import type { Catalog } from "./public-library";
 
 // Keep the short-lived identity token in this tab's memory only. Never include it in URLs,
@@ -399,6 +402,9 @@ export function AccountPanel({
   close: () => void;
 }) {
   const user = useAccount();
+  const [editing, edit] = useState<Listing>();
+  const [archived, archive] = useState<number>();
+  const [serial, refresh] = useState(0);
   const [rows, set] = useState<Listing[]>(),
     [error, problem] = useState(""),
     [pending, ask] = useState("");
@@ -408,7 +414,10 @@ export function AccountPanel({
     let stale = false;
     accountRequest("mine", user)
       .then((data) => {
-        if (!stale) set(data.rows.map(listing));
+        if (!stale) {
+          set(data.rows.map(listing));
+          archive(data.archived);
+        }
       })
       .catch((e) => {
         if (!stale) problem(e.message);
@@ -416,8 +425,24 @@ export function AccountPanel({
     return () => {
       stale = true;
     };
-  }, [user]);
+  }, [user, serial]);
   if (!user) return <Authenticate done={close} />;
+  if (editing)
+    return (
+      <EditOriginal
+        item={editing}
+        account={user}
+        done={(updated) => {
+          if (updated) {
+            set(
+              rows?.map((r) => (r.study.id === updated.study.id ? updated : r)),
+            );
+            catalog.refresh();
+          }
+          edit(undefined);
+        }}
+      />
+    );
   return (
     <>
       <h3>
@@ -435,7 +460,38 @@ export function AccountPanel({
       </p>
       {error && <p role="alert">{error}</p>}
       {!rows && !error && <p role="status">Loading publications…</p>}
-      {rows?.length === 0 && (
+      {archived && (
+        <div className="ma-publication">
+          <p>
+            Chinatown is withdrawn from the live library. Restoring it will make
+            the last edition public again.
+          </p>
+          <button
+            className="ms-btn"
+            disabled={busy}
+            onClick={async () => {
+              wait(true);
+              problem("");
+              try {
+                await accountRequest("restore", user, {
+                  id: "chinatown",
+                  revision: archived,
+                });
+                archive(undefined);
+                refresh((v) => v + 1);
+                catalog.refresh();
+              } catch (e) {
+                problem((e as Error).message);
+              } finally {
+                wait(false);
+              }
+            }}
+          >
+            Restore public study
+          </button>
+        </div>
+      )}
+      {rows?.length === 0 && !archived && (
         <p>
           No public studies yet. Choose a draft in My studies and select
           Publish.
@@ -446,6 +502,11 @@ export function AccountPanel({
           <a href={routeFor(row.study)} onClick={close}>
             {row.study.title}
           </a>
+          {row.study.id === "chinatown" && pending !== row.study.id && (
+            <button className="ms-btn" onClick={() => edit(row)}>
+              Edit study
+            </button>
+          )}
           {pending !== row.study.id ? (
             <button className="ms-btn" onClick={() => ask(row.study.id)}>
               Withdraw
@@ -454,7 +515,9 @@ export function AccountPanel({
             <>
               <p>
                 Remove this edition from the public library? Existing forks and
-                local copies will remain.
+                local copies will remain.{" "}
+                {row.study.id === "chinatown" &&
+                  "The offline archive and original GitHub discussion will remain available."}
               </p>
               <div className="ma-tools">
                 <button disabled={busy} onClick={() => ask("")}>
@@ -470,6 +533,8 @@ export function AccountPanel({
                         id: row.study.id,
                         revision: row.revision,
                       });
+                      if (row.study.id === "chinatown")
+                        archive(row.revision! + 1);
                       set(rows.filter((x) => x !== row));
                       ask("");
                       catalog.refresh();
@@ -549,5 +614,118 @@ export function Report({ item }: { item: Listing }) {
         </>
       )}
     </details>
+  );
+}
+
+function EditOriginal({
+  account,
+  item,
+  done,
+}: {
+  account: Account;
+  item: Listing;
+  done: (updated?: Listing) => void;
+}) {
+  const [study, edit] = useState(item.study),
+    [summary, describe] = useState(item.summary),
+    [topics, label] = useState(item.topics.join(", "));
+  const [chapter, choose] = useState<number>(),
+    [busy, wait] = useState(false),
+    [error, problem] = useState("");
+  if (chapter !== undefined)
+    return (
+      <>
+        <button className="ms-back" onClick={() => choose(undefined)}>
+          Cancel chapter changes
+        </button>
+        <ChapterForm
+          initial={study.chapters[chapter]}
+          submit={(value) => {
+            edit({
+              ...study,
+              chapters: study.chapters.map((c, i) =>
+                i === chapter ? value : c,
+              ),
+            });
+            choose(undefined);
+          }}
+        />
+      </>
+    );
+  async function update() {
+    const draft = prepare(study, summary, topicsFrom(topics));
+    if (!draft.data) return problem(draft.error);
+    wait(true);
+    problem("");
+    try {
+      const response = await accountRequest("revise", account, {
+        id: study.id,
+        revision: item.revision,
+        edition: draft.data,
+        consent: true,
+      });
+      done(listing(response));
+    } catch (e) {
+      problem((e as Error).message);
+    } finally {
+      wait(false);
+    }
+  }
+  return (
+    <div className="ma-original">
+      <h3>Edit Chinatown study</h3>
+      <p>
+        Changes stay here until you publish. Keep each chapter tied to its
+        original records. The quizzes and funding chart use the archived
+        figures.
+      </p>
+      <label>
+        Study title
+        <input
+          maxLength={110}
+          value={study.title}
+          onChange={(e) => edit({ ...study, title: e.target.value })}
+        />
+      </label>
+      <label>
+        Summary
+        <textarea
+          rows={3}
+          maxLength={240}
+          value={summary}
+          onChange={(e) => describe(e.target.value)}
+        />
+      </label>
+      <label>
+        Topics, separated by commas
+        <input
+          maxLength={105}
+          value={topics}
+          onChange={(e) => label(e.target.value)}
+        />
+      </label>
+      {study.chapters.map((c, i) => (
+        <button
+          className="ma-chapter"
+          key={c.id}
+          onClick={() => choose(i)}
+          disabled={busy}
+        >
+          <span>
+            {i + 1}. {c.title}
+          </span>
+          <b>Edit</b>
+        </button>
+      ))}
+      {error && <p role="alert">{error}</p>}
+      <div className="ma-tools">
+        <button disabled={busy} onClick={() => done()}>
+          Cancel
+        </button>
+        <button className="ms-btn solid" disabled={busy} onClick={update}>
+          Publish changes
+        </button>
+      </div>
+    </div>
   );
 }

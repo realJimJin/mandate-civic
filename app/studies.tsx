@@ -154,11 +154,21 @@ export function Studies({ hash }: { hash: string }) {
         return undefined;
       }
   }, [payload, shared]);
-  const active = shared
-    ? decoded
-    : publication
-      ? catalog.item?.study
-      : list.find((s) => s.id === id);
+  const active = useMemo(
+    () =>
+      shared
+        ? decoded
+        : id === "chinatown"
+          ? catalog.item
+            ? { ...catalog.item.study, notes: list[0].notes }
+            : list[0].notes.length
+              ? list[0]
+              : undefined
+          : publication
+            ? catalog.item?.study
+            : list.find((s) => s.id === id),
+    [shared, decoded, id, catalog.item, list, publication],
+  );
   const study = active || chinatown;
   const original = study.id === chinatown.id;
   const current = list.find((s) => s.id === study.id);
@@ -511,6 +521,12 @@ export function Studies({ hash }: { hash: string }) {
           </button>
         </div>
       </div>
+      {original && !catalog.item && !shared && (
+        <p role="status">
+          Offline archive with your local notes. The live edition is
+          unavailable.
+        </p>
+      )}
       {catalog.item && <PublicContext item={catalog.item} catalog={catalog} />}
       {shared && (
         <div className="ms-alert">
@@ -723,7 +739,7 @@ export function Studies({ hash }: { hash: string }) {
         unavailable={
           !id || !!initial || section !== "public"
             ? undefined
-            : publication
+            : publication || id === "chinatown"
               ? catalog.resolving
                 ? "Looking up the public study…"
                 : catalog.error

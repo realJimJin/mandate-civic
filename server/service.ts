@@ -3,6 +3,9 @@ import { profile, relationship, following } from "./profiles";
 import { z } from "zod";
 import {
   accountSchema,
+  featured,
+  home,
+  bioSchema,
   editionSchema,
   handle,
   passwordMin,
@@ -45,7 +48,7 @@ const id = z.string().regex(/^m-[1-9]\d{0,9}$/);
 const auth = z.strictObject({ account: accountSchema });
 const edit = z.strictObject({
   account: accountSchema,
-  id,
+  id: z.union([id, z.literal("chinatown")]),
   revision: z.number().int().positive(),
 });
 const submit = z.strictObject({
@@ -127,6 +130,7 @@ export async function service(
   req: Request,
   db: Database,
   provider: Provider,
+  ownerSetupEmail?: string,
 ): Promise<Response> {
   try {
     const u = new URL(req.url);
@@ -143,20 +147,27 @@ export async function service(
         if (!Number.isSafeInteger(page) || page < 1 || page > 100000)
           return problem("Invalid page.");
         const { results } = await db
-          .prepare(view + " ORDER BY p.id DESC LIMIT 26 OFFSET ?")
+          .prepare(view + " AND p.id>0 ORDER BY p.id DESC LIMIT 26 OFFSET ?")
           .bind((page - 1) * 25)
           .all<Row>();
+        const original = await db
+          .prepare(view + " AND p.id=?")
+          .bind(-1)
+          .first<Row>();
         return json({
+          original: original ? visible(original) : null,
           rows: results.slice(0, 25).map(visible),
           more: results.length > 25,
         });
       }
       if (action === "study") {
-        const parsed = id.safeParse(u.searchParams.get("id"));
+        const parsed = z
+          .union([id, z.literal("chinatown")])
+          .safeParse(u.searchParams.get("id"));
         if (!parsed.success) return missing();
         const row = await db
           .prepare(view + " AND p.id=?")
-          .bind(Number(parsed.data.slice(2)))
+          .bind(parsed.data === "chinatown" ? -1 : Number(parsed.data.slice(2)))
           .first<Row>();
         return row ? json(visible(row)) : missing();
       }
@@ -164,7 +175,9 @@ export async function service(
     }
     if (req.method !== "POST") return problem("Unsupported method.", 405);
     if (
-      req.headers.get("origin") !== u.origin ||
+      ![u.origin, new URL(home).origin].includes(
+        req.headers.get("origin") || "",
+      ) ||
       req.headers.get("content-type")?.split(";")[0] !== "application/json"
     )
       return problem("Please use the Mandate app.", 403);
@@ -178,6 +191,30 @@ export async function service(
       if (await throttle(db, "reset-client", client, 8)) return limited();
       const reply = () => json({ accepted: true });
       if (await throttle(db, "reset-address", email, 2)) return reply();
+      // A deployment owner can provision the original byline once. Only a newly
+      // created Firebase identity is eligible. Never adopt an existing identity.
+      if (ownerSetupEmail && email === ownerSetupEmail) {
+        const target = await db
+          .prepare(
+            "SELECT id FROM authors WHERE username=? AND auth_uid IS NULL AND key_hash='' AND suspended=0",
+          )
+          .bind(featured.author)
+          .first<{ id: number }>();
+        if (target) {
+          const fresh = await provider.create(
+            email,
+            crypto.randomUUID() + crypto.randomUUID() + "Aa1!",
+          );
+          if (!fresh || fresh.email !== email) return reply();
+          const linked = await db
+            .prepare(
+              "UPDATE authors SET auth_uid=?,recovery_email=? WHERE id=? AND auth_uid IS NULL AND suspended=0 RETURNING id",
+            )
+            .bind(fresh.uid, email, target.id)
+            .first();
+          if (!linked) return reply();
+        }
+      }
       // The provider handles unknown addresses with the same response as members.
       // Never reveal which recovery addresses have accounts.
       await provider.reset(email);
@@ -273,6 +310,8 @@ export async function service(
       }
       if (await throttle(db, "signup", client, 12)) return limited();
       const email = body.email.toLowerCase();
+      if (ownerSetupEmail && email === ownerSetupEmail)
+        return problem("This email is already linked. Try signing in.", 409);
       if (await throttle(db, "enroll", email, 5)) return limited();
       // Allow a verified, previously unlinked identity to finish an interrupted
       // signup. Knowing just the email is never sufficient to link an author.
@@ -320,6 +359,22 @@ export async function service(
       .first<{ id: number; username: string }>();
     if (!user) return expired();
 
+    if (action === "bio") {
+      const parsed = auth.extend({ bio: bioSchema }).safeParse(body);
+      if (
+        !parsed.success ||
+        parsed.data.bio.includes(token) ||
+        /mc_[A-Za-z0-9_-]{32}/.test(parsed.data.bio)
+      )
+        return problem(
+          "Check your bio. Use up to 240 characters and remove any sign-in keys.",
+        );
+      await db
+        .prepare("UPDATE authors SET bio=? WHERE id=? AND suspended=0")
+        .bind(parsed.data.bio, user.id)
+        .run();
+      return json({ bio: parsed.data.bio });
+    }
     if (action === "following") {
       const feed = await following(db, user.id, body);
       return feed ? json(feed) : problem("Invalid feed request.");
@@ -341,10 +396,21 @@ export async function service(
     }
     if (action === "mine") {
       const rows = await db
-        .prepare(view + " AND p.author_id=? ORDER BY p.id DESC LIMIT 100")
+        .prepare(
+          view + " AND p.author_id=? ORDER BY p.id=-1 DESC,p.id DESC LIMIT 100",
+        )
         .bind(user.id)
         .all<Row>();
-      return json({ rows: rows.results.map(visible) });
+      const archived = await db
+        .prepare(
+          "SELECT revision FROM publications WHERE id=-1 AND author_id=? AND state='withdrawn'",
+        )
+        .bind(user.id)
+        .first<{ revision: number }>();
+      return json({
+        rows: rows.results.map(visible),
+        ...(archived ? { archived: archived.revision } : {}),
+      });
     }
     if (action === "close") {
       if (!auth.safeParse(body).success) return problem("Invalid request.");
@@ -397,6 +463,58 @@ export async function service(
         ? json(visible(entry), change ? 201 : 200)
         : problem("This edition is unavailable for publication.", 409);
     }
+    if (action === "restore") {
+      const parsed = edit.safeParse(body);
+      if (!parsed.success || parsed.data.id !== "chinatown") return missing();
+      const row = await db
+        .prepare(
+          "UPDATE publications SET state='public', revision=revision+1,updated_at=? WHERE id=-1 AND author_id=? AND revision=? AND state='withdrawn' RETURNING id",
+        )
+        .bind(now(), user.id, parsed.data.revision)
+        .first();
+      return row ? json({ restored: true }) : missing();
+    }
+    if (action === "revise") {
+      const parsed = submit
+        .extend({
+          revision: z.number().int().positive(),
+          id: z.literal("chinatown"),
+        })
+        .safeParse(body);
+      if (!parsed.success)
+        return problem("Review titles, topics and sources before publishing.");
+      const { edition, revision } = parsed.data;
+      const content = JSON.stringify(edition);
+      if (
+        edition.origin ||
+        edition.chapters.length !== featured.study.chapters.length ||
+        edition.chapters.some(
+          (c, i) => c.id !== featured.study.chapters[i].id || !c.sources.length,
+        ) ||
+        content.includes(token) ||
+        /mc_[A-Za-z0-9_-]{32}/.test(content)
+      )
+        return problem(
+          "Keep the five original chapter links, include sources and remove any credentials.",
+        );
+      if (await throttle(db, "publish", String(user.id), 10)) return limited();
+      const row = await db
+        .prepare(
+          "UPDATE publications SET edition=?,revision=revision+1,updated_at=? WHERE id=-1 AND author_id=? AND state='public' AND revision=? RETURNING id",
+        )
+        .bind(content, now(), user.id, revision)
+        .first();
+      if (!row)
+        return problem(
+          "This edition changed or is unavailable. Reopen My publications.",
+          409,
+        );
+      const entry = await db
+        .prepare(view + " AND p.id=-1 AND p.author_id=?")
+        .bind(user.id)
+        .first<Row>();
+      return entry ? json(visible(entry)) : missing();
+    }
     if (action === "withdraw") {
       const parsed = edit.safeParse(body);
       if (!parsed.success) return problem("Invalid edition.");
@@ -406,7 +524,7 @@ export async function service(
         )
         .bind(
           now(),
-          Number(parsed.data.id.slice(2)),
+          parsed.data.id === "chinatown" ? -1 : Number(parsed.data.id.slice(2)),
           user.id,
           parsed.data.revision,
         )
@@ -425,7 +543,7 @@ export async function service(
           user.id,
           parsed.data.reason,
           now(),
-          Number(parsed.data.id.slice(2)),
+          parsed.data.id === "chinatown" ? -1 : Number(parsed.data.id.slice(2)),
         )
         .run();
       return json({ received: true });

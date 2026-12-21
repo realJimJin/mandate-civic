@@ -179,3 +179,51 @@
   width: 100%;
   margin: 6px 0;
 }
+
+.mp-edit {
+  padding: 18px 0;
+  max-width: 620px;
+}
+.mp-edit textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  resize: vertical;
+  margin-top: 8px;
+  background: var(--bg);
+  color: inherit;
+  border: 1px solid var(--ms-border);
+  font: inherit;
+  padding: 12px;
+  border-radius: 10px;
+}
+.mp-edit .ma-tools {
+  justify-content: flex-end;
+}
+.mp-edit .ma-tools span {
+  margin-right: auto;
+  color: var(--mut);
+  font-size: 13px;
+}
+.mp-identity .mp-bio {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  max-width: 55ch;
+  margin-top: 8px;
+}
+.ma-publication .ms-btn {
+  margin: 10px 12px 4px 0;
+}
+.ma-original .ma-chapter {
+  display: flex;
+  justify-content: space-between;
+  text-align: left;
+  gap: 16px;
+  width: 100%;
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+  overflow-wrap: anywhere;
+}
+.ma-chapter b {
+  color: var(--ms-green);
+}

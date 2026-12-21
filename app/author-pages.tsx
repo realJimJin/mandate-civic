@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import {
   canWrite,
+  accountRequest,
   featured,
   home,
   loadFollowing,
@@ -236,6 +237,7 @@ export function AuthorProfile({
 }: Props & { username: string }) {
   const me = useAccount();
   const [profile, set] = useState<Profile | null>();
+  const [editing, editBio] = useState(false);
   const [error, problem] = useState("");
   const [request, load] = useState<{ before?: number }>({});
   const [busy, wait] = useState(true);
@@ -309,6 +311,7 @@ export function AuthorProfile({
         <div className="mp-identity">
           <h1>@{name}</h1>
           {name === featured.author && <p>Founder of Mandate Civic</p>}
+          {profile.bio && <p className="mp-bio">{profile.bio}</p>}
           <div className="mp-counts" aria-live="polite">
             <span>
               <b>{profile.published}</b>{" "}
@@ -343,9 +346,25 @@ export function AuthorProfile({
               Follow on Mandate
             </a>
           )}
+          {mine && (
+            <button className="ms-btn" onClick={() => editBio(!editing)}>
+              Edit profile
+            </button>
+          )}
           <CopyLink name={name} />
         </div>
       </header>
+      {editing && mine && me && (
+        <BioEditor
+          key={name}
+          account={me}
+          current={profile.bio || ""}
+          done={(bio) => {
+            if (bio !== undefined) set({ ...profile, bio });
+            editBio(false);
+          }}
+        />
+      )}
       <div className="mp-section">
         <h2>Published studies</h2>
         {me && (
@@ -507,5 +526,58 @@ function PrivateFeed({
         retry={() => refresh(request.before)}
       />
     </section>
+  );
+}
+
+function BioEditor({
+  account,
+  current,
+  done,
+}: {
+  account: Account;
+  current: string;
+  done: (bio?: string) => void;
+}) {
+  const [bio, change] = useState(current),
+    [busy, wait] = useState(false),
+    [error, problem] = useState("");
+  return (
+    <form
+      className="mp-edit"
+      onSubmit={async (e) => {
+        e.preventDefault();
+        wait(true);
+        problem("");
+        try {
+          const result = await accountRequest("bio", account, { bio });
+          done(result.bio);
+        } catch (e) {
+          problem((e as Error).message);
+        } finally {
+          wait(false);
+        }
+      }}
+    >
+      <label>
+        Public bio
+        <textarea
+          rows={3}
+          maxLength={240}
+          placeholder="What civic questions do you investigate?"
+          value={bio}
+          onChange={(e) => change(e.target.value)}
+        />
+      </label>
+      <div className="ma-tools">
+        <span>{bio.length} / 240</span>
+        <button type="button" onClick={() => done()} disabled={busy}>
+          Cancel
+        </button>
+        <button className="ms-btn solid" disabled={busy}>
+          Save profile
+        </button>
+      </div>
+      {error && <p role="alert">{error}</p>}
+    </form>
   );
 }

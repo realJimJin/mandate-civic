@@ -50,6 +50,7 @@ function savedIds(): string[] {
 export function usePublicLibrary(id: string | undefined) {
   const [feed, setFeed] = useState<{
     rows: Listing[];
+    original?: Listing | null;
     more: boolean;
     error: string;
     page: number;
@@ -64,7 +65,12 @@ export function usePublicLibrary(id: string | undefined) {
     entry?: Listing;
     error?: boolean;
   }>();
-  const rows = useMemo(() => libraryWithSeed(feed.rows), [feed.rows]);
+  const rows = useMemo(() => {
+    if (feed.original === null) return feed.rows;
+    return libraryWithSeed(
+      feed.original ? [...feed.rows, feed.original] : feed.rows,
+    );
+  }, [feed]);
   const found = rows.find(
     (item) =>
       item.study.id === id || (item.number && "p-" + item.number === id),
@@ -75,11 +81,12 @@ export function usePublicLibrary(id: string | undefined) {
     const timeout = setTimeout(() => controller.abort(), 14000);
     let stale = false;
     loadPublic(request.page, controller.signal)
-      .then(({ rows, more }) => {
+      .then(({ rows, more, original }) => {
         if (stale) return;
         setFeed((previous) => ({
           rows: request.page === 1 ? rows : [...previous.rows, ...rows],
           more,
+          original,
           error: "",
           page: request.page,
         }));

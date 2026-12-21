@@ -2,12 +2,19 @@ import { z } from "zod";
 import { chapterSchema, chinatown, type Study } from "./studies";
 
 export const repoIssues = "https://github.com/realJimJin/mandate-civic/issues";
-export const home = "https://mandate-civic.realjemeny246.chatgpt.site/";
+export const home = "https://mandatecivic.org/";
+export const hosted = "https://mandate-civic.realjemeny246.chatgpt.site/";
+export const bioSchema = z
+  .string()
+  .trim()
+  .max(240)
+  .regex(/^[^\u202a-\u202e\u2066-\u2069]*$/);
 export const publicId = /^(?:p-1|m-[1-9]\d{0,9})$/;
 export const canWrite = () =>
   typeof window !== "undefined" &&
   [
     new URL(home).origin,
+    new URL(hosted).origin,
     "http://localhost:49389",
     "http://127.0.0.1:49389",
   ].includes(window.location.origin);
@@ -96,7 +103,7 @@ export function prepare(study: Study, summary: string, topics: string[]) {
 }
 
 export const entrySchema = z.strictObject({
-  id: z.string().regex(/^m-[1-9]\d{0,9}$/),
+  id: z.union([z.literal("chinatown"), z.string().regex(/^m-[1-9]\d{0,9}$/)]),
   author: handle,
   edition: editionSchema,
   revision: z.number().int().positive(),
@@ -117,7 +124,7 @@ export function listing(raw: unknown): Listing {
     summary,
     topics,
     author,
-    number: 0,
+    number: id === "chinatown" ? 1 : 0,
     created,
     updated,
     comments: 0,
@@ -172,7 +179,12 @@ export function searchLibrary(
   );
 }
 const endpoint = () =>
-  new URL("/api/mandate/", canWrite() ? window.location.origin : home).href;
+  new URL(
+    "/api/mandate/",
+    canWrite() && window.location.origin.startsWith("http:")
+      ? window.location.origin
+      : hosted,
+  ).href;
 export async function loadPublic(page: number, signal: AbortSignal) {
   const res = await fetch(endpoint() + "feed?page=" + page, {
     signal,
@@ -185,11 +197,17 @@ export async function loadPublic(page: number, signal: AbortSignal) {
   return {
     rows: (data.rows as unknown[]).map(listing),
     more: data.more === true,
+    original:
+      data.original === null
+        ? null
+        : data.original
+          ? listing(data.original)
+          : featured,
   };
 }
 export async function loadOne(id: string, signal: AbortSignal) {
   if (!publicId.test(id)) return;
-  if (id === "p-1") return featured;
+  if (id === "p-1") id = "chinatown";
   const res = await fetch(endpoint() + "study?id=" + id, {
     signal,
     credentials: "omit",
@@ -210,6 +228,7 @@ const collection = z.object({
 });
 const profileSchema = collection.extend({
   username: handle,
+  bio: bioSchema.optional(),
   published: count,
   followers: count,
 });
@@ -258,7 +277,15 @@ export async function relationship(
 }
 
 export function accountRequest(
-  path: "publish" | "withdraw" | "mine" | "report" | "close",
+  path:
+    | "bio"
+    | "revise"
+    | "restore"
+    | "publish"
+    | "withdraw"
+    | "mine"
+    | "report"
+    | "close",
   account: Account,
   fields: Record<string, unknown> = {},
 ) {
@@ -274,7 +301,7 @@ async function post(path: string, body: Record<string, unknown>) {
   if (!canWrite()) throw Error("Open the Mandate app to continue.");
   let response;
   try {
-    response = await fetch("/api/mandate/" + path, {
+    response = await fetch(endpoint() + path, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),

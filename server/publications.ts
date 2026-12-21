@@ -9,7 +9,7 @@ export type Row = {
 export const view =
   "SELECT p.id,a.username,p.edition,p.created_at,p.updated_at,p.revision FROM publications p JOIN authors a ON a.id=p.author_id WHERE p.state='public' AND a.suspended=0";
 export const visible = (r: Row) => ({
-  id: "m-" + r.id,
+  id: r.id === -1 ? "chinatown" : "m-" + r.id,
   author: r.username,
   edition: JSON.parse(r.edition),
   revision: r.revision,

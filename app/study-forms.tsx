@@ -416,7 +416,7 @@ export function SharePanel({
     ? routeFor(study, chapter.id)
     : "#studies/shared/" + chapter.id + "/" + code;
   const url =
-    published || window.location.protocol === "file:"
+    canonical || window.location.protocol === "file:"
       ? home
       : window.location.href.split("#")[0];
   const shareLink = url + fragment;

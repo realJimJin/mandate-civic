@@ -1,12 +1,9 @@
 import { z } from "zod";
-import { accountSchema, featured, handle } from "../lib/public-library";
+import { accountSchema, handle } from "../lib/public-library";
 import type { Database } from "./service";
 import { view, visible, type Row } from "./publications";
 
-// The archived investigation predates accounts. NULL in follows.author_id
-// identifies its reserved author, whose handle is never open for registration.
-// All other follows refer to a permanent author ID, not a reusable username.
-type Author = { id: number | null; username: string };
+type Author = { id: number; username: string; bio: string };
 const pageSize = 12;
 const cursor = z.number().int().positive().max(9999999999);
 const feedFields = z.strictObject({
@@ -20,11 +17,9 @@ async function findAuthor(
   db: Database,
   username: string,
 ): Promise<Author | null> {
-  if (username.toLowerCase() === featured.author.toLowerCase())
-    return { id: null, username: featured.author };
   return db
     .prepare(
-      "SELECT a.id,a.username FROM authors a WHERE a.username=? AND " +
+      "SELECT a.id,a.username,a.bio FROM authors a WHERE a.username=? AND " +
         visibleAuthor,
     )
     .bind(username)
@@ -73,15 +68,6 @@ export async function profile(db: Database, params: URLSearchParams) {
   const author = await findAuthor(db, name.data);
   if (!author) return null;
   const followers = await countFollowers(db, author);
-  if (author.id === null)
-    return {
-      username: author.username,
-      followers,
-      published: 1,
-      featured: true,
-      rows: [],
-      next: null,
-    };
   const count = await db
     .prepare(
       "SELECT COUNT(*) AS n FROM publications WHERE author_id=? AND state='public'",
@@ -91,6 +77,7 @@ export async function profile(db: Database, params: URLSearchParams) {
   const page = await editions(db, "author", author.id, before.data);
   return {
     username: author.username,
+    ...(author.bio ? { bio: author.bio } : {}),
     followers,
     published: count?.n ?? 0,
     featured: false,
@@ -138,17 +125,11 @@ export async function following(db: Database, reader: number, body: unknown) {
   const page = await editions(db, "following", reader, fields.data.before);
   const { results } = await db
     .prepare(
-      "SELECT COALESCE(a.username,?) AS username FROM follows f LEFT JOIN authors a ON a.id=f.author_id WHERE f.reader_id=? AND (f.author_id IS NULL OR (" +
+      "SELECT a.username FROM follows f JOIN authors a ON a.id=f.author_id WHERE f.reader_id=? AND " +
         visibleAuthor +
-        ")) ORDER BY username COLLATE NOCASE",
+        " ORDER BY a.username COLLATE NOCASE",
     )
-    .bind(featured.author, reader)
+    .bind(reader)
     .all<{ username: string }>();
-  const authors = results.map((r) => r.username);
-  // The archived study is older than every user-submitted publication.
-  return {
-    ...page,
-    authors,
-    featured: !page.next && authors.includes(featured.author),
-  };
+  return { ...page, authors: results.map((r) => r.username), featured: false };
 }

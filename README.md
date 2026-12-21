@@ -4,28 +4,29 @@ Political intelligence for citizens. Politics is not a spectator sport.
 
 ## Try the Massachusetts pilot
 
-Can a parent tell if a classroom renovation is complete from a federal grant record? [Investigate Chinatown’s $425,000 request](https://mandate-civic.realjemeny246.chatgpt.site/#studies/chinatown). Follow five chapters from a congressional funding request to a visit at the center. Check the source behind each claim. The pilot uses historical samples and includes separately labeled practice material.
+Can a parent tell if a classroom renovation is complete from a federal grant record? [Investigate Chinatown’s $425,000 request](https://mandatecivic.org/#studies/chinatown). Follow five chapters from a congressional funding request to a visit at the center. Check the source behind each claim. The pilot uses historical samples and includes separately labeled practice material.
 
 [Project pitch](PITCH.md) · [Contribute](CONTRIBUTING.md) · [Review the evidence](METHODOLOGY.md) · [Run a family pilot](PILOT.md)
 
 ## Mandate Studies
 
-[Open the public library](https://mandate-civic.realjemeny246.chatgpt.site/#studies). Inspired by [Lichess Studies](https://lichess.org/study), each investigation is divided into chapters people can read, annotate and fork. Anyone can browse, bookmark and fork a study. [Create a free Mandate account](https://mandate-civic.realjemeny246.chatgpt.site/#studies/signup) to publish directly. All you need is a username, password and recovery email. Reading and forking are open to everyone.
+[Open the public library](https://mandatecivic.org/#studies). Inspired by [Lichess Studies](https://lichess.org/study), each investigation is divided into chapters people can read, annotate and fork. Anyone can browse, bookmark and fork a study. [Create a free Mandate account](https://mandatecivic.org/#studies/signup) to publish directly. All you need is a username, password and recovery email. Reading and forking are open to everyone.
 
 ### Profiles and following
 
-Open an author’s username on a public study to see their profile, or type an exact handle like `@realJimJin` into the library search box and choose **View profile**. [The original author profile](https://mandate-civic.realjemeny246.chatgpt.site/#studies/@realJimJin) includes the five-chapter Chinatown investigation. Use **Copy link** to share a profile.
+Open an author’s username on a public study to see their profile, or type an exact handle like `@realJimJin` into the library search box and choose **View profile**. [The original author profile](https://mandatecivic.org/#studies/@realJimJin) includes the five-chapter Chinatown investigation. Use **Copy link** to share a profile.
 
-- Sign in and select **Follow** on an author’s profile. The [Following tab](https://mandate-civic.realjemeny246.chatgpt.site/#studies/following) lists the authors you follow and their studies, newest first. Choose **Refresh following** for new publications. Return to an author’s profile to unfollow.
+- Sign in and select **Follow** on an author’s profile. The [Following tab](https://mandatecivic.org/#studies/following) lists the authors you follow and their studies, newest first. Choose **Refresh following** for new publications. Return to an author’s profile to unfollow.
 - Your public profile shows your username, public studies and follower count. Your email, drafts, notes, bookmarks and list of followed authors remain private. Follows are saved to your account. Bookmarks and drafts stay in your browser.
-- Select your username to view your own public profile. Choose **My publications** to manage published editions.
+- Select your username to view your own public profile. Use **Edit profile** to add a short public bio. Choose **My publications** to manage published editions.
+- The author of the original Chinatown investigation can edit its summary, topics, chapters and links, withdraw it from the live library or restore it. The offline version, learning prompts, funding chart and GitHub discussion preserve the original archive. [The alternate hosted app](https://mandate-civic.realjemeny246.chatgpt.site/#studies) uses the same accounts and publications. Browser drafts remain on the address where you saved them.
 
 ### Discover and publish
 
 - Search for an author, topic, phrase or source ID. Try `@realJimJin`, `华埠` or `2024_6672`. Filter by topic or sort by title, publication date or recent activity. **Saved** holds your bookmarks. **My studies** holds drafts and locally annotated lessons.
 - Choose **Fork study** to build on someone else's work. The copy keeps a link to its parent. **New study** starts a fresh investigation. Write up one question per chapter, cite the relevant records and explain what remains uncertain.
-- [Create an account](https://mandate-civic.realjemeny246.chatgpt.site/#studies/signup) with a public username, a private recovery email and a password of 15–128 characters. Open the Firebase verification email, then return to Mandate and [sign in](https://mandate-civic.realjemeny246.chatgpt.site/#studies/signin) with your username and password. Check spam if needed.
-- [Forgot your password?](https://mandate-civic.realjemeny246.chatgpt.site/#studies/reset) Enter your email and follow the link to choose a new password. Sign in again after resetting. Signing out, leaving the page, reloading or reaching the sign-in time limit ends your session.
+- [Create an account](https://mandatecivic.org/#studies/signup) with a public username, a private recovery email and a password of 15–128 characters. Open the Firebase verification email, then return to Mandate and [sign in](https://mandatecivic.org/#studies/signin) with your username and password. Check spam if needed.
+- [Forgot your password?](https://mandatecivic.org/#studies/reset) Enter your email and follow the link to choose a new password. Sign in again after resetting. Signing out, leaving the page, reloading or reaching the sign-in time limit ends your session.
 - If you joined with a private key, choose **Have an old sign-in key? Set a password** under **Sign in**. Enter your original username, key, recovery email and password. Verify the email, then select **Finish upgrade**. Keep your original key until the upgrade succeeds. A key-only account has no recovery email yet.
 - Choose **Publish** in the editor. Review the summary, topics, chapters and source URLs. Private notes and their display names are excluded. Only include material you may share and let others fork. Confirm permission and select **Publish study** to get a public link.
 - Select **My publications** to withdraw an edition. Local edits leave the public edition unchanged. Withdrawal removes the listing and the public link. Previously shared copies and independent forks may still exist.
